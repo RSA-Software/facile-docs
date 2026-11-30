@@ -9,13 +9,14 @@ modulo: Casse e Bilance
 Facile pilota i registratori telematici Custom in tre modi, che corrispondono a
 tre voci dell'elenco **Stampante Fiscale**. Questa pagina spiega quale
 scegliere e descrive il collegamento con il **web service**, che è quello
-nuovo.
+nuovo, e quello con il [protocollo XON/XOFF](#xon-xoff).
 
 !!! info "In sintesi"
 
     - **Dove si sceglie:** Menu ▸ Utility ▸ [Impostazioni Postazione](../../utility/impostazioni-postazione.md), campo **Stampante Fiscale**
     - **Voci:** `CUSTOM WEB SERVICE` (versione beta), `CUSTOM XON / XOFF (19200,N,8,1)`, `CUSTOM PROTOCOL`
     - **Configurazione del web service:** il file [Custom_WebService.ini](../../../assets/modelli/Custom_WebService.ini) nella cartella `cfg` di Facile
+    - **Velocità della seriale con lo XON/XOFF:** il file [Custom_XonXoff.ini](../../../assets/modelli/Custom_XonXoff.ini) nella cartella `cfg` di Facile
 
 !!! warning "CUSTOM WEB SERVICE è in versione beta"
 
@@ -31,24 +32,25 @@ nuovo.
 
 ## File di configurazione da scaricare
 
-Il file del web service, con le impostazioni predefinite e i commenti che
-spiegano ogni voce. Scaricalo, copialo nella cartella `cfg` di Facile e
-correggi l'indirizzo e le forme di pagamento del registratore installato.
+I file con le impostazioni predefinite e i commenti che spiegano ogni voce.
+Scaricali, copiali nella cartella `cfg` di Facile e correggi i valori per il
+registratore installato.
 
 | File | Per la voce | Impostazioni predefinite |
 |---|---|---|
 | [Custom_WebService.ini](../../../assets/modelli/Custom_WebService.ini) | `CUSTOM WEB SERVICE` | porta 80, forme di pagamento di fabbrica |
+| [Custom_XonXoff.ini](../../../assets/modelli/Custom_XonXoff.ini) | `CUSTOM XON / XOFF (19200,N,8,1)` | velocità 19200 |
 
-Le voci `CUSTOM XON / XOFF (19200,N,8,1)` e `CUSTOM PROTOCOL` non hanno un
-file di configurazione: si impostano dalle Impostazioni Postazione.
+La voce `CUSTOM PROTOCOL` non ha un file di configurazione: si imposta dalle
+Impostazioni Postazione.
 
 ## Quale collegamento scegliere
 
 | Voce in **Stampante Fiscale** | Come funziona | Collegamento |
 |---|---|---|
 | `CUSTOM WEB SERVICE` (beta) | Facile manda al registratore il documento intero e il registratore risponde. | Ethernet |
-| `CUSTOM XON / XOFF (19200,N,8,1)` | Facile manda i comandi e il registratore non risponde. | Seriale |
-| `CUSTOM PROTOCOL` | Facile manda un comando per volta e il registratore risponde a ciascuno. | — |
+| `CUSTOM XON / XOFF (19200,N,8,1)` | Facile manda i comandi e il registratore non risponde. Vedi [Protocollo XON/XOFF](#xon-xoff). | Seriale |
+| `CUSTOM PROTOCOL` | Facile manda un comando per volta e il registratore risponde a ciascuno. Vedi [Protocollo Custom](#protocollo-custom). | Seriale |
 
 Il **web service** è il collegamento da preferire dove il modello lo permette:
 non serve installare niente, e il registratore risponde. Facile sa se lo
@@ -203,6 +205,178 @@ Facile lo dice con un messaggio:
 
 ---
 
+## Protocollo XON/XOFF { #xon-xoff }
+
+### Come funziona
+
+Facile manda al registratore un comando per ogni riga dello scontrino, e il
+registratore non risponde: è un collegamento a senso unico. Facile si ferma
+solo quando il registratore chiede di aspettare perché sta stampando, e
+riprende quando è di nuovo libero.
+
+!!! warning "Gli errori si vedono solo sul display del registratore"
+
+    Se il registratore rifiuta un comando, per esempio un reparto non
+    programmato, l'errore compare sul suo display e Facile non lo sa: lo
+    scontrino resta aperto sulla macchina. Quando lo scontrino non esce
+    intero, leggi il messaggio sul display del registratore e chiudi o annulla
+    il documento dalla tastiera.
+
+### Collegamento
+
+Seriale, nessuna parità, 8 bit di dati, 1 bit di stop, controllo di flusso
+XON/XOFF. In **Porta** indica la porta seriale.
+
+La **velocità** si imposta sul registratore (1200, 2400, 4800, 9600, 19200,
+38400 o 57600) e deve essere la stessa in Facile: scrivila alla voce
+`baud_rate` del file [Custom_XonXoff.ini](../../../assets/modelli/Custom_XonXoff.ini)
+nella cartella `cfg`. Senza il file Facile usa 19200. Con due velocità
+diverse il registratore non stampa niente o stampa caratteri senza senso.
+
+Sul registratore il collegamento con il computer va impostato sul protocollo
+**XON/XOFF**: di fabbrica è impostato sul protocollo Custom.
+
+!!! note "Non usare la voce 3I per un registratore Custom"
+
+    La voce `3I` chiede al registratore la matricola, il numero di azzeramento
+    e il numero dello scontrino con comandi che esistono solo sui registratori
+    3i. Un registratore Custom collegato come 3i li rifiuta, e rifiuta anche
+    il pagamento elettronico, che sulle 3i ha un altro comando. Per un Custom
+    scegli `CUSTOM XON / XOFF (19200,N,8,1)`.
+
+### Numero, azzeramento e matricola
+
+Con lo XON/XOFF Facile non può leggere niente dal registratore:
+
+- la **matricola** è quella delle
+  [Impostazioni Postazione](../../utility/impostazioni-postazione.md), che deve
+  esserci: senza, il [Pos Touchscreen](../../vendite/vendita-al-banco.md) non si
+  apre;
+- **numero** e **azzeramento** dello scontrino restano vuoti sulla vendita
+  registrata in Facile: per un reso o un annullo vanno letti sullo scontrino
+  di carta e scritti nella finestra del reso o dell'annullo.
+
+### Le forme di pagamento
+
+| Pagamento in Facile | Sullo scontrino |
+|---|---|
+| Contanti | Pagamento contante |
+| Assegni | Assegno |
+| Carta di credito | Pagamento elettronico |
+| Bancomat | Pagamento elettronico |
+| Buoni pasto | Buono pasto, uno per ogni buono con il suo valore |
+| Credito al cliente | Non riscosso |
+| Non riscosso servizi, fattura, a carico del Servizio Sanitario | Non riscosso, con la sua voce |
+| Sconto a pagare, buoni multiuso | Sconto a pagare |
+
+Con lo XON/XOFF il registratore non distingue il Bancomat dalla carta di
+credito: tutti e due sono un pagamento elettronico.
+
+### Sconti, omaggi, resi e annulli
+
+- Gli **sconti** e le **maggiorazioni** in percentuale arrivano al
+  registratore in percentuale, quelli in valore come importo.
+- L'**omaggio** esce come vendita sul suo reparto seguita dalla riga
+  *OMAGGIO*, che la porta a zero.
+- L'**acconto** esce come riga *GIÀ PAGATO*, che si sottrae dal totale.
+- Il **reso** e l'**annullo** indicano al registratore azzeramento, numero e
+  data dell'originale; la matricola solo se l'originale è stato emesso da un
+  altro registratore.
+- Nell'**annullo di uno scontrino di un'altra cassa** il registratore apre un
+  annullo da compilare: Facile gli manda le vendite dello scontrino originale,
+  prese dall'archivio, e lo chiude in contanti. Se lo scontrino non è in
+  archivio, o le sue righe non tornano con il totale, Facile lo dice:
+  l'annullo resta aperto sul registratore e lo completi dalla tastiera.
+- Le lettere accentate delle descrizioni escono senza accento (*CAFFÈ* esce
+  *CAFFE*): fra le virgolette dei comandi il registratore accetta solo i
+  caratteri senza accento. Le virgolette diventano apostrofi.
+- La **chiusura giornaliera** e la **lettura dei reparti** da Facile fanno
+  l'azzeramento o la stampa del rendiconto sul registratore.
+
+### Cosa non si può fare
+
+- **Selezionare l'operatore** del registratore.
+- **Sapere se lo scontrino è uscito**: il registratore non risponde. Se dubiti,
+  guarda il giornale del registratore.
+
+---
+
+## Protocollo Custom { #protocollo-custom }
+
+### Come funziona
+
+Facile manda un comando per volta e il registratore risponde a ciascuno. Se ne
+rifiuta uno, Facile mostra il codice d'errore con la spiegazione del
+costruttore, per esempio *ERR 16 - Fine carta: sostituire il rotolo*, e chiede
+se riprovare.
+
+### Collegamento
+
+Seriale, 19200 baud, parità dispari, 7 bit di dati, 1 bit di stop. In **Porta**
+indica la porta seriale. Sul registratore il collegamento con il computer resta
+sul protocollo Custom, che è quello di fabbrica.
+
+### Numero, azzeramento e matricola
+
+Facile legge dal registratore la matricola all'apertura del
+[Pos Touchscreen](../../vendite/vendita-al-banco.md), il numero di azzeramento
+e, a scontrino chiuso, il numero dello scontrino, e li registra sulla vendita.
+Servono per ritrovare lo scontrino in un reso o in un annullo.
+
+### Le forme di pagamento
+
+| Pagamento in Facile | Sullo scontrino |
+|---|---|
+| Contanti | Contanti |
+| Assegni | Assegni |
+| Carta di credito | Carta di credito |
+| Bancomat | Carta di debito |
+| Buoni pasto | Ticket restaurant |
+| Credito al cliente | Non riscosso beni |
+| Non riscosso servizi, fattura, a carico del Servizio Sanitario | Non riscosso, con la sua voce |
+| Sconto a pagare, buoni multiuso | Sconto a pagare |
+
+### Codice fiscale, sconti, correzioni e punti
+
+- Il **codice fiscale** o la **partita IVA** del cliente entrano nel documento
+  commerciale come dati dell'acquirente: il registratore li controlla (11 o 16
+  caratteri) e li stampa in fondo. Se il registratore ha un programma interno
+  che non li accetta, escono come righe di testo, come nelle versioni
+  precedenti.
+- Lo **sconto** o la **maggiorazione in percentuale sul totale** arrivano al
+  registratore come importo, calcolato in modo che il totale della cassa sia
+  quello di Facile al centesimo.
+- **Correzione** annulla sul registratore l'ultima operazione battuta.
+- I **punti fedeltà** si stampano in fondo allo scontrino, dopo la chiusura,
+  come chiede il registratore.
+- La **ricevuta del POS** di pagamento esce in fondo allo scontrino.
+- Nelle descrizioni la parola *TOTALE*, che il registratore rifiuta, diventa
+  *TOT.*, e le lettere accentate escono senza accento (*CAFFÈ* esce *CAFFE*).
+  Nel preconto e nelle righe non fiscali virgole e apostrofi restano.
+
+### Annullo e reso { #annullo-e-reso }
+
+- **Scontrino di questa cassa:** il registratore lo ritrova, stampa il
+  documento di annullo e lo chiude.
+- **Scontrino di un'altra cassa** (nella finestra dell'annullo c'è la sua
+  matricola): il registratore non lo ha in memoria e apre un annullo da
+  compilare. Facile gli manda le vendite dello scontrino originale, prese
+  dall'archivio, e lo chiude. Se lo scontrino non è in archivio, o le sue
+  righe non tornano con il totale, Facile lo dice: l'annullo resta aperto sul
+  registratore e lo completi dalla tastiera.
+- Se il registratore rifiuta l'annullo o il reso, Facile chiude il documento
+  rimasto aperto sul registratore; con **Annulla** l'annullo non si registra.
+- Nel **reso** il pagamento non si sceglie: esce in contanti, anche dalla
+  finestra Vendite.
+
+### Chiusura giornaliera
+
+Dopo la chiusura giornaliera riuscita Facile chiede se azzerare anche i reparti
+(*Vuoi Azzerare i reparti ?*): con **Sì** e la conferma li azzera, con **No**
+ne stampa la lettura.
+
+---
+
 ## Il display cliente
 
 Per scrivere sul display del registratore scegli, nelle Impostazioni
@@ -217,7 +391,7 @@ del registratore nel file `log\custom_webservice_log.txt` della sua cartella.
 ## Controlli e messaggi
 
 I messaggi compaiono nel Pos dopo l'intestazione *Cassa OFF-LINE !*, *Comando
-non accettato dalla Cassa !* o *Cassa occupata !*.
+non accettato dalla Cassa !* o *Cassa occupata !*; nell'annullo dopo *Errore !*.
 
 | Messaggio | Causa | Rimedio |
 |---|---|---|
@@ -243,6 +417,11 @@ non accettato dalla Cassa !* o *Cassa occupata !*.
 | *Il buono monouso non e' gestito col tipo CUSTOM WEB SERVICE: il web service della cassa non ha un comando per venderlo* | Operazione che il web service non ha. | Non applicabile. |
 | *La fattura su cassa non e' gestita col tipo CUSTOM WEB SERVICE* | La fattura non si stampa dal registratore con questo collegamento. | Emetti la fattura da Facile. |
 | *La lettura dei reparti non e' prevista dal web service dei registratori Custom* | Operazione che il web service non ha. | Non applicabile. |
+| *ERR … - …* (per esempio *ERR 16 - Fine carta: sostituire il rotolo*) | Voce `CUSTOM PROTOCOL`: il registratore ha rifiutato un comando; il testo è la spiegazione del costruttore. | Segui la spiegazione e premi **Riprova**. |
+| *La cassa non trova il documento originale: controllare azzeramento, numero, data e matricola* | Voce `CUSTOM PROTOCOL`, reso o annullo: il registratore non ha lo scontrino originale. | Controlla i dati e la matricola dello scontrino e ripeti. |
+| *Il documento originale e' stato emesso da questa cassa: indicare la matricola di questa cassa* | Voce `CUSTOM PROTOCOL`, reso o annullo: è indicata la matricola di un'altra cassa, ma lo scontrino è di questa. | Correggi la matricola e ripeti. |
+| *La cassa non permette l'operazione sul documento originale* | Voce `CUSTOM PROTOCOL`, reso o annullo: il registratore non lo ammette, per esempio su uno scontrino già annullato o già reso. | Controlla lo scontrino sul giornale del registratore. |
+| *Lo scontrino e' stato emesso da un'altra cassa: sulla cassa e' aperto il documento di annullo, ma Facile non ha potuto mandargli le vendite dello scontrino (…)* | Voci `CUSTOM PROTOCOL` e `CUSTOM XON / XOFF`, annullo di uno scontrino di un'altra cassa che Facile non ha potuto ricostruire. Vedi [Annullo e reso](#annullo-e-reso). | Batti dalla tastiera del registratore le vendite da annullare e chiudi il documento. |
 
 ## Vedi anche
 
