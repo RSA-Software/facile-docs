@@ -75,7 +75,7 @@ voce di menu dice *Impostazione*. È divisa in quattro zone:
 |---|:---:|---|---|
 | **Deposito** | | Il deposito scelto all'apertura. Non è modificabile. | — |
 | **Codice** | ● | L'articolo su cui si sta lavorando. | codice |
-| **Descrizione** *(due righe)* | | Le due righe di descrizione dell'articolo, quelle dell'anagrafica. | testo |
+| **Descrizione** *(due righe)* | | Le due righe di descrizione dell'articolo, quelle dell'anagrafica. | Fino a 127 caratteri per riga, in maiuscolo |
 | **Includi WEB** | | **Se l'articolo va pubblicato sul sito.** È l'interruttore principale: senza questa spunta tutto il resto non serve. | attivo/non attivo |
 | **Esistenza** | | Quanto ce n'è nel deposito scelto. | quantità |
 
