@@ -177,8 +177,13 @@ della finestra dice quale stampa si è aperta.
     I movimenti senza cliente, come le vendite al banco, non appartengono a
     nessun canale: compaiono solo quando il **Canale** è vuoto.
 
-    Nelle versioni per taglie e colori e per oreficerie il campo non c'è
-    nelle schede movimenti e, per taglie e colori, nemmeno nella **Sintesi
+    Nel **Raffronto Vendite con Prezzi Listino**, quando indichi un canale,
+    la stampa considera solo i movimenti dei clienti anche se il **Tipo
+    Movim.** è `TUTTI`.
+
+    Nelle versioni per taglie e colori e per oreficerie il campo non c'è in
+    **Scheda Movimenti Cliente** e **Scheda Movimenti Cliente -
+    Sostituzioni**; per taglie e colori manca anche nella **Sintesi
     Movimenti Cliente**.
 
 ## Vedi anche
