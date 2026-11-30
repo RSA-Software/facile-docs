@@ -99,6 +99,41 @@ Ortofrutta i lotti restano come prima.
   RCH; il simbolo dell'euro della ricevuta si stampa come *EUR* invece che
   con caratteri strani. Vedi
   [La ricevuta del POS](../moduli/casse-bilance/registratori/rch.md#la-ricevuta-del-pos).
+- **Registratori Custom con lo XON/XOFF: comandi allineati al manuale del
+  costruttore.** Il pagamento con Bancomat lasciava lo scontrino aperto: ora
+  esce come pagamento elettronico, come la carta di credito. Facile non
+  aspetta più dal registratore una risposta che non arriva, e che dava
+  *Cassa OFF-LINE !* a scontrino aperto. Sono stati corretti anche la chiusura
+  giornaliera, la lettura dei reparti, l'omaggio e il pagamento con più buoni
+  pasto; le lettere accentate e le virgolette nelle descrizioni e nella
+  ricevuta del POS non spezzano più i comandi; reso e annullo di uno
+  scontrino dello stesso registratore non riportano più la matricola, e per
+  l'annullo di uno scontrino di un'altra cassa Facile manda le sue vendite
+  prese dall'archivio. La velocità della seriale si imposta nel file nuovo
+  `Custom_XonXoff.ini`. Vedi
+  [Protocollo XON/XOFF](../moduli/casse-bilance/registratori/custom.md#xon-xoff).
+- **Registratori Custom con il protocollo Custom: comandi allineati al manuale
+  5.00 del costruttore.** L'annullo di uno scontrino si chiude sul
+  registratore; per uno scontrino di un'altra cassa Facile manda le sue
+  vendite prese dall'archivio. Il reso non manda più la conferma due volte, e
+  un annullo o un reso rifiutato non lascia il documento aperto né si
+  registra. Il numero dello scontrino si registra di nuovo dopo ogni vendita.
+  Il codice fiscale del cliente entra nel documento come dato
+  dell'acquirente; la parola *TOTALE* nelle descrizioni non fa più rifiutare la
+  vendita; **Correzione** annulla l'ultima operazione; lo sconto in
+  percentuale sul totale della finestra Vendite arriva con il suo importo; i
+  punti fedeltà e la ricevuta del POS escono in fondo allo scontrino; il
+  display cliente accetta le lettere accentate; nel preconto restano virgole
+  e apostrofi; nei resi dalla finestra Vendite il pagamento è in contanti. La
+  domanda sull'azzeramento dei reparti compare dopo la chiusura giornaliera
+  riuscita, e i codici d'errore hanno la spiegazione del manuale nuovo (per
+  esempio *ERR 16 - Fine carta*). Vedi
+  [Protocollo Custom](../moduli/casse-bilance/registratori/custom.md#protocollo-custom).
+- **Codice lotteria, codice fiscale e punti fedeltà bloccavano il POS.** Se la
+  cassa rifiutava uno di questi comandi durante il pagamento, il Pos
+  Touchscreen lo rimandava senza fine e restava bloccato, con qualunque cassa.
+  Ora compare il messaggio della cassa con **Riprova**, **Annulla** e
+  **Ignora**, come per gli altri comandi.
 
 ## Versione 2026 B11.00
 
