@@ -503,12 +503,33 @@ valori di fabbrica.
     Le chiavi sono `=C1` registrazione, `=C2` letture, `=C3` letture e
     azzeramenti, `=C4` programmazione, `=C5` service: ogni sequenza che cambia
     chiave torna in `=C1` alla fine. Nelle descrizioni non sono ammessi la
-    barra, le parentesi tonde e la parola TOTALE: Facile le toglie prima di
-    comporre il comando.
+    barra, le parentesi tonde e la parola TOTALE, scritta in qualunque modo:
+    Facile le toglie prima di comporre il comando.
 
     Con le forme TICKETS l'importo è il totale e la quantità il numero di buoni:
     `=T5/$1000/&2` sono due buoni da cinque euro. È la stessa convenzione dello
     XON/XOFF, dove gli stessi due buoni sono `1000H2*5T`.
+
+## La ricevuta del POS
+
+Quando il cliente paga con il POS collegato a Facile, la ricevuta del POS si
+stampa dentro lo scontrino e, se è prevista, anche nella seconda copia su un
+documento gestionale. Il registratore non accetta alcune scritte nelle righe di
+testo, quindi Facile le cambia prima di mandarle, con tutti e tre i
+collegamenti:
+
+- la parola TOTALE, scritta in qualunque modo (*TOTALE*, *Totale*, anche
+  dentro *SUBTOTALE*), diventa *TOT.*: il registratore la tiene per il totale
+  del documento, e altrimenti rifiuta la riga con
+  *E05 VOCE TOTALE NON AMMESSA* e lo scontrino non viene emesso;
+- il simbolo dell'euro diventa *EUR*, e le virgolette, i trattini e i puntini
+  tipografici diventano quelli semplici;
+- con il web service e il Multidriver la barra e le parentesi tonde diventano
+  spazi; con lo XON/XOFF le virgolette diventano apici.
+
+Con lo XON/XOFF anche le descrizioni degli articoli e le righe dei documenti
+gestionali hanno *TOT.* al posto di TOTALE, come con gli altri due
+collegamenti.
 
 ## Il display cliente
 
@@ -560,7 +581,7 @@ forma di pagamento. Sono quei numeri che vanno scritti nella sezione
 | *La cassa e' occupata: non e' stato eseguito niente. Riprovare fra poco* | Il registratore sta ancora lavorando. | Aspetta qualche secondo e riprova. |
 | *Stampante della cassa: … Non e' stato stampato niente* | Carta esaurita, coperchio aperto o stampante in errore; al posto dei puntini c'è il motivo. | Sistema la stampante della cassa e riprova. |
 | *Sulla cassa c'e' gia' un documento aperto (…): chiuderlo o annullarlo dalla cassa, poi riprovare. Non e' stato stampato niente* | Sul registratore è rimasto aperto un documento, per esempio iniziato dalla tastiera. | Chiudilo o annullalo dalla tastiera della cassa, poi riprova. |
-| *Errore E… … al comando … di … (…). Il documento in corso e' stato annullato: non e' stato emesso nessun documento* | Il registratore ha rifiutato un comando dello scontrino; il messaggio riporta il codice e la descrizione dell'errore e il comando rifiutato. Facile ha annullato il documento rimasto aperto. | Leggi l'errore: per esempio *E16 DOCUMENTO NON RETTIFICABILE O NON ANNULLABILE* su un reso vuol dire che numero, azzeramento o data dello scontrino originale sono sbagliati. Poi **Riprova** o **Annulla**. |
+| *Errore E… … al comando … di … (…). Il documento in corso e' stato annullato: non e' stato emesso nessun documento* | Il registratore ha rifiutato un comando dello scontrino; il messaggio riporta il codice e la descrizione dell'errore e il comando rifiutato. Facile ha annullato il documento rimasto aperto. | Leggi l'errore: per esempio *E16 DOCUMENTO NON RETTIFICABILE O NON ANNULLABILE* su un reso vuol dire che numero, azzeramento o data dello scontrino originale sono sbagliati; *E05 VOCE TOTALE NON AMMESSA* vuol dire che una riga conteneva la parola TOTALE (vedi *La ricevuta del POS* nella pagina dei registratori RCH). Poi **Riprova** o **Annulla**. |
 | *La risposta della cassa non e' arrivata (…) … controllare sulla cassa se l'operazione e' stata registrata prima di riprovare* | La rete è caduta mentre lo scontrino partiva, e Facile non riesce a stabilire dalla cassa se è uscito. | Guarda sulla cassa se lo scontrino è stato stampato. Con **Riprova** Facile ricontrolla sulla cassa prima di rimandare qualcosa. |
 | *Errore ! La lettura dei reparti non e' prevista dai registratori RCH collegati in XON/XOFF* | Con lo XON/XOFF hai chiesto la lettura o l'azzeramento dei reparti, che il registratore non prevede. | Premi **Annulla**: **Riprova** ripropone lo stesso messaggio. |
 | *La lettura dei reparti non e' prevista dal web service dei registratori RCH* | Con `RCH WEB SERVICE` hai chiesto la lettura o l'azzeramento dei reparti. | Non applicabile: usa la lettura giornaliera, oppure leggi i reparti dalla tastiera del registratore. |
