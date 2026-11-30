@@ -55,10 +55,11 @@ Prima di usare questa maschera occorre:
 
 ![Chiusura lotti](../../assets/img/anagrafiche/chiusura-lotti.png)
 
-In alto quattro riquadri: **Periodo** e **Selezione** dicono quali lotti
-guardare, **Soglia** quali spuntare, **Residuo** se azzerarne il residuo.
-Sotto c'è la griglia, un lotto per riga con la spunta nella prima colonna, e in
-fondo i pulsanti con il conteggio dei lotti in lista e di quelli spuntati:
+In alto la barra dei comandi, poi quattro riquadri: **Periodo** e
+**Selezione** dicono quali lotti guardare, **Soglia** quali spuntare,
+**Residuo** se azzerarne il residuo. Sotto c'è la griglia, un lotto per riga
+con la spunta nella prima colonna, e in fondo il conteggio dei lotti in lista e
+di quelli spuntati:
 *Lotti aperti: N, selezionati: M*, oppure *Lotti chiusi il gg/mm/aaaa: N,
 selezionati: M* quando la lista è quella da riaprire.
 
@@ -119,7 +120,7 @@ tipi; il valore dell'altro non si può scrivere.
 | **F3 - Mostra** | ++f3++ | Carica in griglia i lotti aperti a oggi che rispettano i criteri. |
 | **F2 - Chiudi** | ++f2++ | Chiude i lotti spuntati, dopo la conferma. È attivo solo sulla lista dei lotti aperti, con almeno una riga spuntata. |
 | **F4 - Riapri** | ++f4++ | In due tempi: la prima volta mostra i lotti chiusi nella **Data di chiusura**, la seconda riapre quelli spuntati. |
-| **Esci** | ++esc++ | Chiude la maschera. |
+| Uscita | ++esc++ | Chiude la maschera. |
 | Guida | ++f1++ | Apre questa pagina. |
 | Elenco valori | ++f10++, ++space++ o doppio clic | Su **Reparto**, **Categoria**, **Fornitore** e **Causale**, apre l'elenco da cui scegliere. |
 | Consultazione | ++f11++ | Apre la finestra **Consultazione**. |
