@@ -67,7 +67,7 @@ della finestra dice quale stampa si è aperta.
     prevede, **Tipo Vendita** per distinguere normale, trasfert, conto
     servizi e delivery.
 
-    **Chi**: **Cliente**, **Destinazione**, **Agente**, **Gruppo**.
+    **Chi**: **Cliente**, **Canale**, **Destinazione**, **Agente**, **Gruppo**.
 
     **Che merce**: **Articolo**, **Lotto**, **Cod. Iva**, **Gruppo Mix**,
     **Reparto**, **Cat. Merceol.**, **Marchio**, **Stagione**,
@@ -81,6 +81,7 @@ della finestra dice quale stampa si è aperta.
 |---|:---:|---|---|
 | **Data Iniziale**, **Data Finale** | ● | Il periodo da esaminare. | date |
 | **Cliente** | | Restringe a un cliente. | codice |
+| **Canale** | | Restringe ai clienti di un [canale di vendita](../altre-tabelle/canali-di-vendita.md). C'è in tutte le stampe del sottomenu tranne il giornale dei prodotti fiscali; nel **Confronto Vendite - Sostituzioni** sta in alto, accanto alle date. | codice |
 | **Articolo** | | Restringe a un articolo. | codice |
 | **Deposito** | | Restringe a un [deposito](depositi.md). | codice |
 | **Agente** | | Restringe a un [agente](../anagrafiche/anagrafica-agenti.md). | codice |
@@ -165,6 +166,20 @@ della finestra dice quale stampa si è aperta.
     La stampa gemella **Omaggi e Sconti Merce** lavora in modo diverso: non
     guarda una casella ma i numeri, e prende le righe con **sconto al cento
     per cento** o **prezzo a zero**.
+
+!!! note "Il canale è quello che il cliente ha oggi"
+
+    Il filtro **Canale** guarda il canale di vendita scritto **adesso**
+    nell'anagrafica del cliente, non quello che aveva quando è stato fatto il
+    movimento. Se sposti un cliente da un canale a un altro, anche le sue
+    vendite passate escono sotto il canale nuovo.
+
+    I movimenti senza cliente, come le vendite al banco, non appartengono a
+    nessun canale: compaiono solo quando il **Canale** è vuoto.
+
+    Nelle versioni per taglie e colori e per oreficerie il campo non c'è
+    nelle schede movimenti e, per taglie e colori, nemmeno nella **Sintesi
+    Movimenti Cliente**.
 
 ## Vedi anche
 
