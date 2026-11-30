@@ -73,6 +73,14 @@ gli stati `APERTI` e `CHIUSI` di
 che ora elenca anche i lotti con una chiusura programmata. Nella versione
 Ortofrutta i lotti restano come prima.
 
+### Miglioramenti
+
+- **[Codice Minsan nella stampa dell'anagrafica articoli](../moduli/anagrafiche/stampe-articoli.md).**
+  Nella **Stampa Anagrafica** degli articoli, per i medicinali che hanno il
+  **Cod. Minsan** il codice esce su una seconda riga sotto la descrizione,
+  preceduto dalla parola «Minsan». Gli articoli senza codice si stampano come
+  prima.
+
 ### Correzioni
 
 - **Solo Bevande. Fatture con più vuoti resi che merce venduta.** Quando la

@@ -140,7 +140,7 @@ Il programma richiede sempre la **Descrizione** e il **Cod. Iva**. Il
 | Coef. Convers. | | Coefficiente per convertire l'unità del fornitore nella propria. | Numero |
 | Codice Assoc. | | Codice dell'articolo presso l'associazione o il consorzio. | Testo |
 | Web Id | | Identificativo dell'articolo sul sito web. Compare solo se nei dati dell'azienda è attiva la gestione web, e non è modificabile. | Numero |
-| Cod. Minsan | | Il codice ministeriale del prodotto (AIC o Minsan), con cui il medicinale è identificato nelle comunicazioni al Ministero della Salute. Può restare vuoto. Compare solo con la [gestione farmaceutica](ditte.md#attivare-la-gestione-farmaceutica) attiva. | 9 cifre, oppure la lettera E seguita da 8 cifre |
+| Cod. Minsan | | Il codice ministeriale del prodotto (AIC o Minsan), con cui il medicinale è identificato nelle comunicazioni al Ministero della Salute. Può restare vuoto. Compare solo con la [gestione farmaceutica](ditte.md#attivare-la-gestione-farmaceutica) attiva. Esce anche nella [Stampa Anagrafica](stampe-articoli.md), sotto la descrizione. | 9 cifre, oppure la lettera E seguita da 8 cifre |
 | Soggetto a Tracciabilità | | Segna i medicinali soggetti alla tracciabilità del farmaco, i cui movimenti vanno comunicati al Ministero della Salute. Compare solo con la gestione farmaceutica attiva. | Casella |
 
 Sopra le schede compaiono, quando ricorrono, le indicazioni **PROMO** —

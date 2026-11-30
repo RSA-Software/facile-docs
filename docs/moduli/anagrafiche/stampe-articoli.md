@@ -30,7 +30,7 @@ Queste sono le venti voci, con il titolo che compare in alto:
 
 | Voce di menu | Titolo della finestra | Cosa stampa |
 |---|---|---|
-| **Stampa Anagrafica** | Stampa Anagrafica Articoli | L'anagrafica completa degli articoli. |
+| **Stampa Anagrafica** | Stampa Anagrafica Articoli | L'anagrafica completa degli articoli. Per gli articoli che hanno il **Cod. Minsan**, il codice esce sotto la descrizione. |
 | **Stampa Sintetica Andamento Articoli** | Stampa Sintetica Articoli | Il prospetto sintetico dell'andamento. |
 | **Stampa Esistenza** | Stampa Esistenza Articoli | Le giacenze. Nella versione Taglie e Colori apre prima una maschera propria. |
 | **Stampa Impostazioni Scorte Min/Max** | Stampa Impostazioni Scorte Min/Max | Le scorte impostate su ogni articolo. |
