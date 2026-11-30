@@ -91,6 +91,14 @@ Ortofrutta i lotti restano come prima.
   virgola, e i numeri scritti con il `+` davanti non si saldano più con il
   successivo né perdono l'ultima cifra. Vedi
   [SMS](../introduzione/menu-file-e-guida.md#sms).
+- **Registratori RCH: la ricevuta del POS annullava lo scontrino.** Una riga
+  della ricevuta con la parola *Totale* faceva rifiutare lo scontrino al
+  registratore con *E05 VOCE TOTALE NON AMMESSA*: Facile la cambiava solo se
+  era scritta tutta in maiuscolo, e con lo XON/XOFF non la cambiava affatto.
+  Ora diventa *TOT.* in qualunque modo sia scritta, con tutti i collegamenti
+  RCH; il simbolo dell'euro della ricevuta si stampa come *EUR* invece che
+  con caratteri strani. Vedi
+  [La ricevuta del POS](../moduli/casse-bilance/registratori/rch.md#la-ricevuta-del-pos).
 
 ## Versione 2026 B11.00
 
