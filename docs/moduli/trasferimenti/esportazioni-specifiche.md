@@ -185,8 +185,9 @@ Usa `COMPLETA` solo quando il punto vendita va riallineato da capo.
 | *Impossibile creare il File!* | Facile non riesce a scrivere il file. | Controlla che la cartella esista e sia scrivibile. |
 | *Impossibile aprire il file !* | Idem, in esportazione SAGI. | Come sopra. |
 | *Non è stato trovato nessun record di vendita !* | Nella data indicata non c'è venduto. | Controlla la data. |
-
 | *File di configurazione non trovato!<br><br>…\cfg\exp_mobile_NNNNN.ini* | Manca il file di configurazione di Facile Mobile per questa ditta. | Lo prepara l'assistenza: senza, l'esportazione non parte. |
+| *Agente N - Nome: il filtro … non si può tradurre (…).<br><br>I dati di questo agente non vengono generati: correggi il filtro nel file<br>…\cfg\exp_mobile_NNNNN.ini* | **Genera Dati per Facile Mobile**: il filtro di quell'agente, nel file di configurazione, nomina un campo che l'archivio non ha o usa un'espressione che il programma non sa leggere. Fra parentesi c'è il motivo. L'agente viene saltato, perché senza il suo filtro riceverebbe dati non suoi; gli altri agenti vengono generati normalmente. | Fai correggere il filtro all'assistenza, poi rilancia la generazione. |
+| *Agente N - Nome: il filtro … non è valido (…).<br><br>I dati di questo agente non vengono generati: correggi il filtro nel file<br>…\cfg\exp_mobile_NNNNN.ini* | **Genera Dati per Facile Mobile**: il filtro di quell'agente scritto direttamente in SQL, nel file di configurazione, viene rifiutato dal database. Fra parentesi c'è la risposta del database. L'agente viene saltato prima di generare qualsiasi dato; gli altri agenti vengono generati normalmente. | Fai correggere il filtro all'assistenza, poi rilancia la generazione. |
 | *Confermi l' esportazione completa ?* | Si è scelto `COMPLETA`. | **Sì** rimanda tutto da capo. La risposta preimpostata è **No**. |
 | *Confermi l' esportazione di tutte le variazioni dall' inizio dell' anno ?* | Si è scelto `VARIAZIONI DA INIZIO ANNO`. | Come sopra. |
 | *Per il deposito selezionato l' esportazione risulta disabilitata !* | Il [deposito](../magazzino/depositi.md) è marcato come escluso dall'esportazione. | Scegli un altro deposito, o togli il segno sulla scheda del deposito. |
@@ -259,7 +260,7 @@ Usa `COMPLETA` solo quando il punto vendita va riallineato da capo.
     tablet**.
 
     Tutta la configurazione — server, utente e password FTP, quali agenti sono
-    abilitati, con quali filtri e in che formato — sta in un file nella
+    abilitati e con quali filtri — sta in un file nella
     cartella `cfg` con il numero della ditta nel nome. **Non si imposta dal
     programma**: lo prepara l'assistenza, ed è il file che il primo messaggio
     di errore nomina quando manca.

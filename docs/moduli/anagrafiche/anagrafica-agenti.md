@@ -314,16 +314,20 @@ vuoto la voce **Modifica** non apre nulla e non dà alcun messaggio.
 !!! info "Che cosa viene mandato, e come"
 
     La generazione produce **un file JSON per tabella** nella cartella
-    `out` di Facile, lo comprime in uno **zip** e lo carica sul server
-    FTP **agente per agente**. Se nella configurazione è attivo
-    `single_file`, i dati viaggiano invece in un unico file.
+    `out` di Facile e lo carica sul server FTP **agente per agente**.
+    Di norma tutti i file di un agente viaggiano compressi in un unico
+    **zip**; se nella configurazione è attivo `single_file`, ogni
+    tabella ha invece uno zip suo.
 
-    Le tabelle esportate sono ventidue: agenti, articoli, banche,
-    barcode, clienti, depositi, destinazioni, ditte, documenti,
-    fornitori, listini, lotti, marchi, misure, pagamenti, reparti,
-    riferimenti, scadenze, stagioni, tabelle, vettori e zone. Ognuna
-    ha un **filtro** proprio, così a ciascun agente arriva solo la
-    parte che lo riguarda.
+    Le tabelle esportate sono trentatré: ditte, pagamenti, categorie
+    economiche, agenti, tabelle, banche, vettori, zone, unità di
+    misura, canali di vendita, clienti, destinazioni, riferimenti,
+    scadenze, codici IVA, reparti, categorie merceologiche, stagioni,
+    fornitori, depositi, articoli, codici a barre, lotti, listini,
+    documenti e loro righe, associazioni gruppi, marchi, causali di
+    trasporto, agganci e note dei documenti, contatori degli articoli
+    e banchi conservatori. Ognuna può avere un **filtro** proprio,
+    così a ciascun agente arriva solo la parte che lo riguarda.
 
     Insieme ai dati partono anche le **immagini degli articoli**, che
     hanno un intervallo di aggiornamento loro.
