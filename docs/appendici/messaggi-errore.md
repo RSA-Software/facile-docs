@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-02 — **1296 messaggi**.
+Aggiornato al 2026-12-03 — **1304 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -540,6 +540,7 @@ Aggiornato al 2026-12-02 — **1296 messaggi**.
 | *Il lotto selezionato è stato chiuso e non può essere utilizzato!* | [Produzione](../moduli/magazzino/produzione.md) | Il lotto indicato è chiuso alla data del movimento: la sua **Fine Vendita** è in quel giorno o prima. | Scegline un altro, oppure, se è stato chiuso per sbaglio, riaprilo da [Chiusura Lotti](../moduli/anagrafiche/chiusura-lotti.md) o togli la **Fine Vendita** dalla scheda del lotto. |
 | *Il numero delle cifre non può essere pari a 0!* | [Ditte](../moduli/anagrafiche/ditte.md) | Nel formato seriale da contatore manca il numero di cifre. | Compila **Cifre**. |
 | *Il numero deve avere 2 decimali.<br>Non ci devono essere separatori di migliaia e il separatore decimale deve essere il . (punto)!* / *Il numero deve avere al massimo 2 decimali.<br>…* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | **Rif. Numero** non è scritto come lo vuole la fattura elettronica. | Scrivilo con il punto e al massimo due decimali, per esempio `1250.50`. |
+| *Il numero di telefono non è corretto.* | [Licenza](../moduli/utility/gestione-licenza.md) | Il numero contiene lettere o altri segni, ha il `+` in mezzo, o ha meno di 6 o più di 15 cifre. | Correggilo. |
 | *Il numero massimo accettabile di righe di pagamento con buoni pasto e' 5 !* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Più di cinque righe di buoni pasto. | Vanno raggruppate. |
 | *Il programma deve collegarsi al server licenze. Controlla la connessione a Internet e premi Riprova, oppure usa il rinnovo offline da Licenza….* | [Licenza](../moduli/utility/gestione-licenza.md) | Il PC non si collega al server da troppo tempo. | Collegati a Internet e premi **Riprova**, oppure **Licenza…** ▸ **Rinnovo offline…**. |
 | *Il record richiesto non è presente in archivio.* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | Un codice richiamato dal documento non esiste più. | Controllare i codici della testata. |
@@ -767,9 +768,13 @@ Aggiornato al 2026-12-02 — **1296 messaggi**.
 | *In archivio è già presente un record con lo stesso codice.* | [Zone](../moduli/anagrafiche/zone.md) | Il codice digitato è già di un'altra zona. | Cambia codice. |
 | *Indicare come paga il cliente!<br><br>Scrivere l'importo in Contante, in Pagamento Elettronico o in entrambi.* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Solo Taglie e Colori - Calzature. Hai premuto **F2 - OK** senza scrivere nessun pagamento. | Scrivi l'importo in **Contante**, in **Pagamento Elettronico** o in entrambi, poi premi di nuovo **F2 - OK**. |
 | *Indicare il Metodo solo se acconto diverso da Zero!* | [Liquidazione IVA e ventilazione](../moduli/contabilita/liquidazione-iva.md) | Si è indicato il metodo di calcolo dell'acconto senza avere un acconto. | Azzera il metodo, oppure indica l'acconto. |
+| *Indicare il numero di telefono.* | [Licenza](../moduli/utility/gestione-licenza.md) | Nella richiesta di licenza manca il telefono. | Scrivilo. |
 | *Indicare il tipo di pagamento !* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | Manca il [tipo di pagamento](../moduli/contabilita/tipi-di-pagamento.md). | Va indicato: da lì nascono le scadenze. |
 | *Indicare la data di chiusura.* | [Chiusura lotti](../moduli/anagrafiche/chiusura-lotti.md) | La **Data di chiusura** è vuota. | Scrivila. |
 | *Indicare la data di inizio di applicazione del regime Iva per Cassa. …* | [Ditte](../moduli/anagrafiche/ditte.md) | È stata attivata l'IVA per cassa senza indicare la decorrenza. | Indica la data. |
+| *Indicare la partita IVA.* | [Licenza](../moduli/utility/gestione-licenza.md) | Nella richiesta di licenza manca la partita IVA. | Scrivila. |
+| *Indicare la ragione sociale.* | [Licenza](../moduli/utility/gestione-licenza.md) | Nella richiesta di licenza manca la ragione sociale. | Scrivila e premi di nuovo **F7 - Stampa**. |
+| *Indicare l'indirizzo email.* | [Licenza](../moduli/utility/gestione-licenza.md) | Nella richiesta di licenza manca l'email. | Scrivi l'indirizzo a cui vuoi ricevere il seriale. |
 | *Indicare l'intervallo delle date di inizio vendita.* | [Chiusura lotti](../moduli/anagrafiche/chiusura-lotti.md) | Manca una delle due date di inizio vendita, oppure **al** è prima di **dal**. | Correggi il periodo. |
 | *Indicare solo uno tra articolo regalo e paniere articoli!* | [Promozioni](../moduli/vendite/promozioni.md) | Su un'offerta a regalo sono stati indicati sia l'articolo omaggio sia il paniere. | Lascia uno solo dei due. |
 | *Indirizzo della cassa non configurato in cfg\RCH_WebService.ini* | [Registratori telematici RCH](../moduli/casse-bilance/registratori/rch.md) | Nel file manca l'indirizzo del registratore. | Scrivi l'indirizzo nella chiave `ip`. |
@@ -851,6 +856,8 @@ Aggiornato al 2026-12-02 — **1296 messaggi**.
 | *La Partita IVA digitata risulta già presente in archivio! Vuoi Continuare?* | [Anagrafica clienti](../moduli/anagrafiche/anagrafica-clienti.md) | La stessa partita IVA è già di un altro cliente. | Verifica di non stare duplicando un cliente già presente. |
 | *La Partita IVA digitata risulta già presente in archivio! Vuoi Continuare?* | [Anagrafica fornitori](../moduli/anagrafiche/anagrafica-fornitori.md) | La stessa partita IVA è già di un altro fornitore. | Verifica di non stare duplicando un fornitore già presente. |
 | *La Partita IVA digitata risulta già presente in archivio! Vuoi Continuare?* | [Rubrica](../moduli/anagrafiche/rubrica.md) | La stessa partita IVA è già di un altro contatto. Il controllo vale solo in inserimento. | Verifica di non stare duplicando un contatto già presente. |
+| *La partita IVA non è corretta: controllare le cifre.* | [Licenza](../moduli/utility/gestione-licenza.md) | Le cifre sono 11, ma una è sbagliata: la cifra di controllo non torna. | Ricontrolla le cifre una per una. |
+| *La partita IVA non è corretta: deve avere 11 cifre.* | [Licenza](../moduli/utility/gestione-licenza.md) | La partita IVA ha più o meno di 11 cifre, o contiene lettere. | Ricopiala dai documenti della ditta. |
 | *La procedura permette l' acquisizione dei dati dell' anno allo storico dei movimenti.<br>Per essere eseguita puo' essere necessario parecchio tempo.<br>Vuoi Continuare ?* | [Manutenzione degli archivi](../moduli/utility/manutenzione-archivi.md) | Hai avviato l'aggiornamento dello storico. | **Sì** procede. La risposta preimpostata è **No**. |
 | *La procedura permette la rimozioni dei dati dell' anno dallo storico dei movimenti.<br>Per essere eseguita puo' essere necessario parecchio tempo.<br>Vuoi Continuare ?* | [Manutenzione degli archivi](../moduli/utility/manutenzione-archivi.md) | Hai avviato la rimozione dallo storico. | **Sì** procede. |
 | *La Quantita' indicata e' pari a Zero !<br>Vuoi eliminare la riga ?* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Quantità a zero. | **Sì** toglie la riga. |
@@ -885,6 +892,7 @@ Aggiornato al 2026-12-02 — **1296 messaggi**.
 | *Lettura terminali fallita!* | [Impostazioni della postazione](../moduli/utility/impostazioni-postazione.md) | **F4 - Cerca** non ha ottenuto l'elenco. | Come sopra. |
 | *L' IBAN non supera il controllo del carattere di verifica: potrebbe esserci un errore di battitura. Vuoi salvare lo stesso ?* | [Banche](../moduli/contabilita/banche.md) | L' **IBAN** è compilato ma non torna: quasi sempre è una cifra sbagliata o persa. Il controllo non viene fatto se il campo è vuoto. | Rileggi l' IBAN. Se sei certo che sia giusto - può capitare con banche estere - rispondi **Sì**: il salvataggio non viene impedito. |
 | *L' importo indicato è superiore al totale delle scadenze !* | [Distinte di incasso e di pagamento](../moduli/scadenze/distinte-incasso-pagamento.md) | L'importo dell'incasso supera quello che c'è da incassare. | Correggi l'importo. |
+| *L'indirizzo email non è corretto.* | [Licenza](../moduli/utility/gestione-licenza.md) | L'indirizzo non ha la forma di un'email: manca la chiocciola, il punto dopo la chiocciola, o contiene spazi. | Correggilo. |
 | *L'intervallo di date selezionato non sembra essere congruo con la data di emissione delle fatture!.<br>Vuoi continuare?* | [Emissione fatture da documenti](../moduli/vendite/emissione-fatture-da-documenti.md) | Le date sono insolite ma ammesse. | Controlla prima di rispondere **Sì**. |
 | *L'invio dei dati di vendita non e' andato a buon fine.<br>Si consiglia di ripetere la procedura<br>Vuoi interrompere l'Azzeramento Fiscale?* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | I dati di vendita non sono arrivati in archivio. | **Sì**: meglio fermarsi e ripetere che chiudere il giorno con dati mancanti. |
 | *Listino non trovato in archivio!* | [Conferma e confronto dei listini](../moduli/listini-vendita/controllo-listini.md) | Il codice indicato in **Listino di Riferimento** o **Listino Target** non esiste. | Correggi il codice o crea il listino nella tabella dei listini. |

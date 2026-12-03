@@ -1,6 +1,6 @@
 ---
 title: Licenza
-description: "La licenza digitale di Facile: attivazione con il seriale, moduli, PC senza Internet, passaggio dalla licenza precedente e spostamento su un altro computer."
+description: "La licenza digitale di Facile: richiesta della licenza, attivazione con il seriale, moduli, PC senza Internet, passaggio dalla licenza precedente e spostamento su un altro computer."
 modulo: Utility
 maschera_id: IDD_RSAREGISTER_LICENZA
 ---
@@ -26,6 +26,7 @@ quando si cambia computer.
 
 | Situazione | Cosa si fa qui |
 |---|---|
+| Non hai ancora il seriale | Si compila la richiesta di licenza con i dati della ditta, la si stampa e la si manda a R.S.A. |
 | PC nuovo, collegato a Internet | Si scrive il seriale e si attiva. |
 | PC senza Internet | Si crea un file di richiesta, lo si manda a R.S.A. e si importa il file di risposta. |
 | Modulo acquistato in seguito | Si richiede il modulo per questa postazione, o lo si rilascia per usarlo su un'altra. |
@@ -74,6 +75,28 @@ comparire ogni volta.
 | **Nome del PC** | | Il nome con cui R.S.A. vede la postazione. Propone il nome di Windows: cambialo se vuoi riconoscere meglio la postazione. | testo |
 | **Moduli** | | I moduli acquistati da usare su questo PC: si spuntano. | CONNETTORE E-COMMERCE, CASSE AUTOMATICHE, SCAMBIO DATI FTP, ETICHETTE ELETTRONICHE |
 
+### Richiesta di licenza
+
+La finestra che si apre con **Richiedi licenza...** raccoglie i dati della
+ditta da comunicare a R.S.A.
+
+![La richiesta di licenza](../../assets/img/utility/licenza-richiesta.png)
+
+| Campo | Obbl. | Descrizione | Valori ammessi |
+|---|:---:|---|---|
+| **Ragione sociale** | ● | La ditta a cui va intestata la licenza. | testo |
+| **Referente** | | La persona da contattare. | testo |
+| **Indirizzo**, **CAP**, **Comune**, **Prov.** | | La sede della ditta. | testo |
+| **Partita IVA** | ● | Si può incollare anche con `IT` davanti, spazi e punti: il programma la ripulisce. | 11 cifre |
+| **Codice fiscale** | | Il codice fiscale della ditta. | testo |
+| **Email** | ● | L'indirizzo a cui R.S.A. manda il seriale. | un indirizzo email |
+| **Telefono** | ● | Un numero a cui essere richiamati. Sono ammessi spazi, barra, trattino, punto, parentesi e il `+` iniziale del prefisso internazionale. | da 6 a 15 cifre |
+| **Edizione richiesta** | | L'edizione che vuoi acquistare. | Lite, Small, Professional, Evolution |
+| **Programma** | | Il programma e la versione installati. Non si modifica. | |
+
+Se l'archivio è già configurato, i dati della ditta sono già compilati. Quello
+che scrivi viene ricordato su questo PC: riaprendo la finestra lo ritrovi.
+
 ### Dopo l'attivazione
 
 Il riepilogo riporta **Licenza**, **Cliente**, **Edizione**, **Scadenza** (o
@@ -93,10 +116,19 @@ questo PC.
 | **Rilascia modulo** | | Toglie a questo PC il modulo selezionato, che si può usare su un'altra postazione. |
 | **Richiesta offline…** | | Salva il file di richiesta (.req) da mandare a R.S.A. Dopo l'attivazione si chiama **Rinnovo offline…**. |
 | **Importa risposta…** | | Importa il file di risposta (.rsp) di R.S.A. |
+| **Richiedi licenza...** | | Apre la richiesta di licenza: i dati della ditta da stampare e mandare a R.S.A. C'è solo finché questo PC non ha una licenza attiva. |
 | **Disattiva questa postazione** | | Libera la postazione: la licenza si può attivare su un altro PC. Il programma si chiude. |
 | **Esci** | ++esc++ | Chiude la finestra. |
 
 ## Come si fa
+
+### Richiedere la licenza
+
+1. Apri **Menu ▸ Utility ▸ Licenza...** e premi **Richiedi licenza...**.
+2. Compila i dati della ditta: **Ragione sociale**, **Partita IVA**, **Email** e **Telefono** sono obbligatori.
+3. Scegli l'**Edizione richiesta**.
+4. Premi **F7 - Stampa**: si apre il foglio della richiesta, con i tuoi dati, il programma installato e il nome del computer.
+5. Stampa il foglio, oppure salvalo in PDF dall'anteprima, e mandalo a R.S.A.: riceverai per email il seriale con cui attivare il PC.
 
 ### Attivare il PC con il seriale
 
@@ -158,6 +190,14 @@ scritto.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Indicare la ragione sociale.* | Nella richiesta di licenza manca la ragione sociale. | Scrivila e premi di nuovo **F7 - Stampa**. |
+| *Indicare la partita IVA.* | Nella richiesta di licenza manca la partita IVA. | Scrivila. |
+| *La partita IVA non è corretta: deve avere 11 cifre.* | La partita IVA ha più o meno di 11 cifre, o contiene lettere. | Ricopiala dai documenti della ditta. |
+| *La partita IVA non è corretta: controllare le cifre.* | Le cifre sono 11, ma una è sbagliata: la cifra di controllo non torna. | Ricontrolla le cifre una per una. |
+| *Indicare l'indirizzo email.* | Nella richiesta di licenza manca l'email. | Scrivi l'indirizzo a cui vuoi ricevere il seriale. |
+| *L'indirizzo email non è corretto.* | L'indirizzo non ha la forma di un'email: manca la chiocciola, il punto dopo la chiocciola, o contiene spazi. | Correggilo. |
+| *Indicare il numero di telefono.* | Nella richiesta di licenza manca il telefono. | Scrivilo. |
+| *Il numero di telefono non è corretto.* | Il numero contiene lettere o altri segni, ha il `+` in mezzo, o ha meno di 6 o più di 15 cifre. | Correggilo. |
 | *Il seriale non è scritto correttamente.* | Il seriale non ha la forma giusta. | Ricopialo dall'email. |
 | *Seriale non riconosciuto per questo programma.* | Il seriale non esiste, o è di un altro programma. | Controlla l'email; altrimenti contatta R.S.A. |
 | *Non ci sono postazioni libere per l'edizione Professional. Libere: Lite 0, Small 0, Evolution 0.* | Tutte le postazioni di quell'edizione sono già attivate. Il messaggio cambia con l'edizione e indica le postazioni libere delle altre. | Disattiva una postazione che non usi più, o scegli un'edizione con postazioni libere. |
