@@ -90,7 +90,7 @@ ditta da comunicare a R.S.A.
 | **Partita IVA** | ● | Si può incollare anche con `IT` davanti, spazi e punti: il programma la ripulisce. | 11 cifre |
 | **Codice fiscale** | | Il codice fiscale della ditta. | testo |
 | **Email** | ● | L'indirizzo a cui R.S.A. manda il seriale. | un indirizzo email |
-| **Telefono** | ● | Un numero a cui essere richiamati. Sono ammessi spazi, barra, trattino, punto, parentesi e il `+` iniziale del prefisso internazionale. | da 6 a 15 cifre |
+| **Telefono** | ● | Un numero a cui essere richiamati. Sono ammessi spazi, barra, trattino, punto, parentesi e il `+` iniziale del prefisso internazionale, anche fra parentesi: `(+39)`. | da 6 a 15 cifre |
 | **Edizione richiesta** | | L'edizione che vuoi acquistare. | Lite, Small, Professional, Evolution |
 | **Programma** | | Il programma e la versione installati. Non si modifica. | |
 
@@ -195,9 +195,10 @@ scritto.
 | *La partita IVA non è corretta: deve avere 11 cifre.* | La partita IVA ha più o meno di 11 cifre, o contiene lettere. | Ricopiala dai documenti della ditta. |
 | *La partita IVA non è corretta: controllare le cifre.* | Le cifre sono 11, ma una è sbagliata: la cifra di controllo non torna. | Ricontrolla le cifre una per una. |
 | *Indicare l'indirizzo email.* | Nella richiesta di licenza manca l'email. | Scrivi l'indirizzo a cui vuoi ricevere il seriale. |
-| *L'indirizzo email non è corretto.* | L'indirizzo non ha la forma di un'email: manca la chiocciola, il punto dopo la chiocciola, o contiene spazi. | Correggilo. |
+| *L'indirizzo email non è corretto.* | L'indirizzo non ha la forma di un'email: manca la chiocciola o il punto dopo la chiocciola, ci sono spazi, due punti di seguito, o più indirizzi nello stesso campo. | Scrivi un solo indirizzo, senza il nome davanti. |
 | *Indicare il numero di telefono.* | Nella richiesta di licenza manca il telefono. | Scrivilo. |
-| *Il numero di telefono non è corretto.* | Il numero contiene lettere o altri segni, ha il `+` in mezzo, o ha meno di 6 o più di 15 cifre. | Correggilo. |
+| *Il numero di telefono non è corretto.* | Il numero contiene lettere o altri segni, ha il `+` in mezzo, o ha meno di 6 o più di 15 cifre. Succede anche scrivendo due numeri nello stesso campo. | Scrivi un solo numero e correggilo. |
+| *I dati non possono essere ricordati su questo PC: alla prossima apertura andranno riscritti.* | Il programma non riesce a scrivere nella cartella delle licenze. La stampa si fa lo stesso. | Nessuna azione per stampare; se succede ogni volta, contatta R.S.A. |
 | *Il seriale non è scritto correttamente.* | Il seriale non ha la forma giusta. | Ricopialo dall'email. |
 | *Seriale non riconosciuto per questo programma.* | Il seriale non esiste, o è di un altro programma. | Controlla l'email; altrimenti contatta R.S.A. |
 | *Non ci sono postazioni libere per l'edizione Professional. Libere: Lite 0, Small 0, Evolution 0.* | Tutte le postazioni di quell'edizione sono già attivate. Il messaggio cambia con l'edizione e indica le postazioni libere delle altre. | Disattiva una postazione che non usi più, o scegli un'edizione con postazioni libere. |
