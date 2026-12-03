@@ -110,6 +110,8 @@ viene scritta in **rosso**.
 Serve quando una sola fattura copre due o più avanzamenti, per esempio due
 milestone raggiunte insieme.
 
+![Importo da assegnare](../../assets/img/contabilita/avanzamento-importo.png)
+
 1. Apri il primo avanzamento con **Modifica** e, nell'elenco in basso, fai
    doppio clic sulla fattura.
 2. Nella finestra **Importo da assegnare** leggi **Imponibile fattura** e
