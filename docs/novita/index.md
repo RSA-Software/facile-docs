@@ -16,7 +16,7 @@ una versione specifica del programma lo dicono in apertura, per esempio
 Non sono elencate le modifiche interne, che non cambiano nulla a video, e
 quelle dei prodotti che hanno un manuale proprio, come Hotel e RistoFacile.
 
-## Versione 2026 B11.01
+## Versione 2026 B12.00
 
 In preparazione.
 
@@ -75,6 +75,13 @@ Ortofrutta i lotti restano come prima.
 
 ### Miglioramenti
 
+- **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
+  La password del server di posta in uscita, sia quella della ditta sia quella
+  personale dell'utente, in archivio non è più leggibile: viene cifrata al
+  salvataggio. Al primo avvio dopo l'aggiornamento Facile cifra da solo le
+  password già presenti; l'invio delle email continua a funzionare come prima
+  e non c'è niente da reinserire. In Facile Next il campo della password si
+  presenta vuoto: si scrive solo quando la si vuole cambiare.
 - **[Codice Minsan nella stampa dell'anagrafica articoli](../moduli/anagrafiche/stampe-articoli.md).**
   Nella **Stampa Anagrafica** degli articoli, per i medicinali che hanno il
   **Cod. Minsan** il codice esce su una seconda riga sotto la descrizione,
