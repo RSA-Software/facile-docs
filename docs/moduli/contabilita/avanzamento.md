@@ -44,8 +44,8 @@ Prima di usare questa maschera occorre:
 
 Una finestra sola. In alto i dati dell'avanzamento — numero, percentuale,
 descrizione, ritenuta e i totali; al centro le **fatture collegate**, in basso
-quelle **non ancora utilizzate**, e fra i due elenchi i comandi per spostare
-una fattura dall'uno all'altro.
+quelle che hanno **una parte ancora da assegnare**, e fra i due elenchi i
+comandi per spostare una fattura dall'uno all'altro.
 
 Il titolo e il nome del primo campo cambiano con il tipo del contratto:
 *Milestone* per un contratto a milestone, *SAL* per un contratto a stati
@@ -61,11 +61,11 @@ avanzamento.
 | **Descrizione** | | Che cosa comprende l'avanzamento. È un campo **su più righe**. | Fino a 512 caratteri |
 | **% Ritenuta** | | La percentuale di ritenuta a garanzia da trattenere. È l'**unico** dei campi importo che si digita. | Numero con decimali |
 | **Importo Ritenuta** | | **Sola lettura**, in evidenza. È l'importo fatturato per la percentuale di ritenuta. | Calcolato |
-| **Imp. Fatturato** | | **Sola lettura**. L'imponibile delle fatture collegate: totale del documento meno l'IVA. | Calcolato |
-| **IVA** | | **Sola lettura**. L'IVA delle fatture collegate. | Calcolato |
+| **Imp. Fatturato** | | **Sola lettura**. La somma degli imponibili assegnati a questo avanzamento dalle fatture collegate: di ogni fattura conta la parte che gli hai attribuito, non l'intero documento. | Calcolato |
+| **IVA** | | **Sola lettura**. L'IVA che corrisponde alle parti assegnate. | Calcolato |
 | **Totale Fatt.** | | **Sola lettura**, in evidenza. Imponibile più IVA, meno la ritenuta. | Calcolato |
-| **Movimenti collegati (fatture emesse)** | | Le fatture attribuite a questo avanzamento: **N. Doc.**, **Data**, **Cliente**, **Imponibile**, **IVA**, **Totale**. | Elenco |
-| **Non ancora utilizzati** | | Le fatture emesse che non sono collegate a nessun avanzamento. Stesse colonne. | Elenco |
+| **Movimenti collegati (fatture emesse)** | | Le fatture attribuite a questo avanzamento: **N. Doc.**, **Data**, **Cliente**, **Imponibile**, **IVA**, **Totale**. Gli importi sono **la parte della fattura assegnata a questo avanzamento**. | Elenco |
+| **Fatture con una parte ancora da assegnare** | | Le fatture emesse della commessa che non sono ancora state assegnate per intero e che non sono già collegate a questo avanzamento. Imponibile, IVA e Totale sono quelli del documento; la colonna **Da assegnare** dice quanto imponibile resta libero. | Elenco |
 
 La colonna **Obbl.** segna con ● i campi che il programma richiede per
 salvare: qui è **solo il numero**.
@@ -79,8 +79,8 @@ viene scritta in **rosso**.
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra l'avanzamento. Se lo stai creando, la finestra **resta aperta** e passa in modifica, così puoi collegare subito le fatture. |
 | **Esci** | ++esc++ | Chiude la finestra. I collegamenti già fatti restano: non dipendono dal salvataggio. |
-| **Collega** | doppio clic sulla riga dell'elenco in basso | Attribuisce a questo avanzamento la fattura selezionata. Gli importi si ricalcolano. |
-| **Scollega** | doppio clic sulla riga dell'elenco in alto | Toglie il collegamento: la fattura torna fra quelle disponibili e gli importi si ricalcolano. |
+| **Collega** | doppio clic sulla riga dell'elenco in basso | Apre la finestra **Importo da assegnare** e, alla conferma, attribuisce a questo avanzamento la parte indicata della fattura selezionata. Gli importi si ricalcolano. |
+| **Scollega** | doppio clic sulla riga dell'elenco in alto | Toglie il collegamento: la parte che era assegnata torna libera, la fattura ricompare nell'elenco in basso e gli importi si ricalcolano. |
 | **PDF** | | Apre il primo PDF allegato alla registrazione selezionata, ciascuno per il proprio elenco. |
 | Guida | ++f1++ | Apre questa pagina. |
 | Consultazione | ++f11++ | Apre la finestra **Consultazione**. |
@@ -98,11 +98,33 @@ viene scritta in **rosso**.
    **Percentuale**. Compila la **Descrizione** e la **% Ritenuta** se prevista.
 5. Premi **F2 - Salva**. La finestra **non si chiude**: cambia titolo e
    accende i due elenchi.
-6. Nell'elenco **Non ancora utilizzati** seleziona la fattura emessa e premi
-   **Collega**, oppure falle doppio clic. Sale nell'elenco di sopra e i
-   quattro importi in alto si aggiornano.
-7. Premi **F2 - Salva**: la finestra si chiude e la riga è aggiornata
+6. Nell'elenco **Fatture con una parte ancora da assegnare** seleziona la
+   fattura emessa e premi **Collega**, oppure falle doppio clic.
+7. Nella finestra **Importo da assegnare** controlla l'**Importo per questo
+   SAL** e premi **F2 - OK**. La fattura sale nell'elenco di sopra con
+   l'importo assegnato e i quattro importi in alto si aggiornano.
+8. Premi **F2 - Salva**: la finestra si chiude e la riga è aggiornata
    nell'elenco della scheda.
+
+### Dividere una fattura fra più milestone o SAL
+
+Serve quando una sola fattura copre due o più avanzamenti, per esempio due
+milestone raggiunte insieme.
+
+1. Apri il primo avanzamento con **Modifica** e, nell'elenco in basso, fai
+   doppio clic sulla fattura.
+2. Nella finestra **Importo da assegnare** leggi **Imponibile fattura** e
+   **Da assegnare**, e in **Importo per questo SAL** lascia l'importo proposto
+   oppure scrivi la parte di imponibile che spetta a questo avanzamento. Su
+   una milestone il programma propone quanto le resta da fatturare rispetto
+   al suo importo previsto; se la fattura è più piccola, o su un SAL, propone
+   tutta la parte libera.
+3. Premi **F2 - OK**, poi **Esci**.
+4. Apri il secondo avanzamento: la stessa fattura è ancora nell'elenco in
+   basso, con in **Da assegnare** la parte rimasta.
+5. Collegala anche qui. Lasciando l'importo proposto assegni tutto quello
+   che resta: imponibile e IVA delle due parti danno esattamente quelli
+   della fattura, e la fattura esce dall'elenco in basso.
 
 ### Correggere un collegamento sbagliato
 
@@ -111,10 +133,19 @@ viene scritta in **rosso**.
    **Scollega**, oppure falle doppio clic.
 3. La fattura torna disponibile e gli importi si riducono di conseguenza.
 
+Anche per **cambiare l'importo assegnato** si fa così: si scollega la fattura
+e la si ricollega con l'importo giusto.
+
 ## Controlli e messaggi
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Indicare l'importo da assegnare.* | Nella finestra **Importo da assegnare** hai premuto **F2 - OK** con l'importo a zero. | Scrivi la parte di imponibile da attribuire all'avanzamento, oppure esci con **Esci**. |
+| *L'importo supera quanto previsto per questa milestone. Collegare lo stesso?* | Con l'importo indicato il fatturato della milestone supera il suo importo previsto, cioè l'importo del contratto per la **Percentuale** della milestone. È una domanda, non un blocco. | **Sì** per collegare lo stesso; **No** per tornare all'avanzamento senza collegare. |
+| *L'importo supera la parte della fattura ancora da assegnare.* | L'importo è più alto di quanto resta libero della fattura (colonna **Da assegnare**). | Ricollega la fattura con un importo non superiore alla parte libera. |
+| *L'importo deve avere lo stesso segno dell'imponibile della fattura.* | Hai scritto un importo positivo per una nota di credito, o negativo per una fattura. | Scrivi l'importo con il segno del documento: negativo per le note di credito. |
+| *La fattura è già stata assegnata per intero ad altri SAL.* | Mentre avevi la finestra aperta, un altro operatore ha assegnato il resto della fattura; oppure la fattura è stata ridotta in prima nota sotto quanto già assegnato. | Esci e riapri l'avanzamento: l'elenco in basso si aggiorna. |
+| *La fattura è già collegata a questo SAL.* | La stessa fattura è già fra i movimenti collegati di questo avanzamento. | Per cambiarne l'importo, scollegala e ricollegala. |
 | *Nessun PDF allegato a questa registrazione.* | Hai premuto **PDF** su una fattura che in prima nota non ha allegati in formato PDF. | Nessun rimedio dalla maschera: l'allegato va aggiunto alla registrazione di prima nota. |
 
 ## Note
@@ -128,9 +159,10 @@ viene scritta in **rosso**.
 !!! note "Gli importi si costruiscono, non si scrivono"
 
     Di tutti i campi importo se ne digita **uno solo**, la **% Ritenuta**.
-    Gli altri tre vengono dalle fatture collegate:
+    Gli altri tre vengono dalle fatture collegate, per la parte assegnata a
+    questo avanzamento:
 
-    - **Imp. Fatturato** è il loro imponibile, cioè il totale meno l'IVA;
+    - **Imp. Fatturato** è la somma degli imponibili assegnati;
     - **Importo Ritenuta** è l'imponibile per la percentuale di ritenuta;
     - **Totale Fatt.** è imponibile più IVA, meno la ritenuta.
 
@@ -150,6 +182,15 @@ viene scritta in **rosso**.
     **segnale acustico** e riporta il cursore su quel campo: non compare
     nessun messaggio. Lo stesso accade premendo **Collega**, **Scollega** o
     **PDF** senza aver selezionato una riga.
+
+!!! note "Una fattura può stare su più avanzamenti, ma una volta sola su ciascuno"
+
+    La stessa fattura si può dividere fra più milestone o SAL, ciascuno con la
+    sua parte di imponibile; la somma delle parti non può superare
+    l'imponibile del documento. L'IVA segue l'imponibile in proporzione, e
+    l'ultima parte prende il resto, così il totale torna al centesimo. Le
+    fatture collegate prima della versione 2026 B12 restano assegnate per
+    intero al loro avanzamento.
 
 ## Vedi anche
 

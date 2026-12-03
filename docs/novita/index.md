@@ -22,6 +22,15 @@ In preparazione.
 
 ### Nuove funzioni
 
+**[Una fattura su più milestone o SAL della commessa](../moduli/contabilita/avanzamento.md#dividere-una-fattura-fra-piu-milestone-o-sal).**
+Una fattura emessa che copre più avanzamenti si può dividere fra loro: al
+collegamento la finestra **Importo da assegnare** chiede quanta parte
+dell'imponibile va all'avanzamento, e per le milestone propone quanto resta
+da fatturare rispetto all'importo previsto. L'elenco delle fatture mostra la
+colonna **Da assegnare**, e gli importi dell'avanzamento sommano le parti
+assegnate invece delle fatture intere. Le fatture già collegate restano
+assegnate per intero.
+
 **[Lotto e scadenza dal foglio Excel, e righe aggiornate invece che duplicate](../moduli/vendite/documento-di-vendita.md#importare-le-righe-da-un-foglio-excel).**
 L'importazione da **F7 - Dati ▸ Foglio Excel** nel corpo del documento legge
 due colonne nuove, `LOTTO` e `SCADENZA`: il lotto va sulla riga come se lo
