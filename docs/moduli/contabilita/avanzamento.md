@@ -100,8 +100,7 @@ viene scritta in **rosso**.
    accende i due elenchi.
 6. Nell'elenco **Fatture con una parte ancora da assegnare** seleziona la
    fattura emessa e premi **Collega**, oppure falle doppio clic.
-7. Nella finestra **Importo da assegnare** controlla l'**Importo per questo
-   SAL** e premi **F2 - OK**. La fattura sale nell'elenco di sopra con
+7. Nella finestra **Importo da assegnare** controlla l'**Importo** e premi **F2 - OK**. La fattura sale nell'elenco di sopra con
    l'importo assegnato e i quattro importi in alto si aggiornano.
 8. Premi **F2 - Salva**: la finestra si chiude e la riga è aggiornata
    nell'elenco della scheda.
@@ -114,7 +113,7 @@ milestone raggiunte insieme.
 1. Apri il primo avanzamento con **Modifica** e, nell'elenco in basso, fai
    doppio clic sulla fattura.
 2. Nella finestra **Importo da assegnare** leggi **Imponibile fattura** e
-   **Da assegnare**, e in **Importo per questo SAL** lascia l'importo proposto
+   **Da assegnare**, e in **Importo** lascia l'importo proposto
    oppure scrivi la parte di imponibile che spetta a questo avanzamento. Su
    una milestone il programma propone quanto le resta da fatturare rispetto
    al suo importo previsto; se la fattura è più piccola, o su un SAL, propone
