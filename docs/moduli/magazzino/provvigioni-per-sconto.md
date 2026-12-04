@@ -127,7 +127,7 @@ solo se si cambia lo sconto della riga.
 
 1. Apri l'[anagrafica dell'agente](../anagrafiche/anagrafica-agenti.md).
 2. In **Calcolo Provvigione Da** scegli **TABELLA PROVVIGIONI**.
-3. Compila **% Agente senza tabella** e **% Capo area senza tabella**: sono le provvigioni per gli articoli che non hanno una tabella.
+3. Compaiono i campi **% Agente senza tabella** e **% Capo area senza tabella**: compilali con le provvigioni per gli articoli che non hanno una tabella.
 4. Premi **F2 - Salva**.
 
 Da quel momento, nelle righe dei suoi documenti le percentuali di provvigione
