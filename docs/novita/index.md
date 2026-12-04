@@ -95,6 +95,40 @@ il programma lo chiede. Il comando **Invii** elenca gli invii fatti al
 cliente, riusciti e non, con l'utente che li ha fatti. Le stesse funzioni ci
 sono in Facile Next.
 
+**Elaborazioni in background in Facile Next.**
+Le procedure lunghe non tengono più ferma la scheda. In alto a destra l'icona
+**Elaborazioni** gira finché hai un lavoro in coda o in corso, e un numero
+conta quelli conclusi che non hai ancora guardato. Dal suo menu segui
+l'avanzamento, mandi in background o annulli un lavoro, scarichi il file che
+ha prodotto, riapri il risultato con **Vedi** e rilanci con **Riprova** quelli
+che non si sono completati. Il lavoro continua sul server anche se chiudi la
+scheda o il browser. Le procedure che funzionano così:
+
+- **Ricalcolo Saldi Contabili**, **Valorizzazione Costi Movimenti**,
+  **Aggiungi Movimenti dell'Anno allo Storico**, **Rimuovi Movimenti dell'Anno
+  dallo Storico** e **Bilancio di Verifica** partono subito in background: la
+  finestra «Elaborazione avviata» chiede se chiudere la scheda, con i pulsanti
+  **Chiudi la scheda** e **Resta qui**. Il bilancio arriva come PDF da
+  scaricare dal menu **Elaborazioni**, con **Scarica**.
+- **Ricalcolo Movimenti di Magazzino**, **Riporto Esistenze Magazzino Anno
+  Precedente** e **Rinumerazione Scontrini** mostrano a video fase e
+  avanzamento; con **Manda in background** proseguono per conto loro. Il
+  ricalcolo del magazzino e il riporto non si possono annullare.
+
+Finché una di queste procedure è in corso, la maschera lo dice in una fascia e
+il comando per lanciarla resta spento. Lanciata una seconda volta risponde
+«L'elaborazione è già in corso: la trovi nell'icona Elaborazioni in alto.»;
+se l'ha lanciata un altro utente, «Elaborazione già in corso, lanciata da»
+seguito dal suo nome. Se annulli durante un passo che il database non sa
+interrompere, compare «Annullamento in corso: si fermerà al termine del passo
+attuale». La domanda di **Annulla** dice cosa resta se il lavoro si ferma a
+metà: i saldi e i progressivi IVA restano parziali finché non ripeti il
+ricalcolo; i costi già aggiornati e gli scontrini già rinumerati restano
+come sono; lo storico torna com'era. I risultati restano disponibili per 7 giorni; dopo, **Vedi**
+risponde «Il risultato non è più disponibile: rilancia l'elaborazione».
+L'icona **Elaborazioni** c'è anche nella versione web di Facile CRM. Accanto
+compare la campanella degli avvisi, solo quando c'è un avviso per te.
+
 ### Miglioramenti
 
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
