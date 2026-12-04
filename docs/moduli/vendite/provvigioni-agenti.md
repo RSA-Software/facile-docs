@@ -135,6 +135,8 @@ periodo: le percentuali le prende dal listino, non dall'operatore.
 |---|---|---|
 | *(nessun messaggio, solo un segnale acustico)* | Manca un campo obbligatorio. | Compila il campo su cui si è posizionato il cursore. |
 | *Non ci sono fatture in archivio!* | Si è chiesta l'attribuzione automatica delle provvigioni ma non c'è nessuna fattura da cui ricavare il periodo. | Emetti le fatture, poi ripeti. |
+| *1 riga di documenti con agente "Tabella provvigioni" è a zero, ma oggi il suo articolo ha una tabella provvigioni che darebbe una provvigione. Attribuirla?* | L'attribuzione automatica ha trovato una riga a zero di un agente con **TABELLA PROVVIGIONI**, e oggi l'articolo ha una [tabella provvigioni](../magazzino/provvigioni-per-sconto.md) che le darebbe una percentuale. | **Sì** la attribuisce dalla tabella, **No** la lascia a zero e prosegue con il resto, **Annulla** non fa niente. |
+| *… righe di documenti con agente "Tabella provvigioni" sono a zero, ma oggi il loro articolo ha una tabella provvigioni che darebbe una provvigione. Attribuirle?* | Come sopra, con più righe. | Come sopra. |
 
 ## Note
 
@@ -167,6 +169,7 @@ periodo: le percentuali le prende dal listino, non dall'operatore.
     | Quali righe tocca | **solo quelle a zero** | **tutte** quelle del periodo |
     | Da dove prende la percentuale | dal **listino dell'articolo** | dalle **quattro percentuali che scrivi tu** |
     | Cosa si può filtrare | il periodo | periodo, **cliente** e **listino** |
+    | Agenti con **TABELLA PROVVIGIONI** | mai il listino: chiede se dare la provvigione della tabella alle righe a zero | **esclusi**: i loro documenti non vengono toccati |
 
     La prima è quella da usare di routine: rattoppa i buchi e non tocca niente
     di quello che è già stato deciso. La seconda è un'azione di forza —
