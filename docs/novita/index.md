@@ -96,6 +96,11 @@ Ortofrutta i lotti restano come prima.
   **Cod. Minsan** il codice esce su una seconda riga sotto la descrizione,
   preceduto dalla parola «Minsan». Gli articoli senza codice si stampano come
   prima.
+- **[Fatture elettroniche a cavallo d'anno](../moduli/utility/esercizi-e-chiusure.md).**
+  **Nuovo Esercizio** fa partire l'anno nuovo con il numero dei file delle
+  fatture elettroniche 200 più avanti di quello del vecchio. Le fatture emesse
+  ancora sul vecchio anno dopo il passaggio non prendono più il nome di file di
+  quelle del nuovo, e il Sistema di Interscambio non le scarta come doppioni.
 
 ### Correzioni
 

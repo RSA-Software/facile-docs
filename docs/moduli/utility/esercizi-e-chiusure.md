@@ -174,6 +174,16 @@ Riapertura Conti** tolgono le scritture e si può rifare.
     Le scritture di chiusura e di riapertura hanno il loro annullamento e si
     possono rifare quante volte serve. La creazione degli archivi dell'anno no.
 
+!!! info "Il numero dei file delle fatture elettroniche salta di 200"
+
+    Ogni fattura elettronica inviata prende un numero progressivo che finisce
+    nel nome del file. **Nuovo Esercizio** porta quel numero sull'anno nuovo
+    lasciando un vuoto di 200: se qualcuno emette ancora fatture sul vecchio
+    anno, i suoi file non prendono il nome di quelli del nuovo, e il Sistema
+    di Interscambio non li scarta come doppioni. Il vuoto basta per 200
+    fatture emesse sul vecchio anno dopo il passaggio: oltre quel numero i
+    nomi tornerebbero a coincidere.
+
 !!! note "Lavorare su un anno passato è di sola consultazione"
 
     Con **Scegli Esercizio** si può tornare indietro, ma buona parte delle
