@@ -127,12 +127,22 @@ solo se si cambia lo sconto della riga.
 
 1. Apri l'[anagrafica dell'agente](../anagrafiche/anagrafica-agenti.md).
 2. In **Calcolo Provvigione Da** scegli **TABELLA PROVVIGIONI**.
-3. Compaiono i campi **% Agente senza tabella** e **% Capo area senza tabella**: compilali con le provvigioni per gli articoli che non hanno una tabella.
+3. Compaiono i campi **% Senza tabella** e **% Capo area senza tabella**: compilali con le provvigioni per gli articoli che non hanno una tabella.
 4. Premi **F2 - Salva**.
 
 Da quel momento, nelle righe dei suoi documenti le percentuali di provvigione
 non si scrivono a mano: le calcola Facile mentre scrivi sconti, quantità e
 prezzo, e le conferma quando il documento viene stampato.
+
+### Cambiare l'agente di un documento
+
+Se in un documento sostituisci un agente con **TABELLA PROVVIGIONI** con uno
+che calcola la provvigione in un altro modo, le percentuali prese dalla
+tabella non restano sulle righe: al ricalcolo del documento (per esempio da
+**Totali**) e comunque quando lo stampi, Facile le azzera e applica la regola
+del nuovo agente, per esempio quella del listino. Anche la provvigione
+registrata per il vecchio agente viene tolta: resta solo quella dell'agente
+del documento.
 
 ## Controlli e messaggi
 
@@ -155,7 +165,10 @@ prezzo, e le conferma quando il documento viene stampato.
     trovare gli articoli a cui manca la tabella. L'*Attribuzione automatica
     provvigioni mancanti* non dà mai a queste righe la provvigione del
     listino; se trova righe a zero il cui articolo oggi ha una tabella, chiede
-    se attribuirle.
+    se attribuirle. Da quella domanda restano fuori le righe di omaggio, le
+    sostituzioni e le righe vendute sotto il prezzo minimo dell'agente, che
+    non prendono provvigione. L'*Attribuzione provvigioni per cliente* lascia fuori i
+    documenti di questi agenti: la provvigione la decide sempre la tabella.
 
 ## Vedi anche
 

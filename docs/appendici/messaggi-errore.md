@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-04 — **1318 messaggi**.
+Aggiornato al 2026-12-04 — **1320 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -24,6 +24,7 @@ Aggiornato al 2026-12-04 — **1318 messaggi**.
 
 | Messaggio | Dove | Causa | Cosa fare |
 |---|---|---|---|
+| *1 riga di documenti con agente "Tabella provvigioni" è a zero, ma oggi il suo articolo ha una tabella provvigioni che darebbe una provvigione. Attribuirla?* | [Provvigioni agenti e capi area](../moduli/vendite/provvigioni-agenti.md) | L'attribuzione automatica ha trovato una riga a zero di un agente con **TABELLA PROVVIGIONI**, e oggi l'articolo ha una [tabella provvigioni](../moduli/magazzino/provvigioni-per-sconto.md) che le darebbe una percentuale. | **Sì** la attribuisce dalla tabella, **No** la lascia a zero e prosegue con il resto, **Annulla** non fa niente. |
 | *Accesso all'FTP di Digithera rifiutato: controllare le credenziali.* | [Fatture elettroniche attive](../moduli/vendite/fatture-elettroniche-attive.md) | Il servizio non ha accettato la password del collegamento. | Controllare il collegamento nella scheda **Fatture Elettroniche** di [Ditte](../moduli/anagrafiche/ditte.md). |
 | *Accesso all'FTP di Digithera rifiutato: controllare le credenziali.* | [Fatture elettroniche passive](../moduli/contabilita/fatture-elettroniche-passive.md) | Il servizio non ha accettato la password del collegamento. | Controlla il collegamento nella scheda **Fatture Elettroniche** della [ditta](../moduli/anagrafiche/ditte.md). |
 | *Accoppiata Bancone - PLU gia' presente in Archivio ! Vuoi Correggere ?* | [Anagrafica articoli](../moduli/anagrafiche/anagrafica-articoli.md) | Un altro articolo ha già quel numero di PLU su quel bancone. | Rispondi **Sì** e cambia **Num. PLU** o **Bancone** nella scheda *Impostazioni*. |
@@ -1180,6 +1181,7 @@ Aggiornato al 2026-12-04 — **1318 messaggi**.
 | *Riga … - Manca la taglia* / *Manca il colore* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Articolo per taglie e colori senza taglia o colore. | Vanno indicati. |
 | *Riga N. …<br>Esistenza non sufficiente per effettuare la vendita!* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | L'esistenza dei depositi che l'utente può vedere non copre la quantità. | Controllare la giacenza: può anche essere un carico non ancora registrato. |
 | *Riga N. …<br>Esistenza non sufficiente per effettuare la vendita!* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Non c'è giacenza. | Controllare il magazzino: può essere un carico non registrato. |
+| *… righe di documenti con agente "Tabella provvigioni" sono a zero, ma oggi il loro articolo ha una tabella provvigioni che darebbe una provvigione. Attribuirle?* | [Provvigioni agenti e capi area](../moduli/vendite/provvigioni-agenti.md) | Come sopra, con più righe. | Come sopra. |
 | *Righe importate : …* — *Righe scartate : …* | [Promozioni](../moduli/vendite/promozioni.md) | Fine dell'importazione da Excel. Se ci sono righe scartate, il messaggio aggiunge *L'elenco delle righe scartate, con il motivo, è stato salvato nel file* e il nome del file, che si apre subito dopo. | Leggi l'elenco, correggi il foglio e reimporta: le righe già importate vengono scartate come già presenti, quindi entrano solo quelle corrette. |
 | *Risposta della cassa incompleta* | [Registratori telematici Micrelec](../moduli/casse-bilance/registratori/micrelec.md) | Una lettura dal registratore — numero dello scontrino, azzeramento, stato — è arrivata troncata. | Riprova; se si ripete, controlla la rete e il log dei comandi. |
 | *Saranno cancellate tutte le righe di listino del fornitore …<br>L' operazione non si può annullare.<br>Procedere ?* | [Gestione listini fornitori](../moduli/listini-fornitori/gestione-listini-fornitori.md) | Seconda conferma, subito dopo la prima. Nomina il fornitore. | **Sì** cancella. La risposta preimpostata è **No**. |
