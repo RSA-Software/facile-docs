@@ -129,6 +129,52 @@ risponde «Il risultato non è più disponibile: rilancia l'elaborazione».
 L'icona **Elaborazioni** c'è anche nella versione web di Facile CRM. Accanto
 compare la campanella degli avvisi, solo quando c'è un avviso per te.
 
+**Chat interna in Facile Next e in Facile CRM web.**
+Gli utenti abilitati all'accesso web si scrivono fra loro senza uscire dal
+programma. L'icona della chat, in alto a destra, mostra il numero dei messaggi
+non letti e apre un pannello laterale da qualunque pagina; con il pulsante di
+espansione la chat si apre a pagina intera. Ci sono le chat a due, i gruppi e
+il canale **Tutti**, dove scrivono e leggono tutti gli utenti web. Solo chi
+partecipa a una chat può leggerla: non c'è un accesso dell'amministratore.
+
+- **Messaggi.** **Invio** manda, **Maiusc+Invio** va a capo. Un messaggio può
+  contenere emoji (il pulsante con la faccina apre il selettore per
+  categorie), rispondere a un altro citandolo, avere reazioni (quelle rapide
+  o, con **+**, una qualunque emoji), essere inoltrato in un'altra chat. Il proprio messaggio si modifica entro 15 minuti
+  e si elimina sempre: resta la scritta «Messaggio eliminato». Oltre i 10.000
+  caratteri compare «Il messaggio supera i 10.000 caratteri: accorcialo o
+  invialo come allegato».
+- **Allegati.** Fino a 10 MB per file (il limite si cambia nella
+  configurazione del servizio); oltre, «Il file «…» supera i 10 MB
+  consentiti e non è stato allegato». Le immagini si vedono in anteprima.
+- **Chi c'è e chi ha letto.** Accanto al collega si vede se è in linea o
+  quando è stato visto l'ultima volta, e «sta scrivendo…» mentre scrive. Sui
+  propri messaggi le spunte dicono inviato, consegnato e letto; nei gruppi
+  **Letto da** elenca chi ha letto. Nel canale **Tutti** non ci sono spunte.
+- **Gruppi.** Qualunque partecipante aggiunge colleghi e rinomina il gruppo;
+  solo il responsabile, cioè chi l'ha creato, toglie un partecipante: agli
+  altri compare «Solo il responsabile del gruppo può togliere un
+  partecipante». Se il responsabile esce o non è più un utente web, il compito
+  passa al partecipante presente da più tempo e nel gruppo compare
+  «… è ora il responsabile del gruppo». Chi esce o viene tolto continua
+  a leggere i messaggi scritti fino a quel momento, non i successivi.
+- **Fuori dalla chat.** All'arrivo di un messaggio compaiono un avviso a
+  video, il numero nel titolo della scheda del browser, un suono e, a scheda
+  nascosta, una notifica di Windows. Ogni chat si può silenziare: i suoi
+  messaggi non letti non entrano più nel numero sull'icona; dalle
+  impostazioni si spegne il suono o si attiva **Non disturbare** per un'ora o
+  fino al mattino dopo.
+- **Ricerca.** La casella sopra l'elenco cerca nei messaggi delle proprie chat
+  e nei nomi degli allegati. Se la ricerca è troppo estesa risponde «Ricerca
+  troppo ampia, aggiungi una parola».
+- Una chat a due appena aperta compare al collega solo dal primo messaggio.
+- **Elimina chat** toglie la chat solo dal proprio elenco: ricompare al primo
+  messaggio nuovo, o quando la si riapre da **Nuova chat**.
+
+Nella scheda dell'utente di Facile Next, fra i permessi di accesso, la casella
+**Può fissare i messaggi nella chat Tutti** consente di tenere in alto un
+avviso nel canale comune. La chat non c'è nel programma per Windows.
+
 ### Miglioramenti
 
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
