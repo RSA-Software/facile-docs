@@ -33,7 +33,7 @@ assegni non ancora incassati, quanto si è esposti verso i fornitori.
 | **Stampa Ritardi Medi di Incasso** | Con quanti giorni di ritardo ciascun cliente paga mediamente. Apre la stessa maschera del controllo crediti, con la data e il formato nascosti. |
 | **Stampa Situazione Crediti per Agente** | I crediti raggruppati per [agente](../anagrafiche/anagrafica-agenti.md), su un periodo. |
 | **Credito Circolante** | L'elenco degli **assegni postdatati** ricevuti dai clienti e non ancora incassati. Non è una stampa: è la griglia da cui si registra l'incasso quando l'assegno matura. |
-| **Calcolo e Invio Estratti Conto** | La griglia dei clienti con scaduto, da scadere e saldo, da cui si mandano i solleciti per posta elettronica o si stampano. |
+| **Calcolo e Invio Estratti Conto** | La griglia dei clienti con scaduto, da scadere e saldo, da cui si mandano i solleciti per posta elettronica o per posta certificata (PEC), o si stampano. |
 | **Stampe Esposizione Verso Fornitori** | Quanto si deve ai fornitori, il rovescio del controllo crediti. |
 
 ## Prerequisiti
@@ -51,6 +51,14 @@ dell'assegno** valorizzata. È quella data a dire che l'assegno è postdatato, e
 Per l'invio degli estratti conto servono l'indirizzo di posta dei clienti, il
 mittente impostato sull'[utente](../anagrafiche/utenti.md) o sulla
 [ditta](../anagrafiche/ditte.md), e sulla ditta il **modello del sollecito**.
+
+Per l'invio **via PEC** servono invece:
+
+- l'indirizzo **PEC** sulla scheda dei clienti;
+- sulla [ditta](../anagrafiche/ditte.md) l'indirizzo **PEC** (scheda
+  **Generale**) e la casella di posta certificata (scheda **Comunicazioni**,
+  riquadro **P E C**);
+- sull'[utente](../anagrafiche/utenti.md) il permesso **Può inviare PEC**.
 
 ## Le maschere
 
@@ -117,9 +125,11 @@ cliente per riga con il suo scaduto.
 | **Sel.** | La spunta dei clienti su cui agire. Dopo un invio riuscito si toglie da sola. |
 | *(colonna dell'icona)* | Mostra come è andata: in lavorazione, inviata, non riuscita. |
 | **Codice**, **Cliente**, **Cod. Fiscale**, **Email** | Chi è il cliente e dove gli si scrive. |
+| **PEC** | L'indirizzo di posta certificata del cliente, usato da **Invia PEC**. |
 | **Scaduto** | Le partite non pagate con data **fino a oggi**. |
 | **Da Scadere** | Le partite non pagate con data **successiva a oggi**. |
 | **Saldo** | La somma dei due. |
+| **Ultimo invio** | Data e mezzo (*Email* o *PEC*) dell'ultimo estratto conto **arrivato a destinazione** al cliente. Gli invii non riusciti non contano. |
 
 ## Pulsanti e comandi
 
@@ -147,8 +157,10 @@ Sugli estratti conto:
 | **F5 - Calcola Saldi** | ++f5++ | Rilegge le scadenze aperte e riempie la griglia. |
 | **F3 - Sel. Tutti** / **F4 - Desel. Tutti** | ++f3++ / ++f4++ | Spuntano o liberano tutte le righe. |
 | **F2 - Invia Email** | ++f2++ | Manda il sollecito in PDF ai clienti spuntati, uno per uno. |
+| **Invia PEC** | | Come **F2 - Invia Email**, ma per posta certificata, all'indirizzo della colonna **PEC**. Acceso solo per gli utenti con il permesso **Può inviare PEC**. |
+| **Invii** | | Apre l'elenco degli invii fatti al cliente della riga, riusciti e non. |
 | **F6 - Stampa** | ++f6++ | Stampa i solleciti dei clienti spuntati. |
-| **F7 - Esporta Excel** | ++f7++ | Scrive la griglia in un foglio Excel. |
+| **F7 - Esporta Excel** | ++f7++ | Scrive la griglia in un foglio Excel, con l'indirizzo e-mail e la PEC di ogni cliente. |
 | **F8 - Esporta PDF** | ++f8++ | Scrive i solleciti dei clienti spuntati in file PDF. |
 | **Cliente** | | Apre la scheda del cliente della riga. |
 | **F9 - Trova** | ++f9++ | Cerca un valore nella griglia. |
@@ -191,9 +203,35 @@ Sugli estratti conto:
 2. Indica i **Giorni Preavviso** e premi **F5 - Calcola Saldi**.
 3. Spunta i clienti da sollecitare, o premi **F3 - Sel. Tutti**.
 4. Controlla la colonna **Email**: chi non ce l'ha viene saltato senza dirlo.
-5. Premi **F2 - Invia Email**. Se i destinatari sono più di trenta il programma
-   avverte prima di cominciare.
+5. Premi **F2 - Invia Email**. Se qualcuno dei clienti spuntati ha già ricevuto
+   oggi un estratto conto per email, il programma lo chiede: **No** (la risposta
+   preimpostata) li salta e li lascia spuntati, **Sì** manda di nuovo anche a
+   loro, **Annulla** non manda niente. Se i destinatari sono più di trenta il
+   programma avverte prima di cominciare.
 6. Segui la colonna dell'icona: dice riga per riga se il messaggio è partito.
+   Chi l'ha ricevuto perde la spunta e la colonna **Ultimo invio** si aggiorna.
+
+### Mandare gli estratti conto via PEC
+
+1. Apri **Calcolo e Invio Estratti Conto**, indica i **Giorni Preavviso** e
+   premi **F5 - Calcola Saldi**.
+2. Spunta i clienti da sollecitare e controlla la colonna **PEC**.
+3. Se vuoi vedere ogni messaggio prima che parta, spunta **Conferma Invio**: si
+   apre la finestra *Invio PEC* con il sollecito in allegato, e la PEC parte
+   solo quando premi **Invia**. Chiudendo la finestra quel cliente si salta e
+   resta spuntato.
+4. Premi **Invia PEC**. Come per l'email, chi ha già ricevuto oggi una PEC
+   viene chiesto prima.
+5. Alla fine, se qualcuno dei clienti spuntati non ha l'indirizzo PEC, il
+   programma lo dice con l'elenco dei nomi: restano spuntati, e puoi mandare
+   loro l'estratto conto per email con **F2 - Invia Email**.
+
+### Vedere gli invii fatti a un cliente
+
+1. Nella griglia degli estratti conto mettiti sulla riga del cliente.
+2. Premi **Invii**: la finestra *Invii* elenca, dal più recente, data e ora,
+   mezzo (*Email* o *PEC*), indirizzo, utente, esito e, per gli invii non
+   riusciti, il motivo.
 
 ### Sapere quanto si deve ai fornitori
 
@@ -209,6 +247,15 @@ Sugli estratti conto:
 | *La data d'incasso dell' assegno non può essere uguale o antecedente a quella della distinta di incasso!* | La data indicata è pari o precedente a quella della distinta. | Metti la data in cui l'assegno è stato davvero incassato: la domanda si ripete finché non è valida. |
 | *La data è esterna all' esercizio corrente.* | La data di incasso non appartiene all'esercizio aperto. | Correggila, oppure entra nell'esercizio giusto. |
 | *Non e' stato selezionato nessun cliente per l'invio!* | Nessuna riga spuntata, o nessuna di quelle spuntate ha un indirizzo di posta. | Spunta i clienti e controlla la colonna **Email**. |
+| *Nessuno dei clienti selezionati ha un indirizzo PEC: non c'è niente da inviare.* | Con **Invia PEC**, nessuno dei clienti spuntati ha la PEC. | Completa l'indirizzo PEC sulla scheda dei clienti, oppure mandali per email. |
+| *PEC inviate: …. Clienti senza indirizzo PEC, non inviati: ….* | Riepilogo di fine invio quando alcuni clienti spuntati non hanno la PEC. Segue l'elenco dei nomi (i primi venti, poi *...e altri …*). | Quei clienti restano spuntati: mandali per email o completa la loro PEC. |
+| *… clienti hanno già ricevuto oggi un invio. Inviare di nuovo anche a loro?* | Fra i clienti spuntati c'è chi ha già ricevuto oggi l'estratto conto con lo stesso mezzo. | **No** (preimpostato) li salta e li lascia spuntati; **Sì** manda anche a loro; **Annulla** non manda niente. |
+| *Impostare il server PEC in configurazione Ditta!* | Con **Invia PEC**, nella casella PEC della ditta manca il server, l'utente, la password o la porta. | Completa il riquadro **P E C** della scheda **Comunicazioni** della [ditta](../anagrafiche/ditte.md). |
+| *Impostare l'indirizzo PEC sulla Ditta!* | Manca l'indirizzo PEC della ditta, cioè il mittente. | Scrivilo nel campo **PEC** della scheda **Generale** della [ditta](../anagrafiche/ditte.md). |
+| *Specificare l'indirizzo PEC del destinatario!* | Nella finestra *Invio PEC* il destinatario è vuoto. | Scrivi l'indirizzo PEC del cliente, o chiudi la finestra per saltarlo. |
+| *Utente non abilitato all'invio di PEC.* | Dalla parte web, l'utente non ha il permesso **Può inviare PEC**. | Fatti abilitare in [Archivi ▸ Utenti](../anagrafiche/utenti.md). |
+| *E' necessario selezionare una riga!* | Hai premuto **Invii** senza essere su una riga della griglia. | Mettiti sul cliente e riprova. |
+| *Nessun invio registrato per questo cliente.* | Nella finestra *Invii*, il cliente non ha ancora ricevuto né provato a ricevere estratti conto. | Nessuna azione. |
 | *Attenzione! Inviare un numero di email elevato in poco tempo puo' causare il blocco temporaneo del server di posta… Vuoi Continuare?* | I clienti spuntati sono più di trenta. | **Sì** manda comunque; se il provider è severo, conviene dividere l'invio. |
 | *Non e' stato selezionato nessun cliente per la stampa!* / *…per l'esportazione!* / *…per l'esportazione in pdf!* | Stesso caso, sugli altri tre comandi. | Spunta almeno un cliente. |
 | *Impossibile inizializzare il file excel!* | L'esportazione in Excel non è partita. | Riprova; se insiste, segnala all'assistenza. |
@@ -237,6 +284,17 @@ Sugli estratti conto:
     pagate ma trattenute, cioè proprio gli assegni del credito circolante. È
     voluto: finché l'assegno non è incassato quel denaro è ancora un credito, e
     va visto nell'esposizione del cliente.
+
+!!! note "PEC, ricevute ed elenco degli invii"
+
+    La PEC parte dalla casella certificata della ditta, senza copia nascosta e
+    senza indirizzo di risposta diverso dal mittente. Le **ricevute** di
+    accettazione e di consegna arrivano in quella casella, come per ogni PEC:
+    Facile non le legge.
+
+    Ogni invio, per email o per PEC, riuscito o no, finisce nell'elenco degli
+    **Invii** del cliente, con l'utente che l'ha fatto. Chiudere la finestra di
+    conferma senza premere **Invia** non è un invio e non viene registrato.
 
 !!! note "Il fido del cliente"
 

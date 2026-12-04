@@ -67,7 +67,7 @@ impostazioni:
 | **Destinazioni** | Le destinazioni merce dell'azienda. |
 | **Fidelity - Buoni Sconto** | Raccolta punti e buoni sconto. |
 | **Fatture Elettroniche** | Il collegamento al servizio di trasmissione. |
-| **Comunicazioni** | FTP, posta elettronica, SMS e centralino. |
+| **Comunicazioni** | FTP, posta elettronica, posta certificata (PEC) e SMS. |
 | **Domicilio - Titolare** | Domicilio fiscale, dati camerali e dati del titolare. |
 | **Rivendita Tabacchi** | Parametri della rivendita di generi di monopolio. |
 | **E-Commerce** | Collegamento al negozio online. |
@@ -332,10 +332,20 @@ Quattro riquadri, uno per canale.
 Passive Mode**, **Abilita Log FTP**, **Usa Server FTP**. È il server usato
 dalle [ricezioni e dagli invii](../ordini/scambio-ordini.md).
 
-**S M T P** — **Server SMTP**, **Porta**, **User**, **Password**, **Email
+**E M A I L** — **Server SMTP**, **Porta**, **User**, **Password**, **Email
 Notifica**, **Email Reply**, **Email Report**, e le opzioni **Abilita Log
 SMTP**, **Abilita Connessione SSL**, **Abilita Connessione TLS**, **Notifica al
-mittente**.
+mittente**. È la casella da cui partono le email ordinarie.
+
+**P E C** — **Server PEC**, **Porta**, **Utente**, **Password**, e le opzioni
+**Abilita Connessione SSL** e **Abilita Connessione TLS**. È la casella di posta
+certificata da cui partono gli estratti conto e i solleciti con **Invia PEC**
+([Calcolo e Invio Estratti Conto](../scadenze/controllo-crediti.md)). Il
+mittente è l'indirizzo scritto nel campo **PEC** della scheda **Generale**, e
+deve essere lo stesso della casella: i gestori rifiutano i messaggi con un
+mittente diverso. Con la PEC Aruba i dati sono **Server PEC**
+`smtps.pec.aruba.it`, **Porta** `465`, **Abilita Connessione SSL** attivo, e
+come **Utente** l'indirizzo PEC completo.
 
 **S M S** — **Provider SMS** (`SMS HOSTING (www.smshosting.it)`, `R&D
 COMMUNICATION (www.rdcom.it)`, `Leader Mobile (www.leadermobile.it)`,
@@ -355,8 +365,18 @@ I campi cambiano nome secondo il provider scelto:
 Con OpenAPI, nel campo **Token** si incolla il token creato nel proprio
 account OpenAPI, abilitato al servizio SMS. Password e gateway non servono.
 
-**P B X** — **Server PBX** e **Porta**. Riguardano una funzione dismessa: vedi
-[Rubrica](rubrica.md).
+Le password delle caselle si salvano cifrate e non si rileggono: a video
+compaiono solo gli asterischi, e si riscrivono soltanto per cambiarle. La
+**Password** del riquadro **P E C** accetta fino a 31 caratteri.
+
+!!! note "Se la PEC ha la verifica in due passaggi"
+
+    Quando sulla casella PEC è attiva la verifica in due passaggi (per esempio
+    l'accesso alla webmail con il QR code), la password normale della casella
+    non vale per i programmi: va generata dal pannello del gestore una
+    **password per i programmi di posta** e scritta qui. Con Aruba questa
+    password scade periodicamente; quando scade l'invio non riesce e va
+    rigenerata.
 
 ### Scheda Domicilio - Titolare
 
