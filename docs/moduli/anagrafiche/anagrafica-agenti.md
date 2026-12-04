@@ -28,7 +28,7 @@ provvigioni con le percentuali registrate qui.
 
 Esempio: se imposti **Calcolo Provvigione Da** = *SCAGLIONE CLIENTE*, la
 percentuale applicata a ogni documento è quella dello scaglione indicato
-nell'anagrafica del cliente, letta nella **% TABELLA PROVVIGIONI** di questo
+nell'anagrafica del cliente, letta nella **% SCAGLIONI PROVVIGIONI** di questo
 agente.
 
 ## Prerequisiti
@@ -118,10 +118,10 @@ all'elenco, questo si aggiorna.
 | Capo Area | | Capo area a cui l'agente risponde. Accanto compare la descrizione. | Codice dall'archivio capi area |
 | Calcolo Provvigione Da | | Stabilisce dove Facile va a prendere la percentuale da applicare. | LISTINO, SCAGLIONE ARTICOLO, SCAGLIONE CLIENTE, CLIENTE, CATEG. MERCEOLOGICA, TABELLA PROVVIGIONI |
 | Zona | | Zona di competenza dell'agente. Accanto compare la descrizione. | Codice dall'archivio zone |
-| % Agente senza tabella | | Con **TABELLA PROVVIGIONI**: la provvigione dell'agente sugli articoli che non hanno una tabella provvigioni. | Percentuale |
-| % Capo area senza tabella | | Con **TABELLA PROVVIGIONI**: la provvigione del capo area sugli articoli che non hanno una tabella provvigioni. | Percentuale |
+| % Agente senza tabella | | La provvigione dell'agente sugli articoli che non hanno una tabella provvigioni. Il campo compare solo con **Calcolo Provvigione Da** su **TABELLA PROVVIGIONI**. | Percentuale |
+| % Capo area senza tabella | | La provvigione del capo area sugli articoli che non hanno una tabella provvigioni. Il campo compare solo con **Calcolo Provvigione Da** su **TABELLA PROVVIGIONI**. | Percentuale |
 | Calcola maturato al saldo | | La provvigione matura quando la fattura è incassata per intero, non quando è emessa. | Casella |
-| % TABELLA PROVVIGIONI, da **1 )** a **15 )** | | Le quindici percentuali di provvigione dell'agente. Contano solo con **Calcolo Provvigione Da** impostato su *SCAGLIONE ARTICOLO* o *SCAGLIONE CLIENTE*: a quel punto è lo scaglione scritto sull'articolo o sul cliente a dire quale delle quindici prendere. | Percentuali |
+| % SCAGLIONI PROVVIGIONI, da **1 )** a **15 )** | | Le quindici percentuali di provvigione dell'agente. Contano solo con **Calcolo Provvigione Da** impostato su *SCAGLIONE ARTICOLO* o *SCAGLIONE CLIENTE*: a quel punto è lo scaglione scritto sull'articolo o sul cliente a dire quale delle quindici prendere. | Percentuali |
 
 ### Scheda Totali
 
@@ -184,7 +184,7 @@ Valgono inoltre in tutta la maschera:
 4. Indica la **Zona** e, se serve, il **Capo Area**, scegliendoli con ++f10++.
 5. Scegli **Calcolo Provvigione Da**: è la regola con cui il programma sceglie
    quale percentuale applicare.
-6. Compila le percentuali della **% TABELLA PROVVIGIONI** che ti servono.
+6. Compila le percentuali della **% SCAGLIONI PROVVIGIONI** che ti servono.
 7. Premi **F2 - Salva**. La maschera si svuota per l'agente successivo.
 
 ### Ritrovare e modificare un agente
