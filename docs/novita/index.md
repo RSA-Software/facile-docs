@@ -82,6 +82,19 @@ gli stati `APERTI` e `CHIUSI` di
 che ora elenca anche i lotti con una chiusura programmata. Nella versione
 Ortofrutta i lotti restano come prima.
 
+**[Estratti conto e solleciti via PEC](../moduli/scadenze/controllo-crediti.md#mandare-gli-estratti-conto-via-pec).**
+In **Calcolo e Invio Estratti Conto** il comando **Invia PEC** manda il
+sollecito in PDF per posta certificata, all'indirizzo PEC del cliente, dalla
+casella PEC della ditta. La casella si imposta nella nuova sezione **P E C**
+della scheda **Comunicazioni** della [ditta](../moduli/anagrafiche/ditte.md), e
+il comando è attivo solo per gli utenti con il permesso **Può inviare PEC**
+([Utenti](../moduli/anagrafiche/utenti.md)). La griglia mostra la colonna
+**PEC** e la colonna **Ultimo invio**, con data e mezzo dell'ultimo estratto
+conto arrivato; prima di mandare di nuovo a chi l'ha già ricevuto in giornata
+il programma lo chiede. Il comando **Invii** elenca gli invii fatti al
+cliente, riusciti e non, con l'utente che li ha fatti. Le stesse funzioni ci
+sono in Facile Next.
+
 ### Miglioramenti
 
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
@@ -101,6 +114,15 @@ Ortofrutta i lotti restano come prima.
   fatture elettroniche 200 più avanti di quello del vecchio. Le fatture emesse
   ancora sul vecchio anno dopo il passaggio non prendono più il nome di file di
   quelle del nuovo, e il Sistema di Interscambio non le scarta come doppioni.
+- **[Scheda Comunicazioni della ditta](../moduli/anagrafiche/ditte.md).** Il
+  riquadro della posta si chiama **E M A I L**, tutti i riquadri hanno la stessa
+  larghezza e le etichette hanno il carattere del resto della finestra. Le
+  impostazioni del centralino (**P B X**) non ci sono più: il centralino
+  Voispeed non si usa più, e con lui spariscono dalla
+  [Rubrica](../moduli/anagrafiche/rubrica.md) i pulsanti **Chiama** e **Chiudi**.
+- **[Estratti conto](../moduli/scadenze/controllo-crediti.md).** Le colonne
+  **Scaduto** e **Da Scadere** mostrano i decimali, e l'esportazione in Excel
+  riporta anche la PEC dei clienti.
 
 ### Correzioni
 
@@ -163,6 +185,9 @@ Ortofrutta i lotti restano come prima.
   Touchscreen lo rimandava senza fine e restava bloccato, con qualunque cassa.
   Ora compare il messaggio della cassa con **Riprova**, **Annulla** e
   **Ignora**, come per gli altri comandi.
+- **Il PDF del sollecito restava nella cartella `tmp`.** Dopo l'invio di un
+  estratto conto per email il file temporaneo non veniva cancellato; ora sì.
+  Vedi [Controllo crediti](../moduli/scadenze/controllo-crediti.md).
 
 ## Versione 2026 B11.00
 

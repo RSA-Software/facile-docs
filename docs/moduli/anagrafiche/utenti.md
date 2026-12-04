@@ -106,6 +106,7 @@ Utenti* — ed è divisa in tre parti:
 | **Abilita download Stati Fatture Attive** | | Gli consente di scaricare gli esiti delle fatture emesse. | attivo/non attivo |
 | **Abilita download Fatture Passive** | | Gli consente di scaricare le fatture ricevute. | attivo/non attivo |
 | **Abilita Blocco Cancellazioni Dati** | | Gli impedisce di cancellare: al posto dell'eliminazione le maschere rispondono *Cancellazioni non abilitate per l' utente !*. Vale anche sulle cancellazioni di massa, come [Cancellazione Ordini Evasi](../vendite/ordini-clienti.md). | attivo/non attivo |
+| **Può inviare PEC** | | Gli consente di mandare estratti conto e solleciti per posta certificata con **Invia PEC**, in [Calcolo e Invio Estratti Conto](../scadenze/controllo-crediti.md) e nella parte web. Senza, il comando resta spento. | attivo/non attivo |
 
 ### L'albero del menu
 
