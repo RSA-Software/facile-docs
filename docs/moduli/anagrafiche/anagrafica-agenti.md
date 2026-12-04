@@ -116,8 +116,10 @@ all'elenco, questo si aggiorna.
 | Email | | Indirizzo di posta dell'agente. | Fino a 45 caratteri, in minuscolo |
 | Note | | Annotazione libera. | Fino a 100 caratteri |
 | Capo Area | | Capo area a cui l'agente risponde. Accanto compare la descrizione. | Codice dall'archivio capi area |
-| Calcolo Provvigione Da | | Stabilisce dove Facile va a prendere la percentuale da applicare. | LISTINO, SCAGLIONE ARTICOLO, SCAGLIONE CLIENTE, CLIENTE, CATEG. MERCEOLOGICA |
+| Calcolo Provvigione Da | | Stabilisce dove Facile va a prendere la percentuale da applicare. | LISTINO, SCAGLIONE ARTICOLO, SCAGLIONE CLIENTE, CLIENTE, CATEG. MERCEOLOGICA, TABELLA PROVVIGIONI |
 | Zona | | Zona di competenza dell'agente. Accanto compare la descrizione. | Codice dall'archivio zone |
+| % Agente senza tabella | | Con **TABELLA PROVVIGIONI**: la provvigione dell'agente sugli articoli che non hanno una tabella provvigioni. | Percentuale |
+| % Capo area senza tabella | | Con **TABELLA PROVVIGIONI**: la provvigione del capo area sugli articoli che non hanno una tabella provvigioni. | Percentuale |
 | Calcola maturato al saldo | | La provvigione matura quando la fattura è incassata per intero, non quando è emessa. | Casella |
 | % TABELLA PROVVIGIONI, da **1 )** a **15 )** | | Le quindici percentuali di provvigione dell'agente. Contano solo con **Calcolo Provvigione Da** impostato su *SCAGLIONE ARTICOLO* o *SCAGLIONE CLIENTE*: a quel punto è lo scaglione scritto sull'articolo o sul cliente a dire quale delle quindici prendere. | Percentuali |
 
@@ -255,6 +257,7 @@ vuoto la voce **Modifica** non apre nulla e non dà alcun messaggio.
     | **SCAGLIONE CLIENTE** | Dalla tabella qui sotto: la riga è quella che il **cliente** indica nel suo campo *Scaglione*. |
     | **CLIENTE** | Dalle quattro percentuali scritte sull'anagrafica del cliente, una per tipo di vendita. |
     | **CATEG. MERCEOLOGICA** | Dalla categoria merceologica dell'articolo, che tiene una percentuale diversa per fascia di sconto applicato. |
+    | **TABELLA PROVVIGIONI** | Dalla [tabella provvigioni](../magazzino/provvigioni-per-sconto.md) dell'articolo: per la fascia dello sconto effettivo della riga dà la percentuale dell'agente e quella del capo area. Gli articoli senza tabella prendono **% Agente senza tabella** e **% Capo area senza tabella**. |
 
     Perché una percentuale della tabella venga presa, lo scaglione dev'essere
     un numero **da 1 a 15**. Con lo scaglione a zero, o fuori da
