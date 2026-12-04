@@ -177,7 +177,7 @@ il documento che l'ha generata.
 | Scheda | Colonne |
 |---|---|
 | **Listini** | Codice, Descrizione, Prezzo, Prezzo Netto |
-| **Contatori** | Data Ultimo Acquisto, Ultimo Prezzo d' Acquisto, Data Penultimo Acquisto, Penult. Prezzo d' Acquisto, Q.ta Carichi e Scarichi N/V Clienti e Fornitori, Q.ta Ordinata da Clienti e a Fornitori, Q.ta Cali e Scarti, Q.ta in Lavorazione, %Ric., %Marg. e i tre listini |
+| **Contatori** | Data Ultimo Acquisto, Ultimo Prezzo d' Acquisto, Data Penultimo Acquisto, Penult. Prezzo d' Acquisto, Q.ta Carichi e Scarichi N/V Clienti e Fornitori, Q.ta Ordinata da Clienti e a Fornitori, Q.ta Cali e Scarti, Q.ta in Lavorazione, %Ric., %Marg. e i tre listini; in fondo **Tabella provvigioni**, la [tabella provvigioni per sconto](../magazzino/provvigioni-per-sconto.md) dell'articolo (++f10++ per sceglierla) |
 | **Statistici** | Rimanenza Iniziale, Caricata, Scaricata, Resi a Fornitore, Resa da Clienti, Impegnato, in quantità e valore |
 | **Alternativi** | Cod. Principale, Cod. Alternativo, Descrizione |
 | **Collegati** | Codice, Descrizione |

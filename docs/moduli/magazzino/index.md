@@ -14,6 +14,7 @@ classificati. Le pagine seguono l'ordine del menu.
 - [Depositi](depositi.md) — i magazzini su cui si tengono le giacenze.
 - [Categorie Merceologiche](categorie-merceologiche.md) — la classificazione
   principale, con ricarichi, sconti e provvigioni.
+- [Provvigioni per sconto](provvigioni-per-sconto.md) — le tabelle che danno la provvigione di agente e capo area in base allo sconto della riga
 - [Unità di Misura](unita-di-misura.md) — pezzi, chili, litri, confezioni.
 - [Stagioni](stagioni.md) — le collezioni stagionali.
 - [Marchi](marchi.md) — le marche degli articoli.
