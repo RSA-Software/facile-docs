@@ -355,6 +355,9 @@ includono quelle di B e C.
 
 Per togliere il collegamento svuota il campo e salva.
 
+Finché un cliente è indicato come **Cliente Precedente** di un altro, non si
+può eliminare: prima va tolto il collegamento dal cliente nuovo.
+
 ### Eliminare un cliente
 
 1. Carica il cliente da eliminare.
@@ -369,7 +372,7 @@ Per togliere il collegamento svuota il campo e salva.
 |---|---|---|
 | *Il campo … è obbligatorio.* | È vuoto un campo che il salvataggio pretende: il **Codice**, la **Rag. Sociale 1/Cognome**, o uno di quelli resi obbligatori su questa installazione. | Il messaggio nomina il campo, e alla chiusura il cursore è già lì, nella scheda giusta. |
 | *Il cliente indicato come precedente è già collegato a questo cliente.* | In **Cliente Precedente** hai scritto un cliente che, risalendo i suoi collegamenti, porta a quello che stai salvando (oppure hai scritto il cliente stesso): il collegamento chiuderebbe un giro. Il controllo scatta solo quando cambi il campo, non a ogni salvataggio. | Il salvataggio si ferma e il cursore torna su **Cliente Precedente**, nella scheda *Totali*. Scrivi il cliente giusto, oppure svuota il campo. |
-| *Il cliente indicato come precedente non esiste.* | In **Cliente Precedente** hai scritto un codice che non corrisponde a nessun cliente, per esempio per un errore di battitura: accanto al codice la ragione sociale è rimasta vuota. Il controllo scatta solo quando cambi il campo: un collegamento già salvato a un cliente poi eliminato resta visibile e non impedisce di salvare. | Il salvataggio si ferma e il cursore torna su **Cliente Precedente**, nella scheda *Totali*. Correggi il codice, sceglilo con ++f10++, oppure svuota il campo. |
+| *Il cliente indicato come precedente non esiste.* | In **Cliente Precedente** hai scritto un codice che non corrisponde a nessun cliente, per esempio per un errore di battitura: accanto al codice la ragione sociale è rimasta vuota. Il controllo scatta solo quando cambi il campo, non a ogni salvataggio. | Il salvataggio si ferma e il cursore torna su **Cliente Precedente**, nella scheda *Totali*. Correggi il codice, sceglilo con ++f10++, oppure svuota il campo. |
 | *Il Codice non può superare …* | Il codice scritto è fuori dall'intervallo ammesso. | Usa un codice più basso. |
 | *Sono entrambi presenti sia il codice IPA che il codice Destinatario, Indicarne solo uno.* | Nella scheda *Impostazioni* sono compilati tutti e due. | Cancella quello che non serve: IPA per la Pubblica Amministrazione, Destinatario per i privati. |
 | *Attenzione! Non è stato impostato alcun listino. Nelle vendite sarà preso come prezzo di riferimento il prezzo di acquisto. Vuoi Continuare?* | **Listino Vendita** è a zero. | Rispondi **No** e imposta un listino, a meno che tu non voglia davvero vendere al prezzo di acquisto. |
@@ -387,6 +390,7 @@ Per togliere il collegamento svuota il campo e salva.
 | *La cancellazione puo' compromettere il corretto funzionamento sugli altri esercizi ! Vuoi Continuare ?* | Primo dei due avvisi che precedono la cancellazione. | Rispondi **Sì** solo se sei certo che il cliente non serva negli esercizi precedenti. |
 | *Confermi la Cancellazione....* | Seconda e ultima conferma prima di eliminare. | Rispondi **Sì** per eliminare davvero il cliente. |
 | *Non è possibile eliminare il record poiché utilizzato in alcuni record del database.* | Il cliente è usato in documenti, scadenze, prima nota, movimenti, scontrini, banchi, commesse, provvigioni o contratti. | Non è eliminabile: lascialo in archivio. |
+| *Non è possibile eliminare il record: è ancora usato in Clienti (…).* | Il cliente è indicato come **Cliente Precedente** di un altro cliente, quello il cui codice è fra parentesi. | Se il collegamento è giusto, lascia il cliente in archivio. Se è sbagliato, carica il cliente fra parentesi, svuota **Cliente Precedente** nella scheda *Totali*, salva e ripeti l'eliminazione. |
 | *Il record è stato modificato da un altro nodo della rete.* | Un altro utente ha salvato lo stesso cliente mentre lo modificavi. | Premi **Ricarica**, verifica cosa è cambiato e rifai le tue modifiche. |
 | *Il record è stato cancellato da un altro nodo della rete.* | Un altro utente ha eliminato il cliente mentre lo modificavi. | La maschera si chiude: non c'è più nulla da salvare. |
 | *Codice Fiscale Cliente non impostato!* — *Indirizzo Cliente non impostato!* — *Citta' Cliente non impostata!* | Stai stampando l'autorizzazione al trattamento dei dati e mancano dati del cliente. | Completa la scheda *Generale* e ripeti la stampa. |

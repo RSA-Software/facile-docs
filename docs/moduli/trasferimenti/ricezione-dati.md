@@ -169,6 +169,8 @@ ciascuna. Se una delle due non serve, rispondi **No** alla sua domanda.
 | *Sono presenti dati aggiornati!<br>Vuoi Caricarli?* | Ci sono dati degli agenti da caricare. | **Sì** procede. |
 | *Nessun file di movimenti presente sul server* | Non c'è niente da ricevere. | Controlla che il file sia stato depositato. |
 | *Impossibile aprire il file* | Facile non riesce a leggere il file. | Controlla percorso e permessi. |
+| *Cliente …: il cliente precedente … non esiste, il collegamento non è stato fatto.* | Una ricezione che porta anche dei clienti (**Ricezione Movimenti di Vendita**, **Aggiornamento Listino**, **Aggiornamento Dati Agenti**) contiene un cliente, il primo codice, che indica come **Cliente Precedente** il secondo codice, che non c'è né in archivio né nello stesso file. Il cliente viene ricevuto lo stesso: se è nuovo resta senza precedente, se c'era già tiene quello che aveva. | Quando arriva un file con tutti e due i clienti il collegamento si fa da solo; altrimenti impostalo a mano in **Cliente Precedente**, nella scheda *Totali* dell'[anagrafica del cliente](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva). |
+| *Cliente …: il cliente precedente … è già collegato a questo cliente, il collegamento non è stato fatto.* | Come sopra, ma il precedente esiste e, risalendo i suoi collegamenti, porta al cliente ricevuto: il collegamento chiuderebbe un giro. Il cliente viene ricevuto lo stesso, con il precedente che aveva (nessuno, se è nuovo). | Controlla i collegamenti dei due clienti nella scheda *Totali* dell'[anagrafica dei clienti](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva) e correggi quello sbagliato. |
 
 ## Note
 
