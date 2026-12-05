@@ -13,6 +13,7 @@ che è cambiato, e con un'altra ne importa gli ordini.
 !!! info "In sintesi"
 
     - **Programma:** [FacileToWeb](index.md), operazioni **900** (invio al negozio) e **901** (ordini)
+    - **PrestaShop 8.2 e 9:** c'è un connettore nuovo; per passarci vedi [Passare al connettore nuovo](#passare-al-connettore-nuovo-prestashop-82-e-9)
     - **Collegamento:** il webservice di PrestaShop, con la sua chiave
     - **Licenza:** il modulo *connettore e-commerce* della [licenza digitale](../utility/gestione-licenza.md), sul PC dove gira FacileToWeb
 
@@ -127,6 +128,75 @@ interrompe l'invio.
 
 <!-- DA VERIFICARE: la destinazione di consegna creata dall'importazione non viene collegata all'ordine (resta quella del titolare) -->
 
+## Passare al connettore nuovo (PrestaShop 8.2 e 9)
+
+Per i negozi **PrestaShop 8.2 e 9** c'è un connettore nuovo, con operazioni
+separate per ogni area: configurazione (**961**), abbinamento (**962**),
+catalogo, immagini, giacenze, prezzi, clienti, ordini e stato degli ordini
+(**963**-**969**). Il vecchio connettore (900, 901) e il nuovo **non devono
+girare insieme sullo stesso negozio**.
+
+!!! warning "Non lasciare attivo il vecchio connettore"
+
+    I due connettori ricordano ciascuno per conto proprio che cosa hanno mandato
+    al negozio. Se restano pianificati insieme, ognuno crea gli oggetti che non
+    trova nei suoi collegamenti, e il negozio si riempie di **doppioni**
+    (categorie, marchi, prodotti, clienti), e riscrive quelli mandati
+    dall'altro (**sovrascritture** di nomi, prezzi e giacenze). Anche gli ordini
+    entrerebbero due volte in Facile, una per connettore.
+
+Chi usa il vecchio connettore passa al nuovo così:
+
+1. Togli dalla pianificazione le operazioni **900** e **901** e controlla che
+   non stiano girando.
+2. Prepara i file di configurazione del connettore nuovo e lancia la
+   configurazione (**961**). Se nella stessa cartella `cfg` c'è ancora un file
+   del vecchio connettore per lo stesso negozio, il registro della 961 lo
+   segnala: verifica che non sia più pianificato.
+3. Lancia l'abbinamento (**962**) **una volta** con `abbina_vecchio = 1` nella
+   sezione `[PRESTASHOP]`: i collegamenti del vecchio connettore che il
+   negozio conferma vengono copiati in quelli del nuovo.
+4. Rimetti `abbina_vecchio = 0` (o togli la chiave) e lancia di nuovo la
+   **962**, che collega i prodotti per codice ed EAN. È la 962 di tutti i
+   giorni.
+5. Pianifica le operazioni **963**-**969**. Al primo giro rimandano al negozio
+   tutto quello che è stato collegato al passo 3 e 4.
+
+### Le chiavi del vecchio connettore (`abbina_vecchio`)
+
+Il vecchio connettore scriveva in Facile, su ogni cliente, destinazione,
+listino, marchio, fornitore, tassonomia, articolo, prezzo e immagine, il numero
+che l'oggetto ha sul negozio. Gli stessi campi li usano anche altri connettori,
+per esempio quello di [WooCommerce](woocommerce.md): un numero scritto da un
+altro negozio può corrispondere per caso a un oggetto diverso di questo. Per
+questo un collegamento si copia solo se l'oggetto c'è ancora sul negozio
+**e** gli corrisponde:
+
+| Oggetto | Deve corrispondere |
+|---|---|
+| Gruppo, colore, taglia, categoria, marchio, fornitore | Il nome, senza badare a maiuscole e spazi (per i fornitori anche la ragione sociale) |
+| Cliente | L'email |
+| Indirizzo di un cliente o di una destinazione | Deve appartenere all'account del negozio collegato a quel cliente |
+| Prodotto | Il riferimento (*reference*) è il codice dell'articolo |
+| Combinazione | È del prodotto collegato all'articolo e il riferimento o l'EAN sono quelli della taglia e del colore |
+| Prezzo specifico | È del prodotto collegato all'articolo |
+| Immagine | È del prodotto collegato all'articolo |
+
+| Sezione | Chiave | Predefinito | Descrizione |
+|---|---|---|---|
+| `[PRESTASHOP]` | `abbina_vecchio` | 0 | `0`: i collegamenti del vecchio connettore non si copiano. `1`: si copiano **una volta sola**: quando la copia è finita per intero, Facile se lo segna e ai giri seguenti la salta, anche con la chiave a 1. `2`: si rifà la copia anche se è già stata fatta. |
+
+Se il negozio non risponde, o non si riesce a leggere o a verificare tutto, la
+copia non si considera fatta e si ripete al giro dopo. I collegamenti già
+copiati restano e non si duplicano.
+
+I collegamenti **non copiati**, con il motivo, finiscono nel file
+`log\prestashop_non_abbinati.csv`, nelle righe che iniziano con `vecchio`, insieme
+ai prodotti del negozio che la 962 non riesce ad abbinare per codice. La
+colonna `reference` di quelle righe riporta l'oggetto di Facile: il codice, oppure
+una lettera seguita dal codice (`C` cliente, `D` destinazione, `T` tassonomia,
+`X` elemento di tassonomia).
+
 ## Ripartire da capo: l'operazione 899
 
 L'operazione **899** cancella in Facile tutti i collegamenti con il negozio —
@@ -149,6 +219,20 @@ fornitori — e segna tutto come modificato. Non tocca il negozio.
 | `Salto Ordine … (già trovato in archivio)` | L'ordine era già stato importato. |
 | `Salto Ordine … (Anno ordine diverso da anno attivo)` | L'ordine è di un altro anno. |
 | `xml.FindChild("…"); return NULL pointer!` | Nella risposta del negozio manca un dato atteso. |
+
+Messaggi del passaggio al connettore nuovo (961 e 962):
+
+| Riga del registro | Che cosa significa |
+|---|---|
+| `ATTENZIONE: … e' un ini del connettore vecchio (operation …, archivio …) per lo stesso negozio (…). Se e' ancora pianificato va fermato prima di usare il connettore nuovo: i due scriverebbero gli stessi oggetti sul negozio (doppioni e sovrascritture)` | Nella cartella `cfg` c'è un file del vecchio connettore per questo negozio. Toglilo dalla pianificazione: vedi [Passare al connettore nuovo](#passare-al-connettore-nuovo-prestashop-82-e-9). |
+| `Abbinamento dal connettore vecchio non richiesto ([PRESTASHOP] abbina_vecchio = 0)` | La copia dei collegamenti del vecchio connettore è spenta: è la 962 di tutti i giorni. |
+| `Abbinamento dal connettore vecchio fatto: copiati … collegamenti. Non si ripete ai prossimi giri (…)` | La copia è finita per intero e non si ripeterà. |
+| `Abbinamento dal connettore vecchio gia' fatto il …: non si ripete. Per rifarlo impostare [PRESTASHOP] abbina_vecchio = 2` | La copia era già stata fatta: rimetti `abbina_vecchio = 0`, o `2` se vuoi davvero rifarla. |
+| `Abbinamento dal connettore vecchio ripetuto ([PRESTASHOP] abbina_vecchio = 2; fatto l'ultima volta il …)` | La copia si rifà perché la chiave vale 2. Dopo, rimettila a 0. |
+| `Abbinamento dal connettore vecchio non completo (… sorgenti non lette o non verificate sul negozio): si ripete al prossimo giro` | Una parte dei collegamenti non si è potuta leggere o verificare: la copia si ripete al giro dopo. Le righe precedenti del registro dicono quale. |
+| `Abbinamento dal connettore vecchio interrotto: si ripete al prossimo giro` | Il negozio ha smesso di rispondere durante la copia. |
+| `Vecchio connettore, …: … con id, … gia' collegati, … copiati, … non sul negozio, … non copiati` | Il riepilogo per ogni tipo di oggetto; i non copiati sono nel file `prestashop_non_abbinati.csv` con il motivo. |
+| `Non abbinati, doppioni e collegamenti del connettore vecchio non copiati, con il motivo, in …` | Dove trovare il file con i motivi. |
 
 ## Vedi anche
 

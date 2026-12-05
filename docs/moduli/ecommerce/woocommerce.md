@@ -1,6 +1,6 @@
 ---
 title: Connettore WooCommerce
-description: Come Facile scambia ordini, giacenze, prezzi, prezzi all'ingrosso, prodotti e immagini con un negozio WooCommerce attraverso FacileToWeb.
+description: Come Facile scambia ordini, stato degli ordini, giacenze, prezzi, prezzi all'ingrosso, prodotti e immagini con un negozio WooCommerce attraverso FacileToWeb.
 modulo: E-commerce
 ---
 
@@ -8,11 +8,13 @@ modulo: E-commerce
 
 Il connettore WooCommerce collega Facile a un negozio **WooCommerce**
 (WordPress): manda al negozio categorie, attributi, prodotti, immagini,
-giacenze e prezzi, e porta in Facile gli ordini dei clienti del sito.
+giacenze e prezzi, porta in Facile gli ordini dei clienti del sito e comunica
+al negozio quali ordini sono stati spediti o annullati, con il numero di
+spedizione.
 
 !!! info "In sintesi"
 
-    - **Programma:** [FacileToWeb](index.md), operazioni **930**-**936**
+    - **Programma:** [FacileToWeb](index.md), operazioni **930**-**937**
     - **Collegamento:** il sistema di scambio dati REST di WooCommerce, con le chiavi *consumer key* e *consumer secret*
     - **Licenza:** il modulo *connettore e-commerce* della [licenza digitale](../utility/gestione-licenza.md), sul PC dove gira FacileToWeb
 
@@ -34,6 +36,7 @@ giacenze e prezzi, e porta in Facile gli ordini dei clienti del sito.
 | 936 | Prezzi all'ingrosso | Facile ▸ negozio | Manda i prezzi del listino ingrosso ai gruppi di clienti professionali. |
 | 931 | Azzeramento giacenze | Facile ▸ negozio | Mette a zero e *non disponibile* gli articoli pubblicati che nei depositi indicati non hanno contatori nell'anno. |
 | 930 | Ordini | negozio ▸ Facile | Importa gli ordini come ordini cliente. |
+| 937 | Stato degli ordini | Facile ▸ negozio | Porta a *completato* gli ordini evasi e ad *annullato* quelli annullati, con il numero di spedizione. |
 
 Ogni operazione ha il suo file di configurazione con il numero in `operation`,
 e si pianifica come descritto in [E-commerce](index.md#come-si-avvia).
@@ -63,7 +66,7 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[ECOMMERCE]` | `api_key`, `api_secret` | — | tutte | *Consumer key* e *consumer secret*. |
 | `[ECOMMERCE]` | `port` | 80 | tutte | La porta del negozio. |
 | `[ECOMMERCE]` | `ssl` | 0 | tutte | `1` per il collegamento cifrato (https). |
-| `[ECOMMERCE]` | `on_url` | 0 | 931-936 | `1` per passare le chiavi nell'indirizzo invece che con la firma della richiesta. |
+| `[ECOMMERCE]` | `on_url` | 0 | 931-937 | `1` per passare le chiavi nell'indirizzo invece che con la firma della richiesta (solo con `https`). |
 | `[ECOMMERCE]` | `depositi_disp` | 1 | 931, 932 | I depositi sommati per la disponibilità, separati da virgole. |
 | `[ECOMMERCE]` | `listino_uff` | 1 | 933, 934 | Il listino del prezzo pieno. |
 | `[ECOMMERCE]` | `listino_web` | 1 | 933 | Il listino del prezzo di vendita. |
@@ -80,6 +83,12 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[STATI]` | *stato dell'ordine* | 0 | 930 | `1` per importare gli ordini in quello stato (per esempio `processing = 1`). |
 | `[PAGAMENTI]` | `pag_` + *metodo di pagamento* | 0 | 930 | Il pagamento di Facile per quel metodo, per esempio `pag_bacs`. |
 | `[COMMAND]` | `interval` | 0 | 930 | Il periodo degli ordini da rileggere, vedi più sotto. |
+| `[STATO_ORDINI]` | `evaso`, `annullato` | 0 | 937 | `1` per comunicare al negozio gli ordini evasi, e gli ordini annullati. |
+| `[STATO_ORDINI]` | `stato_evaso`, `stato_annullato` | `completed`, `cancelled` | 937 | Lo stato da dare sul negozio all'ordine evaso e a quello annullato. |
+| `[STATO_ORDINI]` | `nota_spedizione` | *Il tuo ordine è stato spedito. Numero di spedizione: {numero}* | 937 | Il testo della nota per il cliente con il numero di spedizione; `{numero}` diventa il numero. Con la chiave vuota la nota non si manda. |
+| `[STATO_ORDINI]` | `meta_numero` | vuoto | 937 | I nomi dei campi aggiuntivi dell'ordine in cui scrivere anche il numero di spedizione, separati da virgole. |
+| `[STATO_ORDINI]` | `giorni_numero_spedizione` | 30 | 937 | Per quanti giorni, dopo la spedizione, si cerca ancora il numero se non c'era (0 = non si aspetta). |
+| `[STATO_ORDINI]` | `ordini_dal` | vuoto | 937 | Una data `AAAA-MM-GG`: si comunicano anche gli ordini evasi o annullati prima del primo avvio, purché abbiano la data da quel giorno in poi. |
 | `[DEBUG]` | `log_json`, `log_json_orders`, `log_json_order` | 0 | — | Per l'assistenza: salvano nella cartella `log` le richieste e le risposte. |
 
 ## Prodotti, categorie e immagini
@@ -196,6 +205,56 @@ registro lo segnala.
     sul banco a mano, con l'articolo appena creato, prima di emettere la
     fattura o lo scontrino.
 
+## Lo stato degli ordini (937)
+
+L'operazione **937** comunica al negozio che cosa è successo in Facile agli
+ordini importati con la **930**:
+
+- un ordine **evaso** passa sul negozio allo stato *completato* (`stato_evaso`),
+  con `evaso = 1`;
+- un ordine **annullato** passa allo stato *annullato* (`stato_annullato`), con
+  `annullato = 1`. WooCommerce rimette la merce in giacenza.
+
+Le email al cliente le manda il negozio, secondo le impostazioni di
+WooCommerce (*Impostazioni ▸ Email*): per esempio quella di ordine completato.
+
+**Il numero di spedizione.** È quello scritto nel campo **N. Spedizione** del
+piede del [documento](../vendite/documento-di-vendita.md#il-numero-di-spedizione) che evade l'ordine
+(DDT, DDT consegnato da terzi, bolla o fattura accompagnatoria); se nessuno lo
+ha, quello scritto sull'ordine. Va al negozio:
+
+- in una **nota per il cliente** con il testo di `nota_spedizione`, mandata
+  prima dello stato: WooCommerce la invia al cliente per email;
+- nei **campi aggiuntivi** dell'ordine indicati in `meta_numero`, se ci sono.
+  Servono alle estensioni di tracciamento che leggono un campo di testo: il
+  nome del campo lo dà l'estensione installata.
+
+Se l'ordine viene spedito quando il numero non c'è ancora, lo stato parte lo
+stesso; il numero si manda ai giri seguenti, appena compare sul documento, per
+i giorni di `giorni_numero_spedizione`. Il documento che evade si ritrova dal
+riferimento all'ordine che l'evasione scrive sulla sua testata: se la ditta
+**salta il riferimento all'ordine cliente**, vale solo il numero scritto
+sull'ordine.
+
+**Una volta sola.** Ogni ordine si comunica una volta; un ordine già
+completato o annullato sul negozio, per esempio a mano dal pannello, viene
+segnato e non si tocca.
+
+**Il primo avvio.** Al primo giro si comunicano solo gli ordini evasi o
+annullati **da quel momento in poi**, perché il negozio non riceva in blocco lo
+stato degli ordini vecchi. Per comunicare anche quelli di prima, indica in
+`ordini_dal` la data da cui partire.
+
+**Ordini da controllare.** Prima di scrivere, Facile rilegge l'ordine sul
+negozio e controlla che sia proprio quello importato, con il codice dell'ordine
+(*order key*). Se l'ordine di Facile non si può legare con certezza a un ordine
+del sito — il riferimento non è il numero di un ordine del negozio, o il
+negozio ha sotto quel numero un ordine diverso — non si manda nulla e il
+registro lo segnala con una riga che comincia con **ATTENZIONE**: controlla
+l'ordine in Facile e, se serve, aggiorna il negozio a mano.
+
+L'operazione guarda gli ordini dell'esercizio aperto e di quello precedente.
+
 ## Messaggi del registro
 
 | Riga del registro | Che cosa significa |
@@ -211,6 +270,30 @@ registro lo segnala.
 | `Impossibile aggiornare Art. … - Disp. …` / `Impossibile aggiornare Art. … - Prezzo …` | Il negozio ha rifiutato la disponibilità o il prezzo. |
 | `Errore Tassonomia … : …`, `Errore Marchio … : …` e simili | Il negozio ha rifiutato una categoria o un attributo. |
 | `Impossibile determinare il tipo di file` | Un'immagine dell'articolo non è leggibile: l'invio delle immagini si ferma. |
+
+Messaggi dello stato degli ordini (937):
+
+| Riga del registro | Che cosa significa |
+|---|---|
+| `Nessuno stato da comunicare: impostare [STATO_ORDINI] evaso e/o annullato` | Nel file `.ini` sono spenti tutti e due gli stati. |
+| `WooCommerce non configurato: indicare in [ECOMMERCE] web_host, api_path, api_key e api_secret` | Manca una chiave del collegamento: l'operazione non parte. |
+| `[STATO_ORDINI] ordini_dal = … non e' una data (AAAA-MM-GG): operazione non eseguita` | Correggi la data. |
+| `[STATO_ORDINI] nota_spedizione vuota e meta_numero vuota: il numero di spedizione non si manda al negozio` | Gli stati vanno al negozio, il numero di spedizione no. |
+| `Primo avvio dello stato ordini WooCommerce: si comunicano gli ordini evasi o annullati da adesso (…)` | Il primo giro: vedi [Lo stato degli ordini](#lo-stato-degli-ordini-937), *Il primo avvio*. |
+| `Ordine … evaso in Facile: ordine … sul negozio nello stato '…' - numero di spedizione …` | Lo stato e il numero sono sul negozio. |
+| `Ordine … evaso in Facile: ordine … sul negozio nello stato '…' - nessun numero di spedizione sui documenti dell'ordine: si cerca ai prossimi giri` | Lo stato è sul negozio; il numero si manderà quando sarà scritto sul documento. |
+| `Ordine …: numero di spedizione … mandato all'ordine … del negozio (lo stato era gia' stato comunicato)` | Il numero, arrivato dopo, è sul negozio. |
+| `Ordine …: dopo … giorni nessun numero di spedizione sui documenti dell'ordine, non si cerca piu' …` | Il numero non è arrivato in tempo: se serve, scrivilo a mano sul negozio. |
+| `Ordine … annullato in Facile: ordine … sul negozio nello stato '…'` | L'ordine è annullato sul negozio. |
+| `Ordine … (evaso in Facile): l'ordine … sul negozio e' gia' nello stato '…', niente da comunicare` | Sul negozio l'ordine era già completato o annullato: non si tocca. |
+| `Ordine …: l'ordine … non c'e' sul negozio, niente da comunicare` | L'ordine è stato cancellato dal negozio. |
+| `ATTENZIONE: ordine … : in Facile ha la chiave '…', l'ordine … del sito '…': non e' lo stesso ordine, nulla trasmesso` | Sotto quel numero il negozio ha un altro ordine: non si manda nulla. Controlla l'ordine in Facile. |
+| `ATTENZIONE: ordine … : ha la chiave dell'ordine WooCommerce '…' ma il riferimento '…' non e' il numero di un ordine del sito: non si puo' legare all'ordine del sito, nulla trasmesso` | Il riferimento dell'ordine in Facile è stato cambiato: non si manda nulla. |
+| `ATTENZIONE: … ordini evasi o annullati non si possono legare con certezza a un ordine del sito: vedere le righe ATTENZIONE qui sopra` | Il riepilogo degli ordini non trasmessi. |
+| `Ordine … del negozio: … non scritto - …` / `… note non leggibili - …` | Il negozio ha rifiutato la modifica; segue il motivo. L'ordine si riprova al giro dopo. |
+| `Stato ordini verso WooCommerce fermato da un errore di collegamento con il negozio (…): si riprende al prossimo giro` | Il negozio non risponde o rifiuta le chiavi. |
+| `Esercizio … non disponibile: i suoi ordini non si guardano` | L'esercizio precedente non c'è o non è aggiornato a questa versione di Facile. |
+| `Fine stato ordini verso WooCommerce - scritture sul negozio: …` | Il riepilogo: quante modifiche sono state mandate al negozio. |
 
 ## Vedi anche
 

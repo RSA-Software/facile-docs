@@ -337,8 +337,9 @@ gli altri campi del piede sono bloccati: scrivi il numero e premi
 **F2 - Salva**, che in quel caso registra il numero di spedizione e nient'altro.
 
 Il numero serve ai negozi on line collegati a Facile. Quando un ordine
-arrivato da [PrestaShop](../ecommerce/prestashop.md) o da
+arrivato da [PrestaShop](../ecommerce/prestashop.md), da
 [Shopify](../ecommerce/shopify/ordini.md#comunicare-a-shopify-gli-ordini-evasi-o-annullati)
+o da [WooCommerce](../ecommerce/woocommerce.md#lo-stato-degli-ordini-937)
 risulta evaso, il connettore lo comunica al negozio come spedito e gli passa
 il numero di spedizione, che il cliente ritrova nell'email di spedizione.
 Il numero si prende dal documento di trasporto o dalla fattura
