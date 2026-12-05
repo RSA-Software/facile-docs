@@ -70,7 +70,7 @@ Le schede sono queste:
 |---|---|
 | **Generale** | Indirizzo, recapiti, dati fiscali e condizioni commerciali. È la scheda che si compila. |
 | **Impostazioni** | Fatturazione elettronica, tipo di documento predefinito, spese e provvigioni. |
-| **Totali** | Saldi e progressivi per sezione e per anno. Sola lettura. |
+| **Totali** | Saldi e progressivi per sezione e per anno, in sola lettura; sotto la griglia, i campi **Cliente Precedente**, **Max. Fido**, **Anticipo** e **Fatturato Previsto**, che si compilano. |
 | **Fidelity** | Le tessere fedeltà intestate al cliente. |
 | **Destinazioni Diverse** | Le sedi di consegna alternative. |
 | **Luoghi Carico** | I luoghi di carico della merce. |
@@ -201,6 +201,19 @@ Il programma richiede sempre e comunque **Codice** e **Rag. Sociale 1/Cognome**.
     li compili entrambi, il salvataggio si ferma. Usa il primo per i clienti
     della Pubblica Amministrazione, il secondo per tutti gli altri.
 
+### Scheda Totali
+
+Sopra c'è la griglia dei saldi per sezione e per anno, che è di sola
+consultazione (vedi [Schede di consultazione](#schede-di-consultazione)). Sotto
+la griglia ci sono quattro campi che invece si compilano:
+
+| Campo | Obbl. | Descrizione | Valori ammessi |
+|---|:---:|---|---|
+| **Cliente Precedente** | | Il cliente che questo ha sostituito, per esempio perché ha cambiato partita IVA. Accanto al codice compare la ragione sociale. Si compila con il codice, oppure con ++f10++, la barra spaziatrice o il doppio clic sul campo, che aprono la ricerca dei clienti. Lo può cambiare solo un utente amministratore: per gli altri il campo è grigio. Vedi [Collegare un cliente che ha cambiato partita IVA](#collegare-un-cliente-che-ha-cambiato-partita-iva). | codice di un altro cliente |
+| **Max. Fido** | | Il limite di esposizione concesso al cliente: oltre questa cifra la vendita chiede conferma. Con zero il controllo non scatta. Lo può cambiare solo un utente amministratore. | importo |
+| **Anticipo** | | L'importo degli anticipi del cliente. <!-- DA VERIFICARE: come usa il programma questo importo? --> | importo |
+| **Fatturato Previsto** | | Il fatturato che ci si attende dal cliente. <!-- DA VERIFICARE: dove viene riutilizzato? --> | importo |
+
 ### Schede di consultazione
 
 Le schede seguenti non si compilano: mostrano dati registrati altrove. Su
@@ -209,7 +222,7 @@ generata.
 
 | Scheda | Colonne |
 |---|---|
-| **Totali** | Sezione, Anno, Dare, Avere, Saldo, Imponibile, Imposta, Esente, N° Fatture, N° Note Cred., N° Insoluti, Tot. Insoluti |
+| **Totali** (la griglia) | Sezione, Anno, Dare, Avere, Saldo, Imponibile, Imposta, Esente, N° Fatture, N° Note Cred., N° Insoluti, Tot. Insoluti |
 | **Fidelity** | N° Tessera, Cognome e Nome |
 | **Destinazioni Diverse**, **Luoghi Carico** | Codice, Ragione Sociale, Città, Indirizzo |
 | **Scadenze** | Numero, Data, Num.Fattura, Data Fattura, Tot.Fattura, Importo |
@@ -314,6 +327,33 @@ Valgono inoltre in tutta la maschera:
 3. Fai doppio clic sulla riga, oppure premi ++f10++: il documento si apre.
 4. Chiudendolo torni alla scheda, con la riga aggiornata.
 
+### Collegare un cliente che ha cambiato partita IVA
+
+Quando un cliente cambia partita IVA e hai aperto per lui una nuova
+anagrafica, collega la nuova alla vecchia: le scadenze non pagate della
+vecchia, le sue note e il suo fido restano sotto controllo anche vendendo al
+cliente nuovo.
+
+Serve un utente amministratore.
+
+1. Carica il cliente **nuovo**, quello a cui venderai da ora in poi.
+2. Apri la scheda *Totali*.
+3. Nel campo **Cliente Precedente** scrivi il codice del cliente vecchio, oppure
+   premi ++f10++ e scegli dalla ricerca: accanto al codice compare la sua
+   ragione sociale.
+4. Premi **F2 - Salva**.
+5. Da questo momento, vendendo al cliente nuovo, le *Partite Scadute non
+   Incassate* comprendono anche quelle del vecchio, e il controllo del fido
+   conta anche quello che il vecchio ha ancora da pagare. Vendendo al cliente
+   vecchio, il programma avvisa che è stato sostituito dal nuovo.
+
+I collegamenti si possono concatenare all'indietro: se C ha come precedente B
+e B ha come precedente A, il cliente C tiene conto anche di B e di A. Il
+cliente A, invece, non ha nessun collegamento verso C: le sue scadenze non
+includono quelle di B e C.
+
+Per togliere il collegamento svuota il campo e salva.
+
 ### Eliminare un cliente
 
 1. Carica il cliente da eliminare.
@@ -327,6 +367,7 @@ Valgono inoltre in tutta la maschera:
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *Il campo … è obbligatorio.* | È vuoto un campo che il salvataggio pretende: il **Codice**, la **Rag. Sociale 1/Cognome**, o uno di quelli resi obbligatori su questa installazione. | Il messaggio nomina il campo, e alla chiusura il cursore è già lì, nella scheda giusta. |
+| *Il cliente indicato come precedente è già collegato a questo cliente.* | In **Cliente Precedente** hai scritto un cliente che, risalendo i suoi collegamenti, porta a quello che stai salvando (oppure hai scritto il cliente stesso): il collegamento chiuderebbe un giro. Il controllo scatta solo quando cambi il campo, non a ogni salvataggio. | Il salvataggio si ferma e il cursore torna su **Cliente Precedente**, nella scheda *Totali*. Scrivi il cliente giusto, oppure svuota il campo. |
 | *Il Codice non può superare …* | Il codice scritto è fuori dall'intervallo ammesso. | Usa un codice più basso. |
 | *Sono entrambi presenti sia il codice IPA che il codice Destinatario, Indicarne solo uno.* | Nella scheda *Impostazioni* sono compilati tutti e due. | Cancella quello che non serve: IPA per la Pubblica Amministrazione, Destinatario per i privati. |
 | *Attenzione! Non è stato impostato alcun listino. Nelle vendite sarà preso come prezzo di riferimento il prezzo di acquisto. Vuoi Continuare?* | **Listino Vendita** è a zero. | Rispondi **No** e imposta un listino, a meno che tu non voglia davvero vendere al prezzo di acquisto. |
