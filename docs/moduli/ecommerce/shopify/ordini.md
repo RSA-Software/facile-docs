@@ -218,7 +218,15 @@ evaso o annullato a mano, il connettore lo registra e non riprova.
     L'annullamento comunicato da Facile **non rimborsa** il cliente: il
     rimborso va fatto dall'amministrazione del negozio.
 
-Il **numero di tracciamento** della spedizione non viene inviato.
+Con l'evasione parte anche il **numero di tracciamento**: è il campo
+**N. Spedizione** del piede del documento di trasporto o della fattura
+accompagnatoria che ha evaso l'ordine, oppure, se nessuno dei due lo ha,
+quello scritto sull'ordine. Se il numero manca, l'ordine viene evaso lo stesso
+e il connettore lo cerca di nuovo ai giri successivi: appena c'è, lo aggiunge
+all'evasione su Shopify. Lo cerca per 30 giorni; la chiave
+`giorni_numero_spedizione` della sezione `[STATO_ORDINI]` cambia il periodo
+(da 0 a 365, con 0 non lo aspetta). Vedi
+[il numero di spedizione](../../vendite/documento-di-vendita.md#il-numero-di-spedizione).
 
 ## Messaggi principali
 

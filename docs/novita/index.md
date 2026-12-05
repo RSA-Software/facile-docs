@@ -175,6 +175,17 @@ Nella scheda dell'utente di Facile Next, fra i permessi di accesso, la casella
 **Può fissare i messaggi nella chat Tutti** consente di tenere in alto un
 avviso nel canale comune. La chat non c'è nel programma per Windows.
 
+**[Il numero di spedizione del vettore nel piede](../moduli/vendite/documento-di-vendita.md#il-numero-di-spedizione).**
+Nel piede di ordini clienti, ordini a fornitore, documenti di trasporto e
+fatture accompagnatorie c'è il campo **N. Spedizione**, fino a 64 caratteri,
+per la lettera di vettura o il codice di tracciamento del corriere. Si può
+scrivere anche quando il documento è già emesso e il resto del piede è
+bloccato: **F2 - Salva** registra solo lui. Gli ordini arrivati da PrestaShop e
+da [Shopify](../moduli/ecommerce/shopify/ordini.md#comunicare-a-shopify-gli-ordini-evasi-o-annullati)
+lo ricevono quando vengono comunicati come spediti: si prende dal documento di
+trasporto o dalla fattura accompagnatoria che ha evaso l'ordine, altrimenti
+dall'ordine stesso. Il campo c'è anche in Facile Next.
+
 ### Miglioramenti
 
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**

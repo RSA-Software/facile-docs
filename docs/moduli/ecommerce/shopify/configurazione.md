@@ -137,6 +137,7 @@ se mancano.
 | `evaso` | `1` = gli ordini evasi in Facile si evadono anche su Shopify. |
 | `annullato` | `1` = gli ordini annullati in Facile si annullano anche su Shopify, senza rimborso automatico. |
 | `avvisa_cliente` | `1` = Shopify manda l'email al cliente. |
+| `giorni_numero_spedizione` | Per quanti giorni, dopo l'evasione, il connettore cerca ancora il [numero di spedizione](../../vendite/documento-di-vendita.md#il-numero-di-spedizione) che mancava. Predefinito `30` (questa chiave sola), da `0` a `365`; `0` = non lo aspetta. |
 
 ## [TAGLIECOL]
 
