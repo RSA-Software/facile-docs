@@ -308,8 +308,9 @@ che rinuncia al documento.
 Se il cliente indicato è stato sostituito da un altro — cioè un altro cliente
 lo ha come **Cliente Precedente** — compare un avviso con il nome del nuovo
 cliente: *Il cliente è stato sostituito dal cliente 30 - ROSSI SRL.*, con il
-codice e la ragione sociale del cliente che lo ha sostituito. L'avviso compare
-sempre, qualunque sia il valore di **Controlla Scad.** nella ditta. La
+codice e la ragione sociale del cliente che lo ha sostituito. Nella schermata
+**Vendita** l'avviso compare sempre, qualunque sia il valore di **Controlla
+Scad.** nella ditta; il **Pos Touchscreen** invece non lo mostra. La
 vendita non si ferma: premi **OK** e puoi proseguire, oppure scegliere il
 cliente nuovo. Un cliente cessato (con una **Data Cessazione** nell'anagrafica) viene invece svuotato appena lo scegli, e per lui l'avviso non compare.
 
@@ -621,7 +622,7 @@ tolgono con il tasto **C** del tastierino, poi si riprende a lavorare.
 | *Attenzione !<br>E' stato superato il Fido concesso al Cliente (€ …) per l' importo di € …<br>Vuoi Continuare ?* | Sulla schermata **Vendita**, premendo **F4 - Documenti**, l'esposizione del cliente supera il fido: la cifra fra parentesi è il fido, l'altra lo sconfinamento. L'esposizione comprende le scadenze aperte dei clienti precedenti. | **Sì** prosegue, ma solo a un utente amministratore. |
 | *Attenzione !<br>E' stato superato il Fido concesso al Cliente (€ …) per l' importo di € …<br>L'esposizione comprende i clienti precedenti.<br><br>Vuoi Continuare ?* | Lo stesso avviso, quando il cliente ha uno o più clienti precedenti: la riga in più avverte che nell'importo ci sono anche le loro scadenze. | Come sopra. |
 | *Attenzione !<br>E' stato superato il Fido concesso al Cliente (€ …) per l' importo di € …<br>Impossibile continuare* | Lo stesso avviso, quando a emettere il documento non è un utente amministratore. Anche qui, con clienti precedenti, compare la riga *L'esposizione comprende i clienti precedenti.* | Non si prosegue: chiedi a un amministratore, oppure incassa qualcosa. |
-| *Il cliente è stato sostituito dal cliente … - ….* | Il cliente indicato è stato sostituito da un altro: lo dice la sezione *Il cliente sostituito*, più sopra in questa pagina. | Nessuna: è un avviso. |
+| *Il cliente è stato sostituito dal cliente … - ….* | Il cliente indicato è stato sostituito da un altro: lo dice la sezione *Il cliente sostituito*, più sopra in questa pagina. Compare nella schermata **Vendita**, non sul **Pos Touchscreen**. | Nessuna: è un avviso. |
 | *Il cliente selezionato ha un credito di … Euro per un anticipo pagato in precedenza !* | Il cliente ha un [acconto](acconti.md) non ancora utilizzato. | Va scalato dal totale. |
 | *Esiste in archivio un ordine in corso per il cliente !<br><br>Ordine n. … del …<br><br>Vuoi accorpare gli ordini ?* | Con **F4 - Documenti** si emette un ordine, e per quel cliente c'è un ordine degli ultimi 30 giorni salvato e non ancora emesso: il messaggio dice quale. Gli ordini già emessi non vengono proposti. | La risposta proposta è **No**: nasce un ordine nuovo. **Sì** aggiunge le righe all'ordine indicato. Rispondi **Sì** solo se è proprio l'ordine che vuoi allungare. |
 | *Esiste in archivio un buono di consegna in corso per il cliente !<br><br>Buono n. … del …<br><br>Vuoi accorpare i buoni ?* | Come sopra, per i buoni di consegna. | Come sopra: la risposta proposta è **No**. |
