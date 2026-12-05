@@ -344,8 +344,9 @@ Serve un utente amministratore.
 4. Premi **F2 - Salva**.
 5. Da questo momento, vendendo al cliente nuovo, le *Partite Scadute non
    Incassate* comprendono anche quelle del vecchio, e il controllo del fido
-   conta anche quello che il vecchio ha ancora da pagare. Vendendo al cliente
-   vecchio, il programma avvisa che è stato sostituito dal nuovo.
+   conta anche quello che il vecchio ha ancora da pagare. Scegliendo il cliente
+   vecchio nella **Vendita** al banco o in un documento nuovo, il programma
+   avvisa che è stato sostituito dal nuovo; il **Pos Touchscreen** non lo dice.
 
 I collegamenti si possono concatenare all'indietro: se C ha come precedente B
 e B ha come precedente A, il cliente C tiene conto anche di B e di A. Il
@@ -368,6 +369,7 @@ Per togliere il collegamento svuota il campo e salva.
 |---|---|---|
 | *Il campo … è obbligatorio.* | È vuoto un campo che il salvataggio pretende: il **Codice**, la **Rag. Sociale 1/Cognome**, o uno di quelli resi obbligatori su questa installazione. | Il messaggio nomina il campo, e alla chiusura il cursore è già lì, nella scheda giusta. |
 | *Il cliente indicato come precedente è già collegato a questo cliente.* | In **Cliente Precedente** hai scritto un cliente che, risalendo i suoi collegamenti, porta a quello che stai salvando (oppure hai scritto il cliente stesso): il collegamento chiuderebbe un giro. Il controllo scatta solo quando cambi il campo, non a ogni salvataggio. | Il salvataggio si ferma e il cursore torna su **Cliente Precedente**, nella scheda *Totali*. Scrivi il cliente giusto, oppure svuota il campo. |
+| *Il cliente indicato come precedente non esiste.* | In **Cliente Precedente** hai scritto un codice che non corrisponde a nessun cliente, per esempio per un errore di battitura: accanto al codice la ragione sociale è rimasta vuota. Il controllo scatta solo quando cambi il campo: un collegamento già salvato a un cliente poi eliminato resta visibile e non impedisce di salvare. | Il salvataggio si ferma e il cursore torna su **Cliente Precedente**, nella scheda *Totali*. Correggi il codice, sceglilo con ++f10++, oppure svuota il campo. |
 | *Il Codice non può superare …* | Il codice scritto è fuori dall'intervallo ammesso. | Usa un codice più basso. |
 | *Sono entrambi presenti sia il codice IPA che il codice Destinatario, Indicarne solo uno.* | Nella scheda *Impostazioni* sono compilati tutti e due. | Cancella quello che non serve: IPA per la Pubblica Amministrazione, Destinatario per i privati. |
 | *Attenzione! Non è stato impostato alcun listino. Nelle vendite sarà preso come prezzo di riferimento il prezzo di acquisto. Vuoi Continuare?* | **Listino Vendita** è a zero. | Rispondi **No** e imposta un listino, a meno che tu non voglia davvero vendere al prezzo di acquisto. |
