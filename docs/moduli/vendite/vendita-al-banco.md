@@ -271,17 +271,47 @@ il nuovo ordine prima di confermare.
 
 ### Le partite scadute
 
-Con **Controlla Scadenze** a `SI` nella ditta, indicando il cliente si apre
-*Partite Scadute non Incassate*: a sinistra le scadenze passate e non ancora
-pagate, sommate mese per mese con il **TOTALE** in fondo; a destra le note
-del cliente. Se il cliente non ha né scadenze aperte né note, la finestra non
-compare.
+Con **Controlla Scad.** a `BANCO` o `BANCO+DOC` nella
+[ditta](../anagrafiche/ditte.md#scheda-parametri-magazzino), indicando il
+cliente si apre *Partite Scadute non Incassate*: a sinistra le scadenze
+passate e non ancora pagate, sommate mese per mese con il **TOTALE** in fondo;
+a destra le note del cliente. Se né il cliente né i suoi clienti precedenti
+hanno scadenze aperte o note, la finestra non compare.
+
+Se al cliente è stato collegato un **Cliente Precedente** nella scheda *Totali*
+dell'[anagrafica](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva),
+la finestra mette insieme tutta la catena: il cliente scelto, il suo
+precedente, il precedente di questo, e così via.
+
+- Per ogni cliente della catena che ha scadenze aperte compare una riga con
+  **codice - ragione sociale**, poi i suoi mesi e una riga **Subtotale**. Un
+  cliente senza scadenze non compare.
+- In fondo il **TOTALE** è la somma di tutta la catena, e non solo del cliente
+  scelto.
+- Le note dei clienti precedenti si leggono dopo quelle del cliente scelto,
+  ognuna preceduta da una riga **Note di codice - ragione sociale**. Una nota
+  vuota non viene riportata.
+- Se la catena ha solo il cliente scelto, la finestra è quella di sempre, senza
+  righe di intestazione né subtotali.
+
+La finestra compare anche se lo scaduto o le note sono soltanto di un
+precedente.
 
 ![Partite scadute](../../assets/img/vendite/vendita-al-banco-partite-scadute.png)
 
 **F2 - Continua** chiude la finestra. La stessa finestra torna quando si preme
 **F4 - Documenti**, salvo che per ordini e preventivi: lì ha anche **Esci**,
 che rinuncia al documento.
+
+### Il cliente sostituito
+
+Se il cliente indicato è stato sostituito da un altro — cioè un altro cliente
+lo ha come **Cliente Precedente** — compare un avviso con il nome del nuovo
+cliente: *Il cliente è stato sostituito dal cliente 30 - ROSSI SRL.*, con il
+codice e la ragione sociale del cliente che lo ha sostituito. L'avviso compare
+sempre, qualunque sia il valore di **Controlla Scad.** nella ditta. La
+vendita non si ferma: premi **OK** e puoi proseguire, oppure scegliere il
+cliente nuovo.
 
 ### Il compleanno del cliente
 
@@ -587,7 +617,11 @@ tolgono con il tasto **C** del tastierino, poi si riprende a lavorare.
 |---|---|---|
 | *Inserire il codice del cliente !* / *E' necessario selezionare un cliente!* | L'operazione richiede un cliente intestatario. | Va scelto. |
 | *Il Codice del Cliente richiesto non è valido o disponibile.* | Il codice non esiste. | Controllare il codice. |
-| *Attenzione !<br>E' stato superato il Fido concesso al Cliente.<br>Vuoi Continuare ?* | La vendita porta il cliente oltre il fido. | **Sì** prosegue lo stesso. |
+| *Attenzione !<br>E' stato superato il Fido concesso al Cliente.<br>Vuoi Continuare ?* | Sul **Pos Touchscreen**, la vendita porta il cliente oltre il fido. Il calcolo somma lo scontrino, le scadenze aperte del cliente e dei suoi clienti precedenti, e anche i pagamenti sospesi, come fa la schermata **Vendita**: per questo l'avviso può comparire anche dove prima non compariva. | **Sì** prosegue lo stesso. |
+| *Attenzione !<br>E' stato superato il Fido concesso al Cliente (€ …) per l' importo di € …<br>Vuoi Continuare ?* | Sulla schermata **Vendita**, premendo **F4 - Documenti**, l'esposizione del cliente supera il fido: la cifra fra parentesi è il fido, l'altra lo sconfinamento. L'esposizione comprende le scadenze aperte dei clienti precedenti. | **Sì** prosegue, ma solo a un utente amministratore. |
+| *Attenzione !<br>E' stato superato il Fido concesso al Cliente (€ …) per l' importo di € …<br>L'esposizione comprende i clienti precedenti.<br><br>Vuoi Continuare ?* | Lo stesso avviso, quando il cliente ha uno o più clienti precedenti: la riga in più avverte che nell'importo ci sono anche le loro scadenze. | Come sopra. |
+| *Attenzione !<br>E' stato superato il Fido concesso al Cliente (€ …) per l' importo di € …<br>Impossibile continuare* | Lo stesso avviso, quando a emettere il documento non è un utente amministratore. Anche qui, con clienti precedenti, compare la riga *L'esposizione comprende i clienti precedenti.* | Non si prosegue: chiedi a un amministratore, oppure incassa qualcosa. |
+| *Il cliente è stato sostituito dal cliente … - ….* | Il cliente indicato è stato sostituito da un altro: lo dice la sezione *Il cliente sostituito*, più sopra in questa pagina. | Nessuna: è un avviso. |
 | *Il cliente selezionato ha un credito di … Euro per un anticipo pagato in precedenza !* | Il cliente ha un [acconto](acconti.md) non ancora utilizzato. | Va scalato dal totale. |
 | *Esiste in archivio un ordine in corso per il cliente !<br><br>Ordine n. … del …<br><br>Vuoi accorpare gli ordini ?* | Con **F4 - Documenti** si emette un ordine, e per quel cliente c'è un ordine degli ultimi 30 giorni salvato e non ancora emesso: il messaggio dice quale. Gli ordini già emessi non vengono proposti. | La risposta proposta è **No**: nasce un ordine nuovo. **Sì** aggiunge le righe all'ordine indicato. Rispondi **Sì** solo se è proprio l'ordine che vuoi allungare. |
 | *Esiste in archivio un buono di consegna in corso per il cliente !<br><br>Buono n. … del …<br><br>Vuoi accorpare i buoni ?* | Come sopra, per i buoni di consegna. | Come sopra: la risposta proposta è **No**. |

@@ -188,6 +188,7 @@ Infine le scelte di comportamento:
 | **Prezzi Ivati** | Se i prezzi degli articoli si intendono IVA inclusa. | `NO`, `SI` |
 | **Scontrino Parlante Auto.** | Se lo scontrino parlante viene proposto da solo. | `NO`, `SI` |
 | **Conferma Dati** | Se il programma chiede conferma prima di salvare. | `NO`, `SI` |
+| **Controlla Scad.** | Se, indicando il cliente in una vendita, il programma mostra le [partite scadute non incassate](../vendite/vendita-al-banco.md#le-partite-scadute): `NO` mai; `BANCO` solo nella vendita al banco e al POS (è quello che prima si chiamava `SI`: chi aveva `SI` trova `BANCO`, e non cambia nulla); `BANCO+DOC` anche quando si sceglie il cliente in un [documento di vendita](../vendite/documento-di-vendita.md#quando-si-indica-il-cliente) nuovo, dove la finestra è di sola consultazione. | `NO`, `BANCO`, `BANCO+DOC` |
 | **Preval. Ricerca Codice** | Se l'elenco [Cerca articoli](cerca-articoli.md) si apre in ordine di codice (`SI`) o di descrizione (`NO`), e da quale articolo parte **Archivi ▸ Articoli ▸ Modifica**. | `NO`, `SI` |
 
 ### Scheda Codici Articoli
