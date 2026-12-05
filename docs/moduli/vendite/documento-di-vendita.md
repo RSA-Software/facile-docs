@@ -318,6 +318,7 @@ chiude senza salvare.
 | **Colli** | | Quanti colli. | numero |
 | **Peso** | | Il peso e la sua unità. | numero, `Gr.` `Hg.` `Kg.` `Q.` `T.` |
 | **Caus. Trasporto** | | La causale del trasporto. | codice |
+| **N. Spedizione** | | Il numero che il vettore dà alla spedizione: lettera di vettura o codice di tracciamento. C'è solo su ordini clienti (anche ricorrenti), ordini a fornitore, documenti di trasporto (anche consegnati da terzi) e fatture accompagnatorie, e si può scrivere anche dopo l'emissione: vedi [il numero di spedizione](#il-numero-di-spedizione). | testo, fino a 64 caratteri |
 | **Esc. Invio 730** | | Tiene il documento fuori dall'invio al Sistema Tessera Sanitaria. | attivo/non attivo |
 | **Tipo Invio 730** | | Che genere di comunicazione mandare. | `INS`, `VAR`, `RIMB`, `CANC` |
 | **Trasportatore** | | Il [trasportatore](../anagrafiche/trasportatori.md) incaricato. | codice |
@@ -326,6 +327,28 @@ chiude senza salvare.
 | **Scad. Effetti** | | Le date delle scadenze, in chiaro sul documento. | testo |
 | **Annotazioni** | | Una riga di note. | testo |
 | **VARIE** | | Quattro righe libere che finiscono sul documento stampato. | testo |
+
+#### Il numero di spedizione
+
+Il numero di spedizione arriva spesso dopo che il documento è partito, quando
+il corriere ritira la merce. Per questo **N. Spedizione** resta scrivibile
+anche su un documento già emesso, evaso, fatturato o contabilizzato, quando
+gli altri campi del piede sono bloccati: scrivi il numero e premi
+**F2 - Salva**, che in quel caso registra il numero di spedizione e nient'altro.
+
+Il numero serve ai negozi on line collegati a Facile. Quando un ordine
+arrivato da [PrestaShop](../ecommerce/prestashop.md) o da
+[Shopify](../ecommerce/shopify/ordini.md#comunicare-a-shopify-gli-ordini-evasi-o-annullati)
+risulta evaso, il connettore lo comunica al negozio come spedito e gli passa
+il numero di spedizione, che il cliente ritrova nell'email di spedizione.
+Il numero si prende dal documento di trasporto o dalla fattura
+accompagnatoria che ha evaso l'ordine; se nessuno dei due lo ha, vale quello
+scritto sull'ordine stesso. Se il numero non c'è ancora, il negozio riceve lo
+stesso lo stato di spedito e il connettore torna a cercare il numero ai giri
+successivi, per 30 giorni se non è configurato diversamente.
+
+Lo stesso campo c'è nel piede del documento di Facile Next, con le stesse
+regole.
 
 ### Totali
 
