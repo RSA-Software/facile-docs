@@ -311,7 +311,7 @@ cliente: *Il cliente è stato sostituito dal cliente 30 - ROSSI SRL.*, con il
 codice e la ragione sociale del cliente che lo ha sostituito. L'avviso compare
 sempre, qualunque sia il valore di **Controlla Scad.** nella ditta. La
 vendita non si ferma: premi **OK** e puoi proseguire, oppure scegliere il
-cliente nuovo.
+cliente nuovo. Un cliente cessato (con una **Data Cessazione** nell'anagrafica) viene invece svuotato appena lo scegli, e per lui l'avviso non compare.
 
 ### Il compleanno del cliente
 

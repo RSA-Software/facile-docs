@@ -211,8 +211,8 @@ la griglia ci sono quattro campi che invece si compilano:
 |---|:---:|---|---|
 | **Cliente Precedente** | | Il cliente che questo ha sostituito, per esempio perché ha cambiato partita IVA. Accanto al codice compare la ragione sociale. Si compila con il codice, oppure con ++f10++, la barra spaziatrice o il doppio clic sul campo, che aprono la ricerca dei clienti. Lo può cambiare solo un utente amministratore: per gli altri il campo è grigio. Vedi [Collegare un cliente che ha cambiato partita IVA](#collegare-un-cliente-che-ha-cambiato-partita-iva). | codice di un altro cliente |
 | **Max. Fido** | | Il limite di esposizione concesso al cliente: oltre questa cifra la vendita chiede conferma. Con zero il controllo non scatta. Lo può cambiare solo un utente amministratore. | importo |
-| **Anticipo** | | L'importo degli anticipi del cliente. <!-- DA VERIFICARE: come usa il programma questo importo? --> | importo |
-| **Fatturato Previsto** | | Il fatturato che ci si attende dal cliente. <!-- DA VERIFICARE: dove viene riutilizzato? --> | importo |
+| **Anticipo** | | Gli anticipi versati dal cliente e non ancora usati. Se è maggiore di zero, scegliendo il cliente in una vendita compare l'avviso *Il cliente selezionato ha un credito di … Euro per un anticipo pagato in precedenza !* (vedi [Vendita al banco](../vendite/vendita-al-banco.md)). I documenti del cliente che ne usano una parte lo diminuiscono da soli. | importo |
+| **Fatturato Previsto** | | Il fatturato che ti aspetti dal cliente. Serve solo per il confronto: nel *Riepilogo* che le vendite mostrano per il cliente, il fatturato reale è messo a confronto con questa cifra in percentuale (con zero il confronto dà 100); alcuni file di esportazione dei documenti la riportano. Non blocca e non avvisa nessuno. | importo |
 
 ### Schede di consultazione
 
