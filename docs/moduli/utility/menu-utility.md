@@ -20,6 +20,10 @@ intervenire sui dati.
 - [Impostazioni della postazione](impostazioni-postazione.md) — stampante
   fiscale, display, bilancia, stampanti, POS, messaggi e le preferenze di
   comportamento della vendita.
+- [Impostazioni WhatsApp](impostazioni-whatsapp.md) — il collegamento di WhatsApp
+  Business in Facile Green: numeri e depositi, diagnostica, messaggio di prova e
+  blocco per canone. Per chi installa:
+  [Installazione del servizio WhatsApp](impostazioni-whatsapp-installazione.md).
 - [Licenza](gestione-licenza.md) — la licenza digitale: attivazione con il
   seriale, moduli, PC senza Internet, cambio di computer.
 
