@@ -53,7 +53,7 @@ stato usato.
 | **Variazione Codici Commesse** | Le [commesse](../contabilita/commesse.md). | *Varia Categoria Economica Clienti* |
 | **Variazione Registro Scontrini** | Il registro degli [scontrini](../vendite/scontrini.md). | *Varia Registro Scontrini* |
 | **Variazione Registro Carichi** | Il registro dei [carichi](../magazzino/carico-merci.md). | *Varia Registro Scontrini* |
-| **Varia Conto** | Un [conto](../contabilita/conti.md) del piano dei conti. | *Variazione Conto* |
+| **Varia Conto** | Un [conto](../contabilita/conti.md) del piano dei conti: lo sostituisce nelle causali contabili, nella prima nota, nelle distinte, negli articoli e nella **Contropartita abituale** dei [fornitori](../anagrafiche/anagrafica-fornitori.md#impostare-la-contropartita-abituale). | *Variazione Conto* |
 | **Variazione Sottoconti** | I [sottoconti](../contabilita/sottoconti.md). **Solo Studio:** nelle altre versioni la voce non compare. | — |
 | **Spostamento Codici Clienti** | Sposta i codici dei [clienti](../anagrafiche/anagrafica-clienti.md). | — |
 

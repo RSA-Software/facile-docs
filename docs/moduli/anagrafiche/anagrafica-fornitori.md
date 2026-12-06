@@ -70,7 +70,7 @@ Le schede sono queste:
 | Scheda | Contenuto |
 |---|---|
 | **Generale** | Indirizzo, recapiti, dati fiscali e condizioni commerciali. È la scheda che si compila. |
-| **Impostazioni** | Dati per la fatturazione elettronica, causale contabile, template degli ordini. |
+| **Impostazioni** | Dati per la fatturazione elettronica, causale contabile e contropartita abituale, template degli ordini. |
 | **Totali** | Saldi e progressivi per sezione e per anno. Sola lettura. |
 | **Destinazioni Diverse** | Le sedi di consegna alternative del fornitore. |
 | **Scadenze** | Le [partite](../../appendici/glossario.md#partita) aperte verso il fornitore. |
@@ -151,6 +151,7 @@ non è un guasto.
 | Lingua Docum. | | Nazione che determina la lingua dei documenti emessi verso il fornitore. | Fino a 4 caratteri, dall'archivio nazioni |
 | Tipo Destinatario, Cod. Ministeriale | | Come il fornitore è identificato nel [Flusso MOV](../vendite/flusso-mov.md) quando gli si rimandano medicinali (rientri): il tipo e il codice ministeriale del suo sito. Compaiono solo con la [gestione farmaceutica](ditte.md#attivare-la-gestione-farmaceutica) attiva. | F - FARMACIA, D - DISTRIBUTORE, P - PRODUTTORE e gli altri tipi del Ministero; codice fino a 11 caratteri |
 | Causale Contab. | | Causale proposta nelle registrazioni di prima nota. Accanto compare la descrizione. | Codice dall'archivio causali contabili |
+| Contropartita abituale | | Il conto di costo delle fatture del fornitore (per esempio *Energia elettrica* o *Cancelleria*): quando una fattura del fornitore viene contabilizzata, le righe di costo della causale prendono questo conto al posto del loro. Si scrivono mastro, conto e sottoconto, oppure si cercano con ++f10++ su ciascuno dei tre; accanto compare la descrizione. Facoltativa: se resta vuota, la registrazione usa i conti della causale come sempre. Vedi [Impostare la contropartita abituale](#impostare-la-contropartita-abituale). | Un sottoconto del piano dei conti, fuori dai mastri clienti e fornitori |
 | Natura Giuridica | | Codice della forma giuridica usato dalla fattura elettronica: da questo dipende se il capitale sociale e il socio unico vengono trasmessi. Da non confondere con **Natura Giurid.** della scheda *Generale*. | 2 caratteri |
 | Regime Fiscale | | Regime fiscale dichiarato dal fornitore. La voce `REGIME FORFETARIO DEL TERZO SETTORE` vale solo dall'11/01/2027 (vedi [Ditte](ditte.md)). | Da elenco (ORDINARIO, REGIME FORFETARIO, …) |
 | Ufficio U.R.I. | | Provincia dell'ufficio del registro delle imprese. | 2 caratteri |
@@ -265,6 +266,46 @@ Valgono inoltre in tutta la maschera:
    IVA, ragione sociale, indirizzo, città, CAP, provincia e PEC.
 4. Premi **F2 - Salva**.
 
+### Impostare la contropartita abituale
+
+Serve per i fornitori che fatturano sempre lo stesso tipo di costo: l'azienda
+elettrica, il fornitore di cancelleria, il telefono. Con la contropartita
+impostata basta una sola causale «Fattura acquisto» per tutti: il conto di
+costo lo porta il fornitore.
+
+1. Apri il fornitore e passa alla scheda **Impostazioni**.
+2. In **Contropartita abituale** premi ++f10++ sul terzo campo e scegli il
+   sottoconto di costo, per esempio *Energia elettrica*: accanto ai codici
+   compare la descrizione del conto.
+3. Premi **F2 - Salva**.
+
+Da quel momento la [contabilizzazione delle fatture elettroniche
+passive](../contabilita/fatture-elettroniche-passive.md), il **Controllo
+Merci in Entrata** e il [Carico Merci](../magazzino/carico-merci.md) mettono
+quel conto sulle righe di costo della causale, cioè quelle calcolate sul
+totale imponibile (anche con l'IVA indetraibile, o divise fra imponibile
+positivo e negativo). Le altre righe (fornitore, IVA, arrotondamenti) restano
+quelle della causale.
+
+!!! note "Quando la contropartita non si applica"
+
+    Se la causale usata non ha righe di costo, oppure le ha su conti diversi
+    fra loro, il programma non sa quale riga cambiare: avvisa con *Contropartita
+    abituale del fornitore non applicata: la causale contabile non ha righe sul
+    totale imponibile, oppure le ha su conti diversi.* e prepara la
+    registrazione con i conti della causale, che puoi correggere a mano.
+
+    Se il fornitore non ha contropartita non cambia niente e non compare alcun
+    avviso.
+
+    Nella prima nota scritta a mano la contropartita non viene proposta.
+
+Nei trasferimenti tra sedi la contropartita segue la regola del conto degli
+articoli. Con il livello di importazione più alto (la sostituzione dei dati)
+la sede che riceve prende la contropartita arrivata, e il sottoconto viaggia
+insieme al fornitore. Con gli altri livelli tiene la propria, e un fornitore
+nuovo arriva senza contropartita.
+
 ### Eliminare un fornitore
 
 1. Carica il fornitore da eliminare.
@@ -285,6 +326,7 @@ Valgono inoltre in tutta la maschera:
 | *Registro Causale Contabile non compatibile!* | La causale indicata non è di acquisti, acquisti CEE o fatture sospese. | Scegli una causale del registro acquisti. |
 | *La causale contabile deve essere in relazione con i fornitori!* | La causale indicata è impostata sui clienti. | Scegli una causale collegata ai fornitori. |
 | *La causale contabile deve avere il campo Causale IVA = "SI"* | La causale indicata non gestisce l'IVA. | Scegli una causale IVA, o correggi quella esistente nella sua anagrafica. |
+| *Il codice del Conto non è valido o disponibile.* | La **Contropartita abituale** è incompleta (manca il conto o il sottoconto), è su un mastro clienti o fornitori, o il sottoconto non esiste. | Premi ++f10++ sul sottoconto e sceglilo dall'elenco, oppure svuota i tre campi. |
 | *Il codice del Tipo di Pagamento non è valido o disponibile.* | Il codice digitato in **Pagamento** non esiste. | Premi ++f10++ sul campo e scegli dall'elenco. Lo stesso messaggio, con il nome dell'archivio corrispondente, compare per Banca, Cat. Eco., Trasportatore, Nota Trasfert, Zona, Tipo Attività, Natura Giurid., Causale Contab. e Lingua Docum. |
 | *Non hai l' Autorizzazioni sufficienti per completare l' operazione.* | Il codice digitato è fuori dall'intervallo riservato ai fornitori. | Usa un codice compreso nell'intervallo, o lascia quello proposto dal programma. |
 | *In archivio è già presente un record con lo stesso codice.* | Il codice digitato è già di un altro fornitore. | Cambia codice. |

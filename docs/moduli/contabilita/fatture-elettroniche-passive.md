@@ -128,6 +128,7 @@ Non applicabile.
 | *Sincronizzazione interrotta: sincronizzati … file su …, i rimanenti saranno scaricati alla prossima sincronizzazione.* | Hai premuto **Interrompi**. | Niente: il lavoro fatto resta e il resto riprende alla prossima sincronizzazione. |
 | *File non scaricati per un errore: …. Restano sull'FTP e saranno riprovati alla prossima sincronizzazione.* | Alcuni file non si sono potuti scaricare. | Niente: saranno riprovati; se il numero non cala, contatta l'assistenza. |
 | *Credito esaurito: le fatture passive non sono state scaricate.* | Il credito sul servizio è finito durante lo scarico. Compare nel riepilogo di fine sincronizzazione. | Acquista il credito tramite l'assistenza e ripeti la sincronizzazione. |
+| *Contropartita abituale del fornitore non applicata: la causale contabile non ha righe sul totale imponibile, oppure le ha su conti diversi.* | Il fornitore ha una contropartita abituale, ma la causale scelta non ha righe di costo, o ne ha più d'una su conti diversi: il programma non sa quale cambiare. | La registrazione usa i conti della causale: correggi a mano la riga di costo, oppure usa una causale con una sola riga sul totale imponibile. |
 | *Accesso all'FTP di Digithera rifiutato: controllare le credenziali.* | Il servizio non ha accettato la password del collegamento. | Controlla il collegamento nella scheda **Fatture Elettroniche** della [ditta](../anagrafiche/ditte.md). |
 | *Identificativo Nazione (ISO alpha-2) non impostato su ditta!* | Manca il codice nazione nei dati della ditta. | Impostalo nella [ditta](../anagrafiche/ditte.md). |
 | *Il codice nazione impostato sulla ditta deve essere di due caratteri!* | Il codice nazione non è nel formato ISO a due lettere. | Correggilo, per esempio `IT`. |
@@ -228,6 +229,16 @@ fattura ricevuta e porta:
     conviene scaricarlo con *F9 - Visualizza PDF*, così resta allegato alla
     registrazione. Durante la compilazione può chiedere la **causale contabile**
     e il **codice IVA** quando non riesce a dedurli.
+
+!!! note "Il conto di costo può venire dal fornitore"
+
+    La causale proposta è quella del fornitore, o in mancanza quella degli
+    acquisti della ditta. Se il fornitore ha una **Contropartita abituale**
+    nella scheda *Impostazioni* della sua
+    [anagrafica](../anagrafiche/anagrafica-fornitori.md#impostare-la-contropartita-abituale),
+    le righe di costo della causale prendono quel conto al posto del loro:
+    così una sola causale «Fattura acquisto» serve per l'energia elettrica, la
+    cancelleria e ogni altra voce di spesa.
 
 !!! tip "Filtra decide che cosa si vede, non che cosa si scarica"
 

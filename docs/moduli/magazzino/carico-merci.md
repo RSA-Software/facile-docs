@@ -135,6 +135,7 @@ costo si è mosso, con il prezzo che servirebbe per tenere il margine.
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *Troppe aliquote IVA. Il Max Consentito è 7 !* | Il documento ha più di sette aliquote diverse. | Spezzare il carico in due documenti. |
+| *Contropartita abituale del fornitore non applicata: la causale contabile non ha righe sul totale imponibile, oppure le ha su conti diversi.* | Contabilizzando il carico: il fornitore ha una contropartita abituale, ma la causale degli acquisti non ha righe di costo, o ne ha più d'una su conti diversi. Compare anche nel **Controllo Merci in Entrata**. | La prima nota si apre con i conti della causale: correggi a mano la riga di costo prima di salvare. |
 | *Vuoi chiudere le partite aperte ?* | Chiesto al salvataggio quando restano partite aperte. | Rispondere **Sì** se il fornitore ha finito di consegnare. |
 | *Vuoi applicare il costo degli imballaggi?* | Il fornitore ha imballaggi a costo. | **Sì** li somma al costo della merce. |
 | *Stampante Etichette colli non impostata!* | Manca la stampante delle etichette. | Impostarla nelle [impostazioni della postazione](../utility/impostazioni-postazione.md). |
@@ -245,6 +246,12 @@ costo si è mosso, con il prezzo che servirebbe per tenere il margine.
     Il carico e la registrazione restano **due cose distinte**: correggere il
     carico non corregge la prima nota, e viceversa. Se cambiano gli importi
     dopo la contabilizzazione, la registrazione va sistemata a parte.
+
+    La registrazione usa la causale degli acquisti della ditta. Se il
+    fornitore ha una **Contropartita abituale** nella sua
+    [anagrafica](../anagrafiche/anagrafica-fornitori.md#impostare-la-contropartita-abituale),
+    le righe di costo della causale prendono quel conto. Lo stesso vale nel
+    **Controllo Merci in Entrata**.
 
 !!! warning "Modifica Carichi Fiscali non c'è in tutte le installazioni"
 
