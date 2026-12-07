@@ -273,9 +273,9 @@ il nuovo ordine prima di confermare.
 
 Con **Controlla Scad.** a `BANCO` o `BANCO+DOC` nella
 [ditta](../anagrafiche/ditte.md#scheda-parametri-magazzino), indicando il
-cliente si apre *Partite Scadute non Incassate*: a sinistra le scadenze
-passate e non ancora pagate, sommate mese per mese con il **TOTALE** in fondo;
-a destra le note del cliente. Se né il cliente né i suoi clienti precedenti
+cliente si apre *Partite Scadute non Incassate*: a sinistra le note del
+cliente; a destra le scadenze passate e non ancora pagate, sommate mese per
+mese con il **TOTALE** in fondo. Se né il cliente né i suoi clienti precedenti
 hanno scadenze aperte o note, la finestra non compare.
 
 Se al cliente è stato collegato un **Cliente Precedente** nella scheda *Totali*
@@ -289,8 +289,8 @@ precedente, il precedente di questo, e così via.
 - In fondo il **TOTALE** è la somma di tutta la catena, e non solo del cliente
   scelto.
 - Le note dei clienti precedenti si leggono dopo quelle del cliente scelto,
-  ognuna preceduta da una riga **Note di codice - ragione sociale**. Una nota
-  vuota non viene riportata.
+  staccate da una riga vuota e precedute da una riga **Note di codice -
+  ragione sociale**. Una nota vuota non viene riportata.
 - Se la catena ha solo il cliente scelto, la finestra è quella di sempre, senza
   righe di intestazione né subtotali.
 
