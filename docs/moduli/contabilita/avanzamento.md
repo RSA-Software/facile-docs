@@ -80,7 +80,7 @@ viene scritta in **rosso**.
 | **F2 - Salva** | ++f2++ | Registra l'avanzamento. Se lo stai creando, la finestra **resta aperta** e passa in modifica, così puoi collegare subito le fatture. |
 | **Esci** | ++esc++ | Chiude la finestra. I collegamenti già fatti restano: non dipendono dal salvataggio. |
 | **Collega** | doppio clic sulla riga dell'elenco in basso | Apre la finestra **Importo da assegnare** e, alla conferma, attribuisce a questo avanzamento la parte indicata della fattura selezionata. Gli importi si ricalcolano. |
-| **Scollega** | doppio clic sulla riga dell'elenco in alto | Toglie il collegamento: la parte che era assegnata torna libera, la fattura ricompare nell'elenco in basso e gli importi si ricalcolano. |
+| **Scollega** | doppio clic sulla riga dell'elenco in alto | Chiede *Confermi la Cancellazione...*; con **Sì** toglie il collegamento: la parte che era assegnata torna libera, la fattura ricompare nell'elenco in basso e gli importi si ricalcolano. |
 | **PDF** | | Apre il primo PDF allegato alla registrazione selezionata, ciascuno per il proprio elenco. |
 | Guida | ++f1++ | Apre questa pagina. |
 | Consultazione | ++f11++ | Apre la finestra **Consultazione**. |
@@ -132,7 +132,8 @@ milestone raggiunte insieme.
 1. Apri l'avanzamento con **Modifica**.
 2. Seleziona la fattura nell'elenco **Movimenti collegati** e premi
    **Scollega**, oppure falle doppio clic.
-3. La fattura torna disponibile e gli importi si riducono di conseguenza.
+3. Alla domanda *Confermi la Cancellazione...* rispondi **Sì**.
+4. La fattura torna disponibile e gli importi si riducono di conseguenza.
 
 Anche per **cambiare l'importo assegnato** si fa così: si scollega la fattura
 e la si ricollega con l'importo giusto.
@@ -143,10 +144,11 @@ e la si ricollega con l'importo giusto.
 |---|---|---|
 | *Indicare l'importo da assegnare.* | Nella finestra **Importo da assegnare** hai premuto **F2 - OK** con l'importo a zero. | Scrivi la parte di imponibile da attribuire all'avanzamento, oppure esci con **Esci**. |
 | *L'importo supera quanto previsto per questa milestone. Collegare lo stesso?* | Con l'importo indicato il fatturato della milestone supera il suo importo previsto, cioè l'importo del contratto per la **Percentuale** della milestone. È una domanda, non un blocco. | **Sì** per collegare lo stesso; **No** per tornare all'avanzamento senza collegare. |
-| *L'importo supera la parte della fattura ancora da assegnare.* | L'importo è più alto di quanto resta libero della fattura (colonna **Da assegnare**). | Ricollega la fattura con un importo non superiore alla parte libera. |
-| *L'importo deve avere lo stesso segno dell'imponibile della fattura.* | Hai scritto un importo positivo per una nota di credito, o negativo per una fattura. | Scrivi l'importo con il segno del documento: negativo per le note di credito. |
+| *L'importo supera la parte della fattura ancora da assegnare.* | Nella finestra **Importo da assegnare** l'importo è più alto di quanto resta libero della fattura (**Da assegnare**). Il controllo viene prima della domanda sul previsto della milestone. Può comparire anche dopo la conferma, se nel frattempo un altro operatore ha assegnato una parte della stessa fattura. | Correggi l'**Importo** senza superare la parte libera e premi di nuovo **F2 - OK**. Se compare dopo la conferma, collega di nuovo la fattura: la finestra propone la parte libera aggiornata. |
+| *L'importo deve avere lo stesso segno dell'imponibile della fattura.* | Nella finestra **Importo da assegnare** hai scritto un importo positivo per una nota di credito, o negativo per una fattura. | Scrivi l'importo con il segno del documento: negativo per le note di credito. |
 | *La fattura è già stata assegnata per intero ad altri SAL.* | Mentre avevi la finestra aperta, un altro operatore ha assegnato il resto della fattura; oppure la fattura è stata ridotta in prima nota sotto quanto già assegnato. | Esci e riapri l'avanzamento: l'elenco in basso si aggiorna. |
 | *La fattura è già collegata a questo SAL.* | La stessa fattura è già fra i movimenti collegati di questo avanzamento. | Per cambiarne l'importo, scollegala e ricollegala. |
+| *Confermi la Cancellazione...* | Hai premuto **Scollega**, o hai fatto doppio clic su una fattura dell'elenco **Movimenti collegati**. È una domanda, non un errore. | **Sì** per togliere il collegamento; **No** per lasciarlo com'è. |
 | *Nessun PDF allegato a questa registrazione.* | Hai premuto **PDF** su una fattura che in prima nota non ha allegati in formato PDF. | Nessun rimedio dalla maschera: l'allegato va aggiunto alla registrazione di prima nota. |
 
 ## Note
