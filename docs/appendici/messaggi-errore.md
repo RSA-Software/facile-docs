@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-07 — **1465 messaggi**.
+Aggiornato al 2026-12-08 — **1466 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -1468,6 +1468,7 @@ Aggiornato al 2026-12-07 — **1465 messaggi**.
 | *Vuoi raggruppare i depositi ?* | [Stampe magazzino clienti](../moduli/magazzino/stampe-magazzino-clienti.md) | Chiesto quando la selezione tocca più depositi. | **Sì** somma i depositi in un totale unico; **No** li tiene separati; **Annulla** ferma la stampa. |
 | *Vuoi raggruppare i depositi ?* | [Stampe magazzino fornitori](../moduli/magazzino/stampe-magazzino-fornitori.md) | Chiesto quando la selezione tocca più depositi. | **Sì** li somma; **No** li tiene separati; **Annulla** ferma la stampa. |
 | *Vuoi riaprire N lotti chiusi il gg/mm/aaaa ?* | [Chiusura lotti](../moduli/anagrafiche/chiusura-lotti.md) | Conferma prima di riaprire. | **Sì** procede. La risposta preimpostata è **No**. |
+| *Vuoi ricostruire il catalogo dati di tutte le tabelle?<br><br>Sì: si rifanno tutte le tabelle, anche quelle già a posto. Serve a riparare il catalogo e su una linea lenta può richiedere ore.<br><br>No: si aggiornano solo le tabelle cambiate o che mancano dal catalogo SQL.* | [Manutenzione degli archivi](../moduli/utility/manutenzione-archivi.md) | Hai lanciato **Aggiorna Catalogo Dati**. | **No**, la risposta preimpostata, aggiorna solo le tabelle che ne hanno bisogno: è la scelta normale. **Sì** rifà tutto, e serve quando le stampe o i programmi collegati vedono campi o tabelle sbagliati anche dopo un aggiornamento normale. **Annulla** non fa niente. |
 | *Vuoi rimuovere gli articoli dalla griglia ?* | [Scorte, assortimento e ubicazioni](../moduli/anagrafiche/scorte-e-assortimento.md) | Si sta svuotando la griglia della distribuzione. | **Sì** toglie gli articoli dalla griglia; gli articoli restano in archivio. |
 | *Vuoi rimuovere il primo listino ?* | [Ricezione dati](../moduli/trasferimenti/ricezione-dati.md) | Ci sono più listini in coda. | **Sì** scarta il più vecchio. La risposta preimpostata è **No**. |
 | *Vuoi ristampare le Fatture/Note di Credito ?* | [Distinte di incasso e di pagamento](../moduli/scadenze/distinte-incasso-pagamento.md) | Dopo la registrazione. | **Sì** ristampa i documenti collegati. |

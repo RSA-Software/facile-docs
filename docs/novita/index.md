@@ -234,6 +234,15 @@ stampare o scaricare dalla finestra in cui si apre.
 - **[Estratti conto](../moduli/scadenze/controllo-crediti.md).** Le colonne
   **Scaduto** e **Da Scadere** mostrano i decimali, e l'esportazione in Excel
   riporta anche la PEC dei clienti.
+- **[Aggiorna Catalogo Dati solo sulle tabelle cambiate](../moduli/utility/manutenzione-archivi.md#controlli-e-messaggi).**
+  Prima di cominciare la procedura chiede se rifare tutte le tabelle o solo
+  quelle cambiate. Con **No**, la risposta preimpostata, confronta campi e
+  indici di ogni tabella con il catalogo SQL e ricollega solo quelle diverse o
+  che mancano: su una linea ADSL verso il server si passa da qualche ora a
+  pochi minuti. Lo stesso confronto lo fa l'aggiornamento automatico degli
+  archivi a una versione nuova, che così si accorge anche degli indici
+  cambiati. L'archivio delle ditte, poi, non viene più ricollegato a ogni
+  aggiornamento senza motivo.
 
 ### Correzioni
 
