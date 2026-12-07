@@ -28,8 +28,9 @@ Meta consegna i messaggi dei clienti a un indirizzo Internet segreto, della form
 `https://<tunnel>/api/v1/whatsapp/webhook/<segreto>`. Un tunnel Cloudflare porta
 quelle richieste solo fino a una porta del server su cui il servizio di Facile
 Green è in ascolto: la porta è **4065**, se non l'hai cambiata nel file di
-configurazione. Il tunnel inoltra **solo** quel percorso: il resto
-dell'interfaccia del servizio non è raggiungibile da Internet per questa via.
+configurazione. A quella porta il tunnel porta **solo** il percorso dei
+messaggi, con una regola apposita (passo 3); le altre richieste allo stesso
+nome host continuano a seguire la regola generale del servizio, come prima.
 
 Perché funzioni occorrono quattro cose:
 
@@ -193,7 +194,8 @@ compaiono solo il metodo della richiesta, l'esito e il numero di eventi.
 | **Ricezione dei messaggi** «non attiva: La porta ... è già occupata da un altro programma» | Un altro programma usa la porta: cambia la porta del file di configurazione WhatsApp (e ripeti la prenotazione) oppure ferma l'altro programma. |
 | I messaggi non arrivano ma la ricezione è «attiva» | Controlla la regola d'ingresso del tunnel (passo 3) e la regola Cloudflare (passo 2). Poi premi **Riafferma** nella schermata. |
 | Il collegamento resta su **Accesso a Meta completato** | Manca l'indirizzo pubblico del servizio (la schermata lo dice: scrivilo e premi **Salva indirizzo**) oppure manca la regola d'ingresso del tunnel o non porta alla porta giusta (passo 3). |
-| **Da ricollegare** dopo un cambio di server | Il file dei segreti manca sul server nuovo o non si decifra: premi **Collega** (con l'indirizzo pubblico nel campo) e, se richiesto, conferma la ricreazione. Il collegamento riprende la stessa installazione presso R.S.A., quindi il numero non risulta già collegato altrove. Rifai anche il passo 1 sul server nuovo. |
+| **Da ricollegare** dopo un cambio di server | Il file dei segreti manca sul server nuovo o non si decifra: premi **Collega** (con l'indirizzo pubblico nel campo) e, se richiesto, conferma la ricreazione. Il collegamento riprende la stessa installazione presso R.S.A., quindi il numero non risulta già collegato altrove. Rifai anche il passo 1 sul server nuovo. Se il servizio del server vecchio è ancora acceso sullo stesso archivio, **Collega** chiede conferma: prima ferma il servizio vecchio, poi conferma con **Collega da qui**. |
+| La schermata risponde «Questo servizio non ha il file dei segreti di WhatsApp...» | WhatsApp è collegato da un altro servizio di Facile Green sullo stesso archivio, e la schermata è servita da un servizio che non ha il file dei segreti: per non rovinare il collegamento dell'altro, non cambia nulla. Usa la schermata del servizio che ha collegato WhatsApp; se quel servizio è stato dismesso, fai premere **Collega** da qui. |
 | Il passo successivo dice che il file dei segreti è di un'altra installazione | Il servizio ha il file dei segreti di un'altra installazione rispetto all'archivio a cui è collegato: non elabora i messaggi, per non toccare il collegamento altrui. Chiama R.S.A. |
 
 ## Messaggi del registro del servizio
@@ -218,7 +220,8 @@ di Facile Green.
 | *WhatsApp: collegamento non riuscito: ...* | Il servizio non è riuscito a completare il collegamento; dopo i due punti il motivo dato dal server di R.S.A. | Leggi il motivo; se resta oscuro chiama R.S.A. |
 | *WhatsApp: ritiro del token non riuscito (...)* | Il servizio non ha potuto contattare il server di R.S.A. per ritirare l'autorizzazione. Riprova da solo. | Controlla la connessione a Internet del server. |
 | *WhatsApp: verifica del canone non riuscita (...)* | Il controllo del contratto di assistenza non è andato a buon fine. Riprova da solo entro pochi minuti. | Controlla la connessione a Internet del server. |
-| *WhatsApp: riaffermazione non riuscita (...)* | Il controllo orario dell'iscrizione e degli indirizzi presso Meta non è riuscito. Riprova da solo. | Se si ripete, premi **Riafferma**. |
+| *WhatsApp: riaffermazione non riuscita (...)* | Il controllo orario dell'iscrizione e degli indirizzi presso Meta non è riuscito. Riprova da solo dopo cinque minuti circa, come quando l'indirizzo non si imposta su tutti i numeri o Meta non risponde. | Se si ripete, premi **Riafferma**. |
+| *WhatsApp: identificativo d'installazione troppo lungo per il server RSA: se ne genera uno nuovo* | Il file dei segreti era stato creato da una versione precedente con un identificativo che il server di R.S.A. non accetta; nessun collegamento era mai riuscito con quello. Al **Collega** il servizio lo sostituisce. | Niente. |
 | *WhatsApp: segreto dell'indirizzo del webhook ruotato* | Qualcuno ha premuto **Ruota segreto**. | Niente. |
 
 ## Vedi anche

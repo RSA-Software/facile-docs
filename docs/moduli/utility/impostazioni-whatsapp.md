@@ -156,7 +156,7 @@ anche consegnati e letti: cresce nel tempo.
 | **Salva indirizzo** |  | Salva l'indirizzo pubblico scritto nel campo. Con il collegamento avviato o attivo lo imposta subito presso Meta su ogni numero e dice com'è andata. Si può usare solo dopo il primo collegamento: prima l'indirizzo si manda con **Collega**. |
 | **Collega** |  | Avvia il collegamento, con l'indirizzo pubblico scritto nel campo, e apre in una nuova scheda la pagina di Meta. Si può premere con lo stato *Non collegato*, *Scollegato*, *Da ricollegare* o *Collegamento richiesto*. |
 | **Riapri il collegamento** |  | È il nome che **Collega** prende mentre il collegamento è già richiesto: riparte con un codice nuovo e riapre la pagina di Meta, per esempio se hai chiuso la scheda per sbaglio. |
-| **Scollega** |  | Interrompe il collegamento dopo una conferma. Disattivato con lo stato *Non collegato* o *Scollegato*. |
+| **Scollega** |  | Interrompe il collegamento dopo una conferma. Disattivato con lo stato *Non collegato* o *Scollegato*, e quando il file dei segreti del servizio è di un'altra installazione. |
 | **Conferma numeri** |  | Salva il deposito di ogni numero e il numero principale. Con lo stato *Indirizzo impostato presso Meta* o *Numeri associati* attiva WhatsApp; con WhatsApp già attivo cambia soltanto depositi e principale. |
 | **Riafferma** |  | Reimposta presso Meta l'indirizzo di ogni numero e verifica l'iscrizione dell'app all'account (la verifica soltanto: se manca, serve R.S.A.). |
 | **Ruota segreto** |  | Cambia il segreto dell'indirizzo su cui Meta consegna i messaggi, dopo una conferma. |
@@ -208,6 +208,10 @@ anche consegnati e letti: cresce nel tempo.
    e i numeri vengono liberati. Per riattivare il servizio si rifà il
    collegamento.
 
+Se il server di R.S.A. non risponde o rifiuta, compare l'errore e non cambia
+nulla: WhatsApp resta collegato e continua a ricevere i messaggi. Riprova più
+tardi.
+
 ### Cambiare l'indirizzo pubblico del servizio
 
 Serve quando chi gestisce l'installazione cambia il tunnel, o quando lo stato
@@ -218,8 +222,8 @@ resta **Accesso a Meta completato** perché l'indirizzo manca.
 2. Premi **Salva indirizzo**.
 3. Compare l'esito: con il collegamento avviato o attivo l'indirizzo viene
    impostato subito presso Meta su ogni numero; se Meta non risponde, o un
-   numero non riesce, il servizio riprova da solo alla riaffermazione
-   successiva (ogni ora).
+   numero non riesce, il servizio riprova da solo dopo cinque minuti circa,
+   finché l'indirizzo non è impostato su tutti i numeri.
 
 ### Cambiare deposito o numero principale
 
@@ -267,8 +271,8 @@ Facile».
 
 | Azione | Quando si usa | Cosa succede |
 |---|---|---|
-| **Riafferma** | Dopo un cambio di indirizzo o di server; oppure se Meta non consegna più i messaggi. | Facile reimposta presso Meta l'indirizzo di ogni numero e verifica l'iscrizione dell'app all'account. L'iscrizione non la modifica: se risulta mancante, chiama R.S.A. Il servizio fa lo stesso da solo a ogni avvio e ogni ora, e reimposta l'indirizzo anche dove un cambio precedente non era riuscito. |
-| **Ruota segreto** | Se l'indirizzo di ricezione può essere stato visto da altri. | Il segreto cambia e il nuovo indirizzo viene impostato su ogni numero attivo. Il segreto vecchio resta valido per 24 ore, perché i messaggi già in viaggio non si perdano. Se il nuovo indirizzo non si imposta su tutti i numeri il messaggio lo dice, e il servizio riprova da solo ogni ora. |
+| **Riafferma** | Dopo un cambio di indirizzo o di server; oppure se Meta non consegna più i messaggi. | Facile reimposta presso Meta l'indirizzo di ogni numero e verifica l'iscrizione dell'app all'account. L'iscrizione non la modifica: se risulta mancante, chiama R.S.A. Il servizio fa lo stesso da solo a ogni avvio e ogni ora, e reimposta l'indirizzo anche dove un cambio precedente non era riuscito; se l'indirizzo non si imposta su tutti i numeri, o Meta non risponde, riprova dopo cinque minuti circa. |
+| **Ruota segreto** | Se l'indirizzo di ricezione può essere stato visto da altri. | Il segreto cambia e il nuovo indirizzo viene impostato su ogni numero attivo. Il segreto vecchio resta valido per 24 ore, perché i messaggi già in viaggio non si perdano. Se il nuovo indirizzo non si imposta su tutti i numeri il messaggio lo dice, e il servizio riprova da solo ogni cinque minuti circa. |
 | **Rielabora eventi** | Quando **In errore** non è zero. | Le notizie in errore tornano in coda e vengono riprovate. Il messaggio dice quante sono state rimesse in coda. |
 
 ## Blocco per canone non in regola
@@ -329,8 +333,17 @@ legge.
 - **Un file dei segreti di un'altra installazione** (per esempio copiato da un
   altro cliente, o un servizio puntato per errore sull'archivio sbagliato) non
   lavora su questo archivio: il passo successivo lo dice, quel servizio non
-  elabora i messaggi e **Collega**, **Salva indirizzo**, **Ruota segreto** e
-  **Riafferma** rispondono senza cambiare nulla. Serve l'intervento di R.S.A.
+  elabora i messaggi e **Collega**, **Salva indirizzo**, **Conferma numeri**,
+  **Ruota segreto**, **Riafferma** e **Scollega** rispondono senza cambiare
+  nulla (**Scollega** è anche disattivato). Serve l'intervento di R.S.A.
+- **Due servizi sullo stesso archivio.** Se la schermata è servita da un
+  servizio che non ha il file dei segreti, mentre WhatsApp è collegato da un
+  altro servizio che lavora sullo stesso archivio, **Salva indirizzo**,
+  **Conferma numeri**, **Ruota segreto** e **Riafferma** rispondono «Questo
+  servizio non ha il file dei segreti di WhatsApp...» senza cambiare nulla: si
+  usano dalla schermata del servizio che ha collegato WhatsApp. **Collega**,
+  se quell'altro servizio è acceso, chiede conferma prima di collegare da qui
+  (vedi *Domande di conferma*).
 
 ## Controlli e messaggi
 
@@ -355,7 +368,7 @@ legge.
 | *Scrivi solo il nome dell'indirizzo pubblico, per esempio rossi.rsasoftware.cloud, senza https:// né percorso.* | Premendo **Collega** o **Salva indirizzo**, l'indirizzo scritto non è un nome valido. | Correggilo: solo lettere, cifre, punti e trattini, con almeno un punto. |
 | *Ultimo errore del collegamento (gg/mm/aaaa hh:mm:ss): L'archivio è già collegato a un altro account WhatsApp: per cambiare account serve l'intervento di R.S.A.* | Nella procedura di Meta è stato scelto un account WhatsApp Business diverso da quello già collegato a questo archivio. Il collegamento è stato respinto e liberato presso R.S.A. | Ripeti il collegamento scegliendo l'account di prima; per cambiare account chiama R.S.A. |
 | *Ultimo errore del collegamento (...): Il codice di collegamento è scaduto (vale 15 minuti) prima che l'accesso a Meta fosse completato: avviare di nuovo il collegamento.* | Sono passati 15 minuti senza che la procedura di Meta fosse completata. | Premi **Riapri il collegamento** e completa la procedura. |
-| *Ultimo errore del collegamento (...): Il server RSA ha già consegnato l'autorizzazione di questo collegamento e non la consegna una seconda volta: avviare di nuovo il collegamento.* | Il server di R.S.A. dice di aver già consegnato l'autorizzazione di questo collegamento, ma il servizio non l'ha conservata: di solito la risposta si è persa per strada (per esempio la rete è caduta proprio in quel momento). Non compare mentre stai ancora completando la procedura di Meta: quell'attesa è normale. | Premi **Riapri il collegamento**. |
+| *Ultimo errore del collegamento (...): Il server RSA ha già consegnato l'autorizzazione di questo collegamento e non la consegna una seconda volta: avviare di nuovo il collegamento.* | Il server di R.S.A. dice di aver già consegnato l'autorizzazione di questo collegamento, ma il servizio non l'ha conservata: di solito la risposta si è persa per strada (per esempio la rete è caduta proprio in quel momento). Non compare mentre stai ancora completando la procedura di Meta, nemmeno quando ricolleghi un WhatsApp che era attivo: quell'attesa è normale. | Premi **Riapri il collegamento**. |
 | *Ultimo errore del collegamento (...): Il server RSA non ha indicato l'account WhatsApp del collegamento: avviare di nuovo il collegamento.* | Il server di R.S.A. non ha detto quale account è stato collegato: non si salva nulla. | Premi **Riapri il collegamento**; se si ripete chiama R.S.A. |
 | *Ultimo errore del collegamento (...): L'autorizzazione di Meta è arrivata ma il file dei segreti non si è potuto scrivere: avviare di nuovo il collegamento.* | Il servizio non ha potuto scrivere il file protetto (permessi della cartella, disco pieno). | Fai controllare la cartella del servizio a chi l'ha installato, poi **Riapri il collegamento**. |
 | *Ultimo errore del collegamento (...): L'autorizzazione di Meta è arrivata ma l'archivio non si è potuto aggiornare: avviare di nuovo il collegamento.* | Il database non ha risposto proprio mentre arrivava l'autorizzazione. | Premi **Riapri il collegamento**. |
@@ -373,7 +386,7 @@ legge.
 | *N eventi rimessi in coda.* | N eventi in errore sono stati rimessi in coda. | Come sopra. |
 | *Configurazione riaffermata presso Meta.* | **Riafferma** è riuscita. | Niente. |
 | *Configurazione verificata, ma l'indirizzo del webhook non è stato impostato su tutti i numeri: si riprova alla prossima riaffermazione. Il motivo è nel registro del servizio.* | Meta ha risposto, ma per almeno un numero l'indirizzo non è stato accettato, oppure manca l'indirizzo pubblico. | Controlla l'indirizzo pubblico; se il messaggio si ripete chiama l'assistenza. |
-| *Segreto cambiato, ma il nuovo indirizzo non è stato impostato su tutti i numeri: si riprova a ogni riaffermazione. Il vecchio indirizzo vale ancora per 24 ore.* | Il segreto è cambiato, ma per almeno un numero Meta non ha accettato il nuovo indirizzo. | Niente nell'immediato: il servizio riprova ogni ora. Se dopo qualche ora il problema resta, premi **Riafferma** e, se non basta, chiama l'assistenza. |
+| *Segreto cambiato, ma il nuovo indirizzo non è stato impostato su tutti i numeri: si riprova a ogni riaffermazione. Il vecchio indirizzo vale ancora per 24 ore.* | Il segreto è cambiato, ma per almeno un numero Meta non ha accettato il nuovo indirizzo. | Niente nell'immediato: il servizio riprova da solo ogni cinque minuti circa. Se dopo qualche ora il problema resta, premi **Riafferma** e, se non basta, chiama l'assistenza. |
 | *Indirizzo pubblico salvato e impostato presso Meta su tutti i numeri.* | **Salva indirizzo** è riuscito. | Niente. |
 | *Indirizzo pubblico salvato, ma Meta non ha risposto: si imposta alla prossima riaffermazione.* | L'indirizzo è salvato, ma Meta non ha risposto in quel momento. | Niente: il servizio riprova da solo; oppure premi **Riafferma** fra qualche minuto. |
 | *Indirizzo pubblico salvato, ma non è stato impostato su tutti i numeri: si riprova alla prossima riaffermazione.* | Per almeno un numero Meta non ha accettato l'indirizzo. | Come sopra. |
@@ -389,6 +402,7 @@ legge.
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *Il file dei segreti di WhatsApp non si decifra (di solito dopo un cambio di server o dell'account del servizio). Per collegare WhatsApp va ricreato e i segreti attuali andranno persi. Ricreare il file e collegare?* | Premendo **Collega** il file protetto non si legge. Titolo: «Collega WhatsApp». | **Ricrea e collega** per ripartire con un file nuovo (i segreti vecchi non servono più, perché non si leggono); **Annulla** per fermarti. |
+| *WhatsApp è collegato da un altro servizio acceso che lavora su questo stesso archivio, e questo servizio non ha il suo file dei segreti. Collegare WhatsApp da qui ha senso solo se quell'altro servizio va dismesso: deve essere fermato, altrimenti i due servizi lavorano insieme sugli stessi messaggi. Collegare da questo servizio?* | Premendo **Collega**: WhatsApp risulta collegato e in questo momento un altro servizio di Facile Green acceso sullo stesso archivio lo sta gestendo (per esempio il server vecchio dopo un trasloco). Titolo: «Collega WhatsApp». | Se l'altro servizio va dismesso, fallo fermare e premi **Collega da qui**: il collegamento riprende la stessa installazione. Altrimenti **Annulla** e usa la schermata del servizio che ha collegato WhatsApp. |
 | *Scollegando WhatsApp questa installazione non potrà più inviare né ricevere messaggi. I numeri verranno liberati e per riattivare il servizio bisognerà rifare il collegamento. Scollegare?* | Hai premuto **Scollega**. Titolo: «Scollega WhatsApp». | **Scollega** per confermare, **Annulla** per fermarti. |
 | *Si cambia il segreto dell'indirizzo su cui Meta consegna i messaggi e lo si reimposta su ogni numero attivo. Il segreto vecchio resta valido per 24 ore. Ruotare il segreto?* | Hai premuto **Ruota segreto**. Titolo: «Ruota segreto». | **Ruota** per confermare, **Annulla** per fermarti. |
 | *N eventi in errore verranno rimessi in coda e rielaborati. Procedere?* | Hai premuto **Rielabora eventi**; con un solo evento il testo dice «1 evento in errore verrà rimesso in coda e rielaborato. Procedere?». Titolo: «Rielabora eventi». | **Rielabora** per confermare, **Annulla** per fermarti. |
@@ -411,7 +425,8 @@ legge.
 | *Manca l'indirizzo pubblico del servizio (il nome del tunnel, ad esempio rossi.rsasoftware.cloud): indicarlo in Impostazioni WhatsApp.* | Hai premuto **Collega** con il campo dell'indirizzo pubblico vuoto, e il servizio non lo ha ancora. | Scrivi l'indirizzo nel campo e premi di nuovo **Collega**. |
 | *L'indirizzo pubblico del servizio non è valido: indicare solo il nome, ad esempio rossi.rsasoftware.cloud, senza https:// né percorso.* | L'indirizzo scritto non è un nome valido. | Correggilo e riprova. |
 | *WhatsApp non è mai stato collegato: l'indirizzo pubblico si indica al momento del collegamento.* | Hai premuto **Salva indirizzo** prima del primo collegamento. | Scrivi l'indirizzo e premi **Collega**. |
-| *Il file dei segreti di questo servizio appartiene a un'altra installazione: contattare R.S.A.* | Hai premuto **Collega**, **Salva indirizzo**, **Ruota segreto** o **Riafferma**, ma il file dei segreti del servizio è di un'altra installazione, non di questo archivio. Non è cambiato nulla. | Chiama R.S.A. |
+| *Il file dei segreti di questo servizio appartiene a un'altra installazione: contattare R.S.A.* | Hai premuto **Collega**, **Salva indirizzo**, **Conferma numeri**, **Ruota segreto**, **Riafferma** o **Scollega**, ma il file dei segreti del servizio è di un'altra installazione, non di questo archivio. Non è cambiato nulla. | Chiama R.S.A. |
+| *Questo servizio non ha il file dei segreti di WhatsApp: l'operazione va fatta dal servizio che ha collegato WhatsApp su questo archivio; se il file è andato perso, rifare il collegamento con «Collega».* | Hai premuto **Salva indirizzo**, **Conferma numeri**, **Ruota segreto** o **Riafferma** su un servizio che non ha il file dei segreti, mentre WhatsApp risulta collegato. Di solito WhatsApp è gestito da un altro servizio sullo stesso archivio. Non è cambiato nulla. | Usa la schermata del servizio che ha collegato WhatsApp. Se quel servizio non c'è più (per esempio dopo un cambio di server), premi **Collega** per rifare il collegamento da qui. |
 | *Meta ha rifiutato il token o il file dei segreti non è valido: ricollegare WhatsApp.* | Meta ha ritirato l'autorizzazione (per esempio perché è stata revocata dall'account) o il file è guasto. Lo stato diventa **Da ricollegare**. | Premi **Collega** e rifai il collegamento. |
 | *Non c'è nulla da riaffermare: WhatsApp non è collegato.* | Hai premuto **Riafferma** senza un collegamento. | Collega prima WhatsApp. |
 | *Meta non risponde: riprovare tra qualche minuto.* | Meta non ha risposto alla richiesta. | Riprova fra qualche minuto. |
@@ -426,7 +441,7 @@ legge.
 | *Il collegamento di WhatsApp non è ancora completato* | Messaggio di prova prima che lo stato sia **Attivo**. | Completa il collegamento. |
 | *WhatsApp non è collegato* | Messaggio di prova senza collegamento. | Collega prima WhatsApp. |
 | *Collegamento non riuscito.* | Il collegamento non è partito e il servizio non ha spiegato perché. | Riprova; se si ripete chiama l'assistenza. |
-| *Scollegamento non riuscito.* | Come sopra, premendo **Scollega**. Il servizio di R.S.A. non ha risposto: non è cambiato nulla. | Riprova più tardi. |
+| *Scollegamento non riuscito.* | Come sopra, premendo **Scollega**. Non è cambiato nulla: WhatsApp resta collegato e continua a ricevere i messaggi. | Riprova più tardi. |
 | *Conferma dei numeri non riuscita.* | Come sopra, premendo **Conferma numeri**. | Riprova; se si ripete chiama l'assistenza. |
 | *Riaffermazione non riuscita.* | Come sopra, premendo **Riafferma**. | Riprova fra qualche minuto. |
 | *Rotazione del segreto non riuscita.* | Come sopra, premendo **Ruota segreto**. | Riprova fra qualche minuto. |
