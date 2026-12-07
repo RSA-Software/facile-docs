@@ -187,6 +187,25 @@ lo ricevono quando vengono comunicati come spediti: si prende dal documento di
 trasporto o dalla fattura accompagnatoria che ha evaso l'ordine, altrimenti
 dall'ordine stesso. Il campo c'è anche in Facile Next.
 
+**[La fattura elettronica impaginata, senza PDF](../moduli/contabilita/fatture-elettroniche-passive.md#leggere-una-fattura-senza-il-pdf).**
+Nelle fatture elettroniche passive e attive il pulsante **Visualizza**
+mostra nel browser la fattura impaginata dal suo file XML, anche firmato
+`.p7m`, con il foglio di stile dell'Agenzia delle Entrate: niente internet e
+niente credito. Lo stesso accade aprendo la fattura dagli allegati della
+[prima nota](../moduli/contabilita/gestione-prima-nota.md#note), dove prima
+si vedeva il testo del file o serviva un programma per le firme digitali.
+**F9 - Visualizza PDF**, quando il PDF non c'è e il servizio di conversione
+non lo dà, mostra la fattura impaginata invece del messaggio di errore. Alla
+contabilizzazione e al carico di magazzino la mancanza del PDF non ferma più
+il lavoro: Facile chiede se acquisirlo subito e, se rispondi **No** o il PDF
+non arriva, allega il solo XML. Il foglio si può personalizzare per archivio,
+come il logo della ditta.
+In Facile Next le fatture elettroniche passive e attive hanno lo stesso
+pulsante **Visualizza**, e **Vedi PDF** mostra la fattura impaginata quando il
+PDF non è stato acquisito; negli allegati della prima nota i file XML e
+`.p7m` hanno il comando **Visualizza** accanto al download. La pagina si può
+stampare o scaricare dalla finestra in cui si apre.
+
 ### Miglioramenti
 
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
