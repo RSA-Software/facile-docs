@@ -29,6 +29,7 @@ Da ogni fattura si può:
 
 - generare la [registrazione di prima nota](registrazione-prima-nota.md);
 - generare il carico di magazzino;
+- leggerla impaginata, anche quando il fornitore non ha mandato il PDF;
 - vedere il PDF di cortesia;
 - archiviarla, quando è stata lavorata.
 
@@ -81,7 +82,8 @@ Non applicabile.
 | **F5 - Magaz.** | ++f5++ | Genera il carico di magazzino dalle righe della fattura. |
 | **F6 - Elimina** | ++f6++ | Toglie la fattura dall'elenco. |
 | **F7 - Esporta** | ++f7++ | Esporta il file XML della fattura. |
-| **F9 - Visualizza PDF** | ++f9++ | Apre il PDF di cortesia. |
+| **F9 - Visualizza PDF** | ++f9++ | Apre il PDF di cortesia. Se in archivio non c'è, lo chiede al servizio di conversione e lo conserva, così resta allegato alla registrazione; se non si riesce ad averlo, mostra la fattura impaginata, come fa **Visualizza**. |
+| **Visualizza** | | Mostra nel browser la fattura impaginata dal suo file XML, anche firmato `.p7m`, senza PDF e senza collegarsi a internet. Vedi [Leggere una fattura senza il PDF](#leggere-una-fattura-senza-il-pdf). |
 | **Elimina PDF** | | Cancella il PDF di cortesia dall'archivio. |
 | **Credito** | | Mostra il credito residuo sul servizio. |
 | **Sel.**, **Desel.** | | Spuntano e despuntano tutte le righe. |
@@ -98,11 +100,20 @@ Non applicabile.
    resta.
 3. Seleziona una fattura e controlla le schede **Fornitore**, **Dettaglio Iva**
    e **Dettaglio Linee**.
-4. Premi **F9 - Visualizza PDF** se vuoi vedere il documento come lo vede il
-   fornitore.
+4. Premi **Visualizza** per leggere la fattura impaginata, oppure
+   **F9 - Visualizza PDF** se vuoi il PDF di cortesia del fornitore e
+   allegarlo alla registrazione.
 5. Premi **F4 - Contab.** per generare la registrazione.
 6. Se la merce va caricata a magazzino, premi anche **F5 - Magaz.**.
 7. Quando la fattura è lavorata, premi **Archivia**.
+
+### Leggere una fattura senza il PDF
+
+1. Seleziona la fattura nell'elenco.
+2. Premi **Visualizza**.
+3. Si apre il browser con la fattura impaginata: intestazioni, righe,
+   riepilogo IVA, pagamenti e nomi degli allegati. Per stamparla usa la
+   stampa del browser.
 
 ### Caricare una fattura ricevuta per altra via
 
@@ -134,7 +145,14 @@ Non applicabile.
 | *Il codice nazione impostato sulla ditta deve essere di due caratteri!* | Il codice nazione non è nel formato ISO a due lettere. | Correggilo, per esempio `IT`. |
 | *Il registro della causale contabile preimpostata non e' valido!* | La causale predefinita non è del registro acquisti. | Correggi la [causale](causali-contabili.md) o indicane un'altra. |
 | *Il documento non contiene righe di dettaglio dei beni/servizi!* | La fattura non ha righe da cui generare il carico. | Non si può caricare a magazzino: registrala solo in contabilità. |
-| *File in PDF del documento non trovato in archivio!* | Il PDF di cortesia non c'è. | Non tutte le fatture ne hanno uno: consulta il **Dettaglio Linee**. |
+| *File in PDF del documento non trovato in archivio!* | Con **F9 - Visualizza PDF**: il PDF di cortesia non c'è, il servizio di conversione non l'ha dato e nemmeno la fattura impaginata si è potuta mostrare. | Controlla che la riga sia una fattura elettronica e riprova con **Visualizza**, che dice il motivo. |
+| *Il PDF del documento non è presente. Vuoi acquisirlo ora?* / *Rispondendo No, al movimento di prima nota sarà allegato solo il file XML.* | Con **F4 - Contab.**: la fattura non ha un PDF in archivio. Con **F5 - Magaz.** il testo dice *al carico* invece di *al movimento di prima nota*. | **Sì** chiede il PDF al servizio di conversione e lo allega insieme all'XML; **No** prosegue con il solo XML. In tutti e due i casi la registrazione va avanti. |
+| *Il PDF non è stato acquisito: al movimento di prima nota sarà allegato solo il file XML.* | Hai risposto **Sì** alla domanda precedente, ma il servizio di conversione non ha dato il PDF. Con **F5 - Magaz.** il testo dice *al carico*. | Niente: la registrazione prosegue con l'XML, che si legge impaginato dagli allegati. Il PDF si può chiedere ancora dopo, con **F9 - Visualizza PDF**. |
+| *File della fattura non trovato in archivio!* | Con **Visualizza**: il file della fattura non è più in archivio. | Ricarica la fattura con **F2 - Carica** o **F3 - Sinc.**. |
+| *Il file non contiene una fattura elettronica in un formato riconosciuto!* | Con **Visualizza**: il file non è una fattura elettronica ordinaria, semplificata o verso la pubblica amministrazione. | Apri il file con **F7 - Esporta** e controllalo. |
+| *Impossibile estrarre la fattura dal file firmato!* | La fattura firmata `.p7m` non si riesce ad aprire. | Chiedi al fornitore il file XML non firmato, o riscarica la fattura. |
+| *Impossibile impaginare la fattura!* seguito dal motivo | Il foglio di stile manca o non è valido (*Manca il foglio di stile …*, *Il foglio di stile … non è valido: …*), oppure sul computer manca il componente MSXML 6 di Windows. | Se hai messo un foglio personalizzato, controllalo o toglilo: il programma torna a quello dell'Agenzia delle Entrate. Altrimenti segnala all'assistenza. |
+| *Impossibile leggere il file:* / *Impossibile scrivere il file:* seguiti dal nome | La cartella `tmp` del programma non si può usare. | Controlla che la cartella esista e che l'utente possa scriverci. |
 | *Impossibile caricare i dati del documento!* | Il file non si legge. | Verifica che sia una fattura elettronica valida. |
 | *Partita iva non impostata sulla ditta!* | Manca la partita IVA nei dati della ditta. | Impostala nella [ditta](../anagrafiche/ditte.md): è quella che il programma confronta con l'intestatario della fattura. |
 | *Impostare codice fiscale sulla ditta!* | Manca il codice fiscale nei dati della ditta. | Impostalo nella [ditta](../anagrafiche/ditte.md): serve per le fatture intestate al codice fiscale invece che alla partita IVA. |
@@ -169,6 +187,28 @@ Non applicabile.
     Se la connessione si interrompe, il programma ritenta da solo qualche volta.
     Se non basta, si ferma e dice quanti file ha scaricato: i rimanenti vengono
     ripresi alla sincronizzazione successiva, senza rifare quelli già fatti.
+
+!!! info "La fattura impaginata usa il foglio di stile dell'Agenzia delle Entrate"
+
+    **Visualizza** impagina la fattura con i fogli di stile pubblicati
+    dall'Agenzia delle Entrate, quelli che il Sistema di Interscambio usa per
+    mostrare le fatture: uno per la fattura ordinaria, uno per quella verso la
+    pubblica amministrazione e uno per la fattura semplificata. Il programma
+    sceglie da solo quello giusto. Non serve internet e non si consuma
+    credito: tutto avviene sul computer.
+
+    I fogli sono nella cartella `template` dell'installazione, con i nomi
+    `fattura_ordinaria.xsl`, `fattura_pa.xsl` e `fattura_semplificata.xsl`.
+    Quando l'Agenzia ne pubblica una versione nuova basta sostituire il file.
+
+    Chi vuole un'impaginazione diversa può modificarne una copia e metterla,
+    **con lo stesso nome**, nella sottocartella di `template` che ha il nome
+    dell'archivio, come si fa per il
+    [logo della ditta](../anagrafiche/utenti.md): per l'archivio `ROSSI`,
+    `template\ROSSI\fattura_ordinaria.xsl`. Il programma cerca prima lì, poi
+    in `template`; se non trova nessuno dei due file usa il foglio che ha al
+    suo interno, così la fattura si legge sempre. Gli aggiornamenti del
+    programma non toccano la sottocartella dell'archivio.
 
 !!! note "Contabilizzare e caricare sono due gesti distinti"
 
@@ -225,10 +265,15 @@ fattura ricevuta e porta:
     e si salva. Niente viene scritto senza passare di lì.
 
     Prima di aprirla il programma cerca il **fornitore** — creandolo se non
-    c'è — e controlla che ci sia il **PDF** allegato: se manca avverte che
-    conviene scaricarlo con *F9 - Visualizza PDF*, così resta allegato alla
-    registrazione. Durante la compilazione può chiedere la **causale contabile**
-    e il **codice IVA** quando non riesce a dedurli.
+    c'è — e controlla che ci sia il **PDF**: se manca chiede se acquisirlo
+    subito. Con **Sì** lo chiede al servizio di conversione, come
+    *F9 - Visualizza PDF*, e lo allega insieme all'XML; con **No** alla
+    registrazione va il solo XML, che dagli allegati si apre comunque
+    impaginato. La registrazione prosegue in tutti e due i casi. Durante la
+    compilazione può chiedere la **causale contabile** e il **codice IVA**
+    quando non riesce a dedurli.
+
+    **F5 - Magaz.** fa la stessa domanda per il carico.
 
 !!! note "Il conto di costo può venire dal fornitore"
 

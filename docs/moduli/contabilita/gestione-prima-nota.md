@@ -111,6 +111,8 @@ La griglia ha queste colonne:
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *(nessun messaggio, solo un segnale acustico)* | Un campo del filtro non è valido. | Guarda dove si è posizionato il cursore: è il campo da correggere. |
+| *Impossibile estrarre la fattura dal file firmato!* | Aprendo dagli allegati una fattura firmata `.p7m`, la fattura non si riesce a estrarre. | Dopo il messaggio il file si apre con il programma per le firme digitali, se sul computer ce n'è uno. |
+| *Impossibile impaginare la fattura!* seguito dal motivo | Aprendo dagli allegati una fattura elettronica, il foglio di stile manca o non è valido, oppure sul computer manca il componente MSXML 6 di Windows. | Dopo il messaggio il file si apre con il programma che Windows associa a quel tipo di file. Per l'impaginazione vedi [La fattura impaginata](fatture-elettroniche-passive.md#note) nelle fatture passive; se il problema resta, segnala all'assistenza. |
 
 ## Note
 
@@ -136,6 +138,18 @@ La griglia ha queste colonne:
     **Non c'è nessun limite di dimensione**, e non c'è nessun avviso. Ma
     ogni allegato pesa sull'archivio e su ogni copia di sicurezza: per le
     fatture conviene il PDF, non la scansione a piena risoluzione.
+
+!!! tip "La fattura elettronica si apre impaginata"
+
+    Le registrazioni fatte dalle
+    [fatture elettroniche passive](fatture-elettroniche-passive.md) hanno fra
+    gli allegati il file XML della fattura, a volte firmato `.p7m`. Aprendolo
+    dagli allegati non si vede il testo del file, ma la fattura impaginata nel
+    browser, con il foglio di stile dell'Agenzia delle Entrate: non serve il
+    PDF del fornitore né un programma per le firme digitali. Un file XML che
+    non è una fattura elettronica si apre come prima, con il programma che
+    Windows associa a quel tipo di file. Per avere il file originale si usa il
+    comando di salvataggio.
 
 !!! note "Chi marca e chi smarca una registrazione"
 
