@@ -271,7 +271,7 @@ il nuovo ordine prima di confermare.
 
 ### Le partite scadute
 
-Con **Controlla Scad.** a `BANCO` o `BANCO+DOC` nella
+Con **Controlla Scad.** a `BANCO` o `BANCO+DOC.` nella
 [ditta](../anagrafiche/ditte.md#scheda-parametri-magazzino), indicando il
 cliente si apre *Partite Scadute non Incassate*: a sinistra le note del
 cliente; a destra le scadenze passate e non ancora pagate, sommate mese per
