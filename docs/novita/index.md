@@ -173,7 +173,8 @@ partecipa a una chat può leggerla: non c'è un accesso dell'amministratore.
 
 Nella scheda dell'utente di Facile Next, fra i permessi di accesso, la casella
 **Può fissare i messaggi nella chat Tutti** consente di tenere in alto un
-avviso nel canale comune. La chat non c'è nel programma per Windows.
+avviso nel canale comune. Il permesso vale dal prossimo accesso, o
+ricaricando la pagina. La chat non c'è nel programma per Windows.
 
 **[Il numero di spedizione del vettore nel piede](../moduli/vendite/documento-di-vendita.md#il-numero-di-spedizione).**
 Nel piede di ordini clienti, ordini a fornitore, documenti di trasporto e
