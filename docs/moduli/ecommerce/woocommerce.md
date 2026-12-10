@@ -63,6 +63,12 @@ secret* vanno nelle chiavi `api_key` e `api_secret`. Il percorso è di solito
 
 ## Il file di configurazione
 
+Un file di esempio completo, commentato riga per riga e pronto per
+l'[esecuzione continua](#lesecuzione-continua-938), si scarica qui:
+per una sola operazione basta cambiare `operation`.
+
+[:material-download: Scarica woocommerce.ini](../../assets/modelli/woocommerce.ini){ .md-button download="woocommerce.ini" }
+
 Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configurazione):
 
 | Sezione | Chiave | Predefinito | Usata da | Descrizione |
@@ -86,7 +92,8 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[ECOMMERCE]` | `pagamento`, `cateco` | 0 | 930 | Pagamento e categoria economica dei clienti **nuovi**. Quelli che ci sono già li tengono. |
 | `[ECOMMERCE]` | `valuta` | `EUR` | 930 | La valuta degli ordini da importare. Un ordine in un'altra valuta non entra e va inserito a mano. |
 | `[ARTICOLI]` | `cod_buono_sco`, `cod_spese_tra` | — | 930 | Gli articoli delle righe di sconto e commissioni e di quelle delle spese di trasporto. Se mancano si usano gli articoli `SCONTO` e `TRASPORTO`. |
-| `[ARTICOLI]` | `cod_contanti` | — | 930 | L'articolo delle commissioni **in positivo**, per esempio il supplemento del contrassegno. Se manca, vanno sull'articolo dello sconto. |
+| `[ARTICOLI]` | `cod_spese` | — | 930 | L'articolo delle spese e commissioni di pagamento **in positivo**, per esempio il contributo PayPal o il supplemento del contrassegno. Se manca si usa l'articolo `SPESE`, poi `cod_contanti`, poi l'articolo dello sconto. |
+| `[ARTICOLI]` | `cod_contanti` | — | 930 | Come `cod_spese`, che lo sostituisce: vale solo se non ci sono né `cod_spese` né l'articolo `SPESE`. |
 | `[CICLO]` | `pausa`, `exit` e una chiave per operazione | — | 938 | Vedi [L'esecuzione continua](#lesecuzione-continua-938). |
 | `[STATO]` | `ultimo_import` | — | 930 | Data e ora dell'ultima importazione riuscita. **La scrive Facile**: serve a `interval = 0`. |
 | `[OPTIONS]` | `GRUPPO_0000` … `GRUPPO_0099` | — | 936 | I nomi dei gruppi all'ingrosso sul negozio. |
@@ -202,25 +209,30 @@ data, così l'ordine si riprova.
   riga è quello pagato.
 - **Sconto:** una riga in negativo sull'articolo `cod_buono_sco` solo per la
   parte dello sconto dell'ordine che il negozio non ha ripartito sugli
-  articoli; di norma non c'è. Le commissioni del negozio entrano sullo stesso
-  articolo, ciascuna con il suo nome. Quelle in positivo, come il supplemento
-  del contrassegno, vanno sull'articolo `cod_contanti`, se è indicato.
+  articoli; di norma non c'è. Le commissioni del negozio in negativo entrano
+  sullo stesso articolo, ciascuna con il suo nome.
+- **Spese di pagamento:** le commissioni in positivo, come il contributo PayPal
+  o il supplemento del contrassegno, vanno sull'articolo `cod_spese`, ciascuna
+  con il suo nome.
 - **Spese di trasporto:** una riga sull'articolo `cod_spese_tra`. Con i prezzi
   IVA esclusa la riga è netta e l'IVA la calcola Facile.
 
-Se nella sezione `[ARTICOLI]` mancano `cod_buono_sco` o `cod_spese_tra`, si
-usano gli articoli **`SCONTO`** e **`TRASPORTO`**; se non esistono nemmeno quelli,
-la riga entra descrittiva con l'IVA predefinita della ditta, così il totale
-dell'ordine torna comunque. Se le righe non arrivano al totale del negozio, il
+Se nella sezione `[ARTICOLI]` mancano `cod_buono_sco`, `cod_spese_tra` o
+`cod_spese`, si usano gli articoli **`SCONTO`**, **`TRASPORTO`** e **`SPESE`**; se
+non esistono nemmeno quelli, la riga entra descrittiva con l'IVA predefinita
+della ditta, così il totale dell'ordine torna comunque, e il registro lo dice
+ordine per ordine. Se le righe non arrivano al totale del negozio, il
 registro lo segnala.
 
-!!! warning "Imposta l'articolo delle spese di trasporto prima di importare"
+!!! warning "Imposta gli articoli di trasporto, sconto e spese prima di importare"
 
     Una riga descrittiva, cioè senza articolo, resta sull'ordine ma **non passa
     in fattura né nello scontrino**: quando richiami l'ordine con **F6 - Dati**
     dalla [vendita al banco](../vendite/vendita-al-banco.md#fatturare-quello-che-e-sul-banco),
     sul banco arrivano solo le righe con un articolo. Le spese di spedizione
-    resterebbero fuori dal documento.
+    resterebbero fuori dal documento, e il richiamo lo segnala con
+    *«2 righe del documento richiamato non hanno il codice articolo e non sono
+    state prese»*.
 
     Per evitarlo:
 
@@ -235,11 +247,12 @@ registro lo segnala.
         cod_spese_tra = CODICE_ARTICOLO
         ```
 
-    3. Fai lo stesso per gli sconti e le commissioni, con l'articolo `SCONTO`
-       o con `cod_buono_sco`.
+    3. Fai lo stesso per gli sconti, con l'articolo `SCONTO` o con
+       `cod_buono_sco`, e per le spese di pagamento come il contributo PayPal,
+       con l'articolo `SPESE` o con `cod_spese`.
     4. Al giro successivo controlla il registro dell'operazione: non devono più
-       comparire le righe *Codice articolo per spese di trasporto
-       (cod_spese_tra) non impostato…* o *…non trovato in archivio!*
+       comparire le righe *Per le spese di trasporto non c'e' un articolo…* e
+       simili.
 
     L'impostazione vale per gli ordini importati da quel momento. Sugli ordini
     già in archivio la riga delle spese resta descrittiva: aggiungi le spese
@@ -382,7 +395,8 @@ L'ordine è fisso: gli ordini prima delle giacenze, perché la disponibilità
 tiene conto dell'ordinato dei clienti, e le immagini per ultime. Il file `.ini`
 del ciclo deve contenere le chiavi di tutte le operazioni accese, sezione per
 sezione. Per le immagini servono `api_path_media`, `utente_media` e
-`password_media`, perché vanno a WordPress con credenziali diverse. Le righe del registro cominciano con *Ciclo WooCommerce*.
+`password_media`, perché vanno a WordPress con credenziali diverse. Il
+[file di esempio](../../assets/modelli/woocommerce.ini) è già impostato così. Le righe del registro cominciano con *Ciclo WooCommerce*.
 
 ```ini
 [COMMAND]
@@ -414,8 +428,9 @@ immagini     = 86400
 | `Ordine … non importato: errore del database - …` | La scrittura in Facile non è riuscita, per esempio per un record bloccato. Si riprova al giro dopo. |
 | `… ordini non importati: si riprovano alla prossima importazione` | Il riepilogo degli ordini non entrati. |
 | `Ordine … : le righe differiscono dal totale del negozio di …` | Le righe importate non arrivano al totale dell'ordine sul negozio, per arrotondamenti o per voci che Facile non conosce: controlla l'ordine in Facile. |
-| `Codice articolo per spese di trasporto (cod_spese_tra) non impostato nel file di configurazione!` (e gli analoghi) | Manca una chiave della sezione `[ARTICOLI]`. Se non esiste nemmeno l'articolo `TRASPORTO` (o `SCONTO`), quelle righe entrano descrittive e non passano in fattura: vedi [Gli ordini](#gli-ordini). |
-| `Codice articolo per spese di trasporto (cod_spese_tra) non trovato in archivio!` (e l'analogo per il buono sconto) | Il codice scritto nella sezione `[ARTICOLI]` non corrisponde a un articolo: correggi il codice o crea l'articolo. |
+| `Per le spese di trasporto non c'e' un articolo: ne' [ARTICOLI] cod_spese_tra ne' l'articolo TRASPORTO in archivio. …` (e gli analoghi per sconti e spese di pagamento) | Non c'è un articolo per quelle righe: entrano descrittive e non passano in fattura. Crea l'articolo o indicalo nella sezione `[ARTICOLI]`: vedi [Gli ordini](#gli-ordini). |
+| `[ARTICOLI] … = …: l'articolo non c'e' in archivio, per … si usa l'articolo … se c'e'` | Il codice scritto nella sezione `[ARTICOLI]` non corrisponde a un articolo: correggi il codice o crea l'articolo. |
+| `Ordine …: la riga '…' (…) entra senza articolo e il richiamo nei documenti la salta: …` | Quella riga dell'ordine è entrata descrittiva: in fattura va aggiunta a mano. Per gli ordini seguenti imposta l'articolo. |
 | `Articolo … : Nessuna risposta dal server` | Il negozio non ha risposto. |
 | `Impossibile aggiornare Art. … : …` | Il negozio ha rifiutato l'aggiornamento di un prodotto; segue il motivo che ha dato il negozio, per esempio `"code":"rest_invalid_json"`. |
 | `Impossibile aggiornare Art. … - Disp. …` / `Impossibile aggiornare Art. … - Prezzo …` | Il negozio ha rifiutato la disponibilità o il prezzo. |

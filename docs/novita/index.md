@@ -206,6 +206,43 @@ PDF non è stato acquisito; negli allegati della prima nota i file XML e
 `.p7m` hanno il comando **Visualizza** accanto al download. La pagina si può
 stampare o scaricare dalla finestra in cui si apre.
 
+**[Il connettore PrestaShop nuovo, per PrestaShop 8.2 e 9](../moduli/ecommerce/prestashop.md).**
+FacileToWeb collega Facile a un negozio PrestaShop 8.2 o 9 attraverso il
+Webservice del negozio, con le operazioni **961**-**969**:
+
+- **al negozio:** categorie, marchi, fornitori e prodotti, con le taglie e i
+  colori come combinazioni, poi immagini, giacenze, prezzi e clienti;
+- **da PrestaShop:** gli ordini del sito, ciascuno nell'esercizio del suo anno;
+- **ordini spediti o annullati:** il negozio li riceve con il numero di
+  spedizione.
+
+Il prezzo pieno viene dal listino `listino_uff` e quello di vendita sul sito
+dal listino web, come con Shopify e WooCommerce. L'abbinamento (**962**)
+collega i prodotti che ci sono già sul negozio, per codice o EAN, e ritrova per
+nome categorie, marchi e fornitori, senza badare a maiuscole e accenti.
+L'esecuzione continua (**960**) fa le operazioni scelte a giri, come quella di
+Shopify. Ogni operazione manda solo quello che è cambiato, e prima di creare un
+oggetto lo cerca sul negozio, per non fare doppioni. Prende il posto del
+vecchio connettore per PrestaShop 1.6 (vedi **Voci tolte**): chi lo usava passa
+al nuovo come spiegato in
+[Passare dal vecchio connettore](../moduli/ecommerce/prestashop.md#passare-dal-vecchio-connettore).
+
+**[WooCommerce: esecuzione continua, abbinamento e stato degli ordini](../moduli/ecommerce/woocommerce.md).**
+Il connettore WooCommerce ha tre operazioni nuove:
+
+- **[938 - Esecuzione continua](../moduli/ecommerce/woocommerce.md#lesecuzione-continua-938):**
+  fa a giri ordini, prodotti, giacenze, prezzi, stato degli ordini e
+  immagini, come quella di Shopify.
+- **[939 - Abbinamento](../moduli/ecommerce/woocommerce.md#il-catalogo-gia-sul-negozio-939):**
+  collega i prodotti che ci sono già sul negozio, per codice o per codice a
+  barre, prima del primo invio. Così i prodotti non vengono creati una seconda
+  volta. Ritrova per nome anche categorie, marchi, stagioni, reparti, tabelle,
+  colori e taglie, e riconosce le immagini già caricate da Facile, che non si
+  ricaricano.
+- **[937 - Stato degli ordini](../moduli/ecommerce/woocommerce.md#lo-stato-degli-ordini-937):**
+  porta sul negozio a *completato* gli ordini evasi, con il numero di
+  spedizione, e ad *annullato* quelli annullati.
+
 ### Miglioramenti
 
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
@@ -243,6 +280,40 @@ stampare o scaricare dalla finestra in cui si apre.
   archivi a una versione nuova, che così si accorge anche degli indici
   cambiati. L'archivio delle ditte, poi, non viene più ricollegato a ogni
   aggiornamento senza motivo.
+
+- **[Limitare le chiamate al negozio](../moduli/ecommerce/index.md#limitare-le-chiamate-al-negozio).**
+  Con Shopify, WooCommerce e PrestaShop la chiave `chiamate_minuto` del file
+  di configurazione fissa quante richieste al minuto riceve il negozio al
+  massimo. Serve con gli hosting economici, che dopo molte richieste
+  ravvicinate rispondono con una pagina antibot o rifiutano. Con `0`, o senza
+  la chiave, non c'è limite, come prima. La chiave `user_agent` cambia il
+  nome con cui FacileToWeb si presenta al negozio, per gli hosting che lo
+  chiedono.
+- **[Il registro dice quanto manca](../moduli/ecommerce/index.md#il-registro-delle-operazioni).**
+  Le operazioni lunghe dei connettori scrivono all'inizio quante cose hanno da
+  fare e poi, una volta al minuto, a che punto sono e una stima del tempo che
+  manca, per esempio *«Giacenze: fatte 2209 di 7211 (30%), mancano 5002,
+  circa 53 minuti»*.
+- **[WooCommerce: ordini](../moduli/ecommerce/woocommerce.md#gli-ordini).**
+  - **Anno:** ogni ordine va nell'esercizio del suo anno, e testata e righe si
+    scrivono insieme, quindi in Facile non resta mai un ordine a metà.
+  - **Ordini rimasti indietro:** un ordine che non entra si riprova al giro
+    dopo.
+  - **Cliente già in Facile:** l'ordine non cambia più il pagamento, la
+    categoria economica e la ragione sociale.
+  - **Valuta:** nuova chiave `valuta`, la valuta degli ordini da importare.
+  - **Spese di pagamento:** il contributo PayPal, il supplemento del contrassegno
+    e le altre spese in positivo vanno sull'articolo della nuova chiave
+    `cod_spese`, o sull'articolo `SPESE`, invece che su quello dello sconto.
+  - **Righe senza articolo:** se manca l'articolo di trasporto, sconto o spese,
+    il registro lo dice all'avvio e per ogni ordine. Prima ce se ne accorgeva
+    solo richiamando l'ordine in fattura.
+- **WooCommerce: prodotti cancellati sul negozio.** Un prodotto cancellato a
+  mano sul negozio viene scollegato e ricreato al giro dopo. Quando il negozio
+  rifiuta un aggiornamento, il registro riporta anche il motivo che ha dato.
+- **[Shopify: collezioni già sul negozio](../moduli/ecommerce/shopify/prodotti-e-immagini.md#le-collezioni).**
+  Prima di creare una collezione, Facile cerca sul negozio quella con lo stesso
+  titolo e la collega, invece di farne una seconda.
 
 ### Correzioni
 
@@ -308,6 +379,30 @@ stampare o scaricare dalla finestra in cui si apre.
 - **Il PDF del sollecito restava nella cartella `tmp`.** Dopo l'invio di un
   estratto conto per email il file temporaneo non veniva cancellato; ora sì.
   Vedi [Controllo crediti](../moduli/scadenze/controllo-crediti.md).
+
+- **WooCommerce: lettere accentate.**
+  - Nei nomi e nelle descrizioni dei prodotti le lettere accentate si
+    perdevano, insieme ai caratteri che le seguivano: *«Servizio caffè 3
+    pezzi»* arrivava come *«Servizio caff3 pezzi»*. In qualche caso il negozio
+    rifiutava del tutto il prodotto.
+  - Negli ordini importati i nomi dei clienti con gli accenti arrivavano in
+    Facile con caratteri strani, e le maiuscole lasciavano minuscola la lettera
+    accentata.
+
+  Ora testi e nomi arrivano come sono scritti, per esempio *«DELL'ETÀ»*.
+  Vedi [WooCommerce](../moduli/ecommerce/woocommerce.md).
+- **WooCommerce e Magento su PostgreSQL: tutto rimandato a ogni giro.**
+  Prezzi, giacenze e prodotti già mandati non restavano segnati come inviati,
+  e ogni giro li rimandava tutti, con ore di lavoro inutile. Ora si manda solo
+  quello che è cambiato.
+- **WooCommerce e Magento: invio delle immagini con cataloghi grandi.**
+  - Su PostgreSQL, con molte immagini l'invio si fermava subito per memoria
+    insufficiente.
+  - Con WooCommerce si poteva anche chiudere FacileToWeb.
+  - Per le immagini di WooCommerce le nuove chiavi `api_path_media`,
+    `utente_media` e `password_media` consentono di usare lo stesso file anche
+    nell'esecuzione continua. Vedi
+    [WooCommerce](../moduli/ecommerce/woocommerce.md#il-file-di-configurazione).
 
 ### Voci tolte
 

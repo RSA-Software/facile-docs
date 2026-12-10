@@ -39,6 +39,11 @@ e si pianifica come descritto in [E-commerce](index.md#come-si-avvia).
 
 ## Il file di configurazione
 
+Un file di esempio completo, commentato riga per riga, si scarica qui: si
+copia una volta per ogni operazione da pianificare, cambiando `operation`.
+
+[:material-download: Scarica magento.ini](../../assets/modelli/magento.ini){ .md-button download="magento.ini" }
+
 Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configurazione):
 
 | Sezione | Chiave | Predefinito | Usata da | Descrizione |
