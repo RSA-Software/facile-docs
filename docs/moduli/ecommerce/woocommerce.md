@@ -346,9 +346,17 @@ negozio: se la lettura si interrompe, non cambia nessun collegamento.
 
 !!! info "Le immagini del negozio"
 
-    Le immagini che il prodotto aveva sul negozio restano nella libreria di
-    WordPress, ma il prodotto mostra quelle di Facile. Se un articolo in Facile
-    non ha immagini, il prodotto tiene le sue.
+    Le immagini che Facile aveva già caricato si riconoscono dal nome del file,
+    che è il codice dell'articolo seguito dal numero dell'immagine (per esempio
+    `000123_0.jpg`). L'abbinamento le collega e le considera già inviate: la
+    **935** non le carica una seconda volta e manda solo quelle che mancano o
+    che in Facile cambiano dopo. Si riconoscono solo le immagini che il
+    prodotto mostra; quelle rimaste solo nella libreria di WordPress si caricano
+    di nuovo.
+
+    Le altre immagini che il prodotto aveva sul negozio restano nella libreria
+    di WordPress, ma il prodotto mostra quelle di Facile. Se un articolo in
+    Facile non ha immagini, il prodotto tiene le sue.
 
 ## L'esecuzione continua (938)
 
@@ -458,6 +466,8 @@ Messaggi dell'abbinamento (939):
 | `… non abbinato: sul negozio ci sono piu' voci con questo nome` | Ci sono doppioni sul negozio: correggili e rilancia. |
 | `… non abbinato: la voce … del negozio e' gia' collegata a un'altra riga di Facile` | Due righe di Facile hanno lo stesso nome: una sola si collega. |
 | `Abbinamento WooCommerce: categorie e valori degli attributi collegati …, con piu' voci dello stesso nome o gia' usate …` | Il riepilogo di categorie e attributi. |
+| `Abbinamento WooCommerce: immagini collegate … (segnate come gia' inviate), dei prodotti collegati ma non trovate sul negozio …` | Le immagini già caricate da Facile che sono state riconosciute; quelle non trovate le manda la 935. |
+| `Articolo … immagine …: collegamento all'immagine … non scritto - …` | Il collegamento dell'immagine non è stato salvato in Facile: rilancia l'abbinamento. |
 | `Abbinamento WooCommerce: fine; prodotti collegati …, gia' collegati …, …` | Il riepilogo. |
 
 ## Vedi anche
