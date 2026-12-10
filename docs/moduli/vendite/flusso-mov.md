@@ -120,9 +120,14 @@ compare sulle postazioni di cassa.
 
 ### Cosa entra nel file
 
-- I documenti di merce verso **clienti e fornitori**: DDT di ogni tipo vendita,
-  bolle di accompagnamento, fatture accompagnatorie e resi da cliente. Non entrano
+- I documenti di merce verso **clienti e fornitori**: DDT, bolle di
+  accompagnamento, fatture accompagnatorie e resi da cliente. Non entrano
   le fatture differite, perché la merce è già uscita con il DDT.
+- Restano fuori i documenti con **Tipo Vendita** `T` (trasfert), resi compresi:
+  la merce venduta in trasfert non si comunica. Per questo, al reso di merce
+  uscita in trasfert dai lo stesso **Tipo Vendita** `T`; con `N` partirebbe un
+  rientro senza la vendita corrispondente. Se un documento già comunicato passa
+  a `T`, alla generazione successiva parte la sua cancellazione `E`.
 - Solo i documenti **emessi** e non annullati; i resi anche solo salvati.
 - Solo se la **causale di magazzino** del documento ha il **Tipo Mov. Ministero**,
   e solo le righe di articoli **Soggetti a Tracciabilità**. Le quantità dello
@@ -162,6 +167,7 @@ Il programma confronta ogni documento con quello che ha già mandato:
 | Data, numero, tipo movimento, sito o lotto | `E` del vecchio invio e `T` nuovo |
 | Il destinatario | `E` di tutto il documento; il nuovo invio parte con la generazione successiva, dopo che la cancellazione è stata caricata |
 | Il documento è annullato o eliminato, o la riga non c'è più | `E` |
+| Il **Tipo Vendita** del documento è passato a `T` (trasfert) | `E` |
 
 ## Controlli e messaggi
 
