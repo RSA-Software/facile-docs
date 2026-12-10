@@ -108,6 +108,12 @@ scrive nel registro quelli che mancano.
 
 ## Il file di configurazione
 
+Un file di esempio completo, commentato riga per riga e pronto per
+l'[esecuzione continua](#lesecuzione-continua-960), si scarica qui:
+per una sola operazione basta cambiare `operation`.
+
+[:material-download: Scarica prestashop.ini](../../assets/modelli/prestashop.ini){ .md-button download="prestashop.ini" }
+
 Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configurazione):
 
 | Sezione | Chiave | Predefinito | Usata da | Descrizione |
@@ -118,6 +124,8 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[PRESTASHOP]` | `categoria_radice` | 0 | 961 | La categoria del negozio sotto cui mettere quelle di Facile; `0` = la Home. |
 | `[PRESTASHOP]` | `gruppo_taglie`, `gruppo_colori` | — | 961 | Il nome (o il numero) dei gruppi di attributi delle taglie e dei colori; se mancano sul negozio la 961 li crea. |
 | `[PRESTASHOP]` | `listino_web` | 1 | 966 | Il listino del prezzo base. |
+| `[ECOMMERCE]` | `listino_uff` | 0 | 966 | Il listino del prezzo pieno: quando il prezzo del listino web è più basso, il negozio mostra il pieno barrato. Con `0` si manda solo il prezzo web. |
+| `[PRESTASHOP]` | `tassonomie_radice` | 0 | 961 | Con `1` le tassonomie coincidono con la categoria radice e i loro elementi vanno direttamente sotto, come faceva il vecchio connettore. Vale quello che ha deciso la configurazione: per cambiarlo si rilancia la 961. |
 | `[PRESTASHOP]` | `listini_gruppo` | — | 966 | I listini da mandare come prezzi per gruppo di clienti, separati da virgole. Senza la chiave, quelli che hanno già un gruppo collegato. |
 | `[PRESTASHOP]` | `ordini_dal` | — | 968 | Al primo avvio, la data (`AAAA-MM-GG`) da cui importare gli ordini. Senza, dall'ora del primo avvio. |
 | `[PRESTASHOP]` | `verifica_spariti` | 1 | 963 | Con `1` il catalogo controlla che gli oggetti collegati ci siano ancora sul negozio e ricrea quelli cancellati a mano. |
@@ -127,6 +135,8 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[IVA]` | *aliquota* `=` *gruppo* | — | 963, 966 | Il gruppo di regole IVA del negozio per un'aliquota di Facile, per esempio `22 = 1`. Senza la riga vale quello che la configurazione (961) ha trovato sul negozio per quell'aliquota; un prodotto con un'aliquota che non ha né l'una né l'altro non si manda. |
 | `[ECOMMERCE]` | `depositi_disp` | 1 | 963, 965 | I depositi sommati per la disponibilità, separati da virgole. |
 | `[ECOMMERCE]` | `nazione` | — | 963 | La nazione dei testi web da mandare nella lingua predefinita del negozio. |
+| `[LINGUE]` | *numero della lingua* `=` *nazione* | — | 963 | La nazione dei testi web da mandare in un'altra lingua del negozio, per esempio `2 = GB`. Una lingua non attiva sul negozio si ignora. |
+| `[ECOMMERCE]` | `sigle` | — | 963 | Le parole da lasciare maiuscole nelle descrizioni, separate da virgole. |
 | `[ECOMMERCE]` | `iva_inclusa` | come la ditta | 966 | Se i prezzi dei listini sono IVA inclusa. |
 | `[ECOMMERCE]` | `registro`, `deposito`, `pagamento`, `cateco` | — | 968 | Registro e deposito degli ordini importati, pagamento e categoria economica dei clienti nuovi. |
 | `[ARTICOLI]` | `cod_spese_tra`, `cod_buono_sco`, `cod_confezione` | — | 968 | Gli articoli delle righe di spese di trasporto, sconto e confezione regalo. |
@@ -134,7 +144,10 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[PAGAMENTI]` | `pag_` + *modulo di pagamento* | — | 968 | Il pagamento di Facile per quel modulo del negozio, per esempio `pag_ps_wirepayment`. Senza, quello del cliente. |
 | `[STATI_ORDINE]` | `accettati`, `spedito`, `annullato` | quelli del negozio | 961 | Gli stati del negozio (nome o numero) degli ordini da importare, e quelli da dare agli ordini evasi e annullati. Senza: *pagamento accettato*, *preparazione in corso* e *pagamento remoto accettato* per gli ordini da importare, e gli stati di spedito e annullato del negozio. |
 | `[STATO_ORDINI]` | `evaso`, `annullato` | 0 | 969 | `1` per comunicare al negozio gli ordini evasi, e quelli annullati. |
+| `[STATO_ORDINI]` | `avvisa_cliente` | 0 | 969 | Con `1` il negozio manda al cliente l'email del nuovo stato. |
+| `[STATO_ORDINI]` | `giorni_numero_spedizione` | 30 | 969 | Per quanti giorni, dopo la spedizione, si cerca ancora il numero se non c'era (0 = non si aspetta). |
 | `[CLIENTI]` | `crea_indirizzi` | 0 | 967 | Con `1` gli indirizzi dei clienti che mancano sul negozio si creano. |
+| `[DEBUG]` | `codici` | — | 963-966 | Per le prove: limita catalogo, immagini, giacenze e prezzi agli articoli elencati, separati da virgole. Vedi [Passare dal vecchio connettore](#passare-dal-vecchio-connettore). |
 | `[CICLO]` | `pausa`, `exit` e una chiave per operazione | — | 960 | Vedi [L'esecuzione continua](#lesecuzione-continua-960). |
 
 ## Che cosa fa ogni operazione
@@ -153,7 +166,9 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
   il registro lo dice con la riga *«… trovato sul negozio (id …), si collega»*.
   Manda solo i campi che Facile possiede: le categorie e gli accessori del
   prodotto si uniscono a quelli del negozio, i testi delle lingue che Facile non
-  gestisce restano quelli del negozio. Con le taglie e i colori, ogni taglia e
+  gestisce restano quelli del negozio. Anche una descrizione o una meta
+  description vuota in Facile non cancella quella del negozio: per toglierla,
+  svuotala sul negozio. Con le taglie e i colori, ogni taglia e
   colore movimentati diventano una combinazione, con il codice EAN della
   variante; una combinazione che non è più in Facile non si cancella ma va a
   quantità zero.
@@ -167,14 +182,19 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 - **Giacenze (965):** *esistenza − ordinato clienti − impegnato* nei depositi
   `depositi_disp`, per prodotto o per combinazione; zero se l'articolo non è
   web o il suo marchio non espone le giacenze. Si manda solo quando cambia.
-- **Prezzi (966):** il prezzo base dal listino `listino_web`, senza IVA; i
+- **Prezzi (966):** il prezzo base dal listino `listino_web`, senza IVA. Con
+  `listino_uff` il prezzo base diventa il prezzo pieno, e uno sconto permanente
+  lo porta al listino web, così il negozio mostra il pieno barrato; il prezzo
+  base sale al pieno solo dopo che lo sconto è arrivato sul negozio, così il
+  negozio non vende mai al prezzo pieno per errore. I
   listini per gruppo diventano gruppi di clienti con il loro prezzo specifico;
   le promozioni diventano prezzi specifici con le loro date, e il negozio le
   accende e le spegne da solo. I prezzi specifici messi a mano sul negozio non
   si toccano.
 - **Clienti (967):** solo i clienti già collegati, cioè nati da un ordine del
   negozio o trovati per email. Facile non crea account, non manda password e
-  non cambia l'email.
+  non cambia l'email. CAP e nazione vuoti in Facile non cambiano quelli
+  dell'indirizzo sul negozio.
 - **Ordini (968):** gli ordini cambiati dall'ultimo giro, negli stati
   accettati, diventano ordini cliente di Facile **per intero o per niente**:
   cliente, destinazione, testata e righe insieme. Un ordine che non entra resta
@@ -230,23 +250,93 @@ immagini     = 86400
 
 ## Passare dal vecchio connettore
 
-Chi usava il vecchio connettore per PrestaShop 1.6 (900 e 901) e ha aggiornato
-il negozio a PrestaShop 8.2 o 9 passa al nuovo così:
+Questa sezione è per chi usava il vecchio connettore per PrestaShop 1.6 (900 e
+901) e ha aggiornato il negozio a PrestaShop 8.2 o 9. Il passaggio non crea
+doppioni e non perde dati, a tre condizioni:
 
-1. Togli dalla pianificazione le operazioni **900** e **901**.
-2. Prepara i file di configurazione del connettore nuovo e lancia la
-   configurazione (**961**). Se nella stessa cartella `cfg` c'è ancora un file
-   del vecchio connettore per lo stesso negozio, il registro della 961 lo
-   segnala.
-3. Lancia l'abbinamento (**962**) **una volta** con `abbina_vecchio = 1` nella
-   sezione `[PRESTASHOP]`: i collegamenti del vecchio connettore che il
-   negozio conferma vengono copiati in quelli del nuovo.
-4. Rimetti `abbina_vecchio = 0` (o togli la chiave) e lancia di nuovo la
-   **962**, che collega i prodotti per codice ed EAN. È la 962 di tutti i
-   giorni.
-5. Pianifica le operazioni **963**-**969**, o l'esecuzione continua **960**. Al
-   primo giro rimandano al negozio tutto quello che è stato collegato al passo
-   3 e 4.
+- il negozio è stato **aggiornato**, non rifatto da capo: prodotti, clienti e
+  ordini tengono i loro numeri;
+- i due connettori **non lavorano mai insieme**;
+- prima del primo invio si **collega** quello che c'è già.
+
+Se invece il negozio è nuovo, con il catalogo reimportato, i numeri sono
+cambiati: la copia dei collegamenti non trova niente, ma l'abbinamento ritrova
+lo stesso i prodotti per codice o EAN, e la configurazione e il catalogo
+ritrovano categorie, marchi e fornitori per nome.
+
+### Prima di cominciare
+
+1. **Copie di sicurezza.** Fai una copia dell'archivio di Facile e del
+   database del negozio. Se qualcosa va storto si torna indietro.
+2. **Ferma il vecchio connettore.** Togli dalla pianificazione le operazioni
+   **900** e **901** e aspetta che l'ultima in corso sia finita. Due connettori
+   sullo stesso negozio scrivono sugli stessi prodotti: doppioni e
+   sovrascritture.
+3. **Controlla i codici sul negozio.** Il nuovo connettore riconosce un
+   prodotto dal suo riferimento (*reference*), che deve essere il codice
+   dell'articolo di Facile, oppure dall'EAN. Un prodotto con il riferimento
+   vuoto o diverso non si collega, e il catalogo creerebbe un prodotto nuovo
+   per quell'articolo.
+4. **Tassonomie sulla radice.** Se il file del vecchio connettore aveva, nella
+   sezione `[TAXONOMIES]`, la chiave `home_id`, le tassonomie coincidevano con
+   la categoria radice. Nel file della configurazione metti
+   `tassonomie_radice = 1`, altrimenti nascono categorie in più, una per
+   tassonomia.
+
+### Il passaggio, passo per passo
+
+1. **Configurazione (961).** Prepara il file del connettore nuovo: parti dal
+   [file di esempio](../../assets/modelli/prestashop.ini), con indirizzo del
+   negozio e chiave del Webservice. Lancia la **961** e leggi il registro: deve
+   dire che i permessi della chiave ci sono tutti. Se nella cartella `cfg` c'è
+   ancora un file del vecchio connettore per lo stesso negozio, la 961 lo
+   segnala: toglilo dalla pianificazione.
+2. **Copia dei collegamenti (962 con `abbina_vecchio = 1`).** Lancia
+   l'abbinamento **una volta** con `abbina_vecchio = 1` nella sezione
+   `[PRESTASHOP]`. I collegamenti del vecchio connettore che il negozio
+   conferma vengono copiati in quelli del nuovo: vedi più sotto
+   [che cosa deve corrispondere](#le-chiavi-del-vecchio-connettore-abbina_vecchio).
+   Il registro chiude con il riepilogo *«Vecchio connettore, …: … già
+   collegati, … copiati, … non sul negozio, … non copiati»*.
+3. **Controlla quello che non si è collegato.** Apri
+   `log\prestashop_non_abbinati.csv`. Ci sono:
+   - i collegamenti vecchi non copiati, con il motivo;
+   - i prodotti del negozio che non si abbinano per codice;
+   - i **doppioni**, cioè due prodotti del negozio con lo stesso codice.
+
+   Sistema i doppioni sul negozio prima di andare avanti: un articolo che resta
+   senza prodotto collegato verrebbe creato di nuovo dal catalogo.
+4. **Abbinamento normale (962).** Rimetti `abbina_vecchio = 0`, o togli la
+   chiave, e lancia di nuovo la **962**: collega per codice ed EAN i prodotti
+   e le combinazioni rimasti. È la 962 di tutti i giorni.
+5. **Prova su pochi articoli.** Nella sezione `[DEBUG]` scrivi alcuni codici,
+   per esempio `codici = 000123,000456`, e lancia catalogo (**963**), immagini
+   (**964**), giacenze (**965**) e prezzi (**966**). Sul negozio controlla
+   quei prodotti:
+   - nome, categorie, prezzo e giacenza;
+   - immagini **non doppie**: le immagini che il prodotto aveva già prendono il
+     posto di quelle di Facile.
+
+   Se è tutto a posto, togli la riga `codici`.
+6. **Ordini (968).** Lascia `ordini_dal` vuoto: il connettore importa gli
+   ordini cambiati dal primo avvio in poi. Un ordine già importato dal vecchio
+   connettore, che sul negozio cambia di nuovo, viene riconosciuto e non si
+   importa una seconda volta: il registro scrive *«era gia' stato importato dal
+   vecchio connettore come ordine …, collegato»*.
+7. **Esecuzione continua (960).** Pianifica la **960**, o le operazioni
+   **963**-**969** una per una. Il primo giro rimanda al negozio tutto quello
+   che è stato collegato: è normale che duri di più.
+
+### Cosa non si perde e cosa controllare
+
+| Dati | Dopo il passaggio |
+|---|---|
+| Prodotti e combinazioni | Collegati, non ricreati. Sul negozio si aggiornano i campi che Facile gestisce; le descrizioni vuote in Facile non cancellano quelle del negozio. |
+| Categorie, marchi, fornitori | Collegati per numero o ritrovati per nome. Le categorie in più di un prodotto, messe a mano sul negozio, restano. |
+| Immagini | Copiate dal vecchio collegamento o, per un prodotto ritrovato, prese da quelle che ha già: non raddoppiano. |
+| Clienti e indirizzi | Collegati per email. Facile non cambia email e password e non crea account. |
+| Ordini già in Facile | Restano come sono. Non si importano di nuovo, e il loro stato sul negozio lo cambia la 969 solo se tornano a passare dalla 968. |
+| Prezzi specifici e promozioni | Quelli del vecchio connettore sui prodotti collegati si copiano, e la 966 li aggiorna o li toglie. Quelli che non si copiano restano sul negozio come se fossero stati messi a mano, e possono valere al posto dei prezzi mandati da Facile: guardali nel file dei non abbinati e cancellali dal negozio se non servono. |
 
 ### Le chiavi del vecchio connettore (`abbina_vecchio`)
 
@@ -312,6 +402,10 @@ Messaggi del passaggio dal vecchio connettore (961 e 962):
 | `Abbinamento dal connettore vecchio interrotto: si ripete al prossimo giro` | Il negozio ha smesso di rispondere durante la copia. |
 | `Vecchio connettore, …: … con id, … gia' collegati, … copiati, … non sul negozio, … non copiati` | Il riepilogo per ogni tipo di oggetto; i non copiati sono nel file `prestashop_non_abbinati.csv` con il motivo. |
 | `Non abbinati, doppioni e collegamenti del connettore vecchio non copiati, con il motivo, in …` | Dove trovare il file con i motivi. |
+| `PrestaShop …: HTTP … con una pagina web (errore del server, del proxy o del firewall dell'hosting, non del Webservice)` | Davanti al negozio ha risposto il server o la protezione dell'hosting, per esempio per un tempo scaduto. Una lettura si riprova; una scrittura no, perché il negozio potrebbe averla già eseguita: al giro dopo l'oggetto si cerca prima di crearlo. |
+| `PrestaShop …: HTTP … con una pagina web invece dei dati del Webservice: controllare [PRESTASHOP] url` | L'indirizzo porta a una pagina del sito e non al Webservice: correggi `url` nel file di configurazione. L'operazione si ferma. |
+| `INDIRIZZO …: trovato sul negozio (id …), collegato: i dati si confrontano al prossimo giro` | L'indirizzo del cliente c'era già sul negozio: è collegato, e al giro dopo si mandano solo i dati cambiati. |
+| `Ordine …: in Facile quel numero ora e' un altro documento (…), non l'ordine … del negozio: il numero di spedizione non si manda` | L'ordine importato è stato cancellato in Facile e il suo numero è passato a un altro ordine: il numero di spedizione di quello non va al cliente del negozio. |
 
 ## Vedi anche
 

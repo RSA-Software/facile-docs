@@ -153,10 +153,12 @@ operation         = 982
 | `[ECOMMERCE]` | `chiamate_minuto` | Il numero massimo di chiamate al minuto verso il negozio, per Shopify, WooCommerce e PrestaShop. `0`, o chiave assente, vuol dire nessun limite. Vedi più sotto. |
 | `[ECOMMERCE]` | `user_agent` | Il nome con cui FacileToWeb si presenta al negozio, per Shopify, WooCommerce e PrestaShop. Se manca, *FacileToWeb* con la versione e il connettore. Alcuni hosting con protezione antibot chiedono di mettere qui la stringa di un browser: fallo solo se lo chiede l'hosting del negozio. |
 
-Le altre sezioni dipendono dal negozio: per Shopify sono descritte nel
-[file di configurazione del connettore](shopify/configurazione.md), da cui
-si può scaricare un file di prova completo. L'installazione di Facile non
-porta file di configurazione.
+Le altre sezioni dipendono dal negozio e sono descritte nella pagina di ogni
+connettore, da cui si scarica un file di esempio completo e commentato:
+[Shopify](shopify/configurazione.md), [WooCommerce](woocommerce.md#il-file-di-configurazione),
+[PrestaShop](prestashop.md#il-file-di-configurazione) e
+[Magento](magento.md#il-file-di-configurazione). L'installazione di Facile
+non porta file di configurazione.
 
 ### Limitare le chiamate al negozio
 
