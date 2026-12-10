@@ -14,7 +14,7 @@ spedizione.
 
 !!! info "In sintesi"
 
-    - **Programma:** [FacileToWeb](index.md), operazioni **930**-**937**
+    - **Programma:** [FacileToWeb](index.md), operazioni **930**-**939**
     - **Collegamento:** il sistema di scambio dati REST di WooCommerce, con le chiavi *consumer key* e *consumer secret*
     - **Licenza:** il modulo *connettore e-commerce* della [licenza digitale](../utility/gestione-licenza.md), sul PC dove gira FacileToWeb
 
@@ -37,6 +37,8 @@ spedizione.
 | 931 | Azzeramento giacenze | Facile ▸ negozio | Mette a zero e *non disponibile* gli articoli pubblicati che nei depositi indicati non hanno contatori nell'anno. |
 | 930 | Ordini | negozio ▸ Facile | Importa gli ordini come ordini cliente. |
 | 937 | Stato degli ordini | Facile ▸ negozio | Porta a *completato* gli ordini evasi e ad *annullato* quelli annullati, con il numero di spedizione. |
+| 939 | Abbinamento | negozio ▸ Facile | Collega agli articoli i prodotti e le varianti che ci sono già sul negozio: vedi [Il catalogo già sul negozio](#il-catalogo-gia-sul-negozio-939). |
+| 938 | Esecuzione continua | — | Fa le operazioni scelte una dopo l'altra, a giri, senza fermarsi: vedi [L'esecuzione continua](#lesecuzione-continua-938). |
 
 Ogni operazione ha il suo file di configurazione con il numero in `operation`,
 e si pianifica come descritto in [E-commerce](index.md#come-si-avvia).
@@ -49,11 +51,15 @@ secret* vanno nelle chiavi `api_key` e `api_secret`. Il percorso è di solito
 `wp-json/wc/v3`.
 
 - Le **immagini** si caricano nella libreria di WordPress (`wp-json/wp/v2`):
-  servono credenziali di WordPress con i permessi sui media.
+  servono un utente di WordPress con i permessi sui media e una sua *password
+  applicazione* (in WordPress: *Utenti ▸ Profilo ▸ Password applicazione*).
+  WordPress la consente solo su un sito in https. Si indicano con `api_path_media`,
+  `utente_media` e `password_media`, oppure, in un file usato solo per la 935,
+  con `api_path`, `api_key` e `api_secret`.
 - I **prezzi all'ingrosso** usano il percorso `wp-json/wholesale/v1` di
   un'estensione per la vendita all'ingrosso, che va installata sul negozio.
 
-<!-- DA VERIFICARE: quale estensione del negozio espone wp-json/wholesale/v1, e quali credenziali WordPress servono per le immagini -->
+<!-- DA VERIFICARE: quale estensione del negozio espone wp-json/wholesale/v1 -->
 
 ## Il file di configurazione
 
@@ -66,6 +72,9 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[ECOMMERCE]` | `api_key`, `api_secret` | — | tutte | *Consumer key* e *consumer secret*. |
 | `[ECOMMERCE]` | `port` | 80 | tutte | La porta del negozio. |
 | `[ECOMMERCE]` | `ssl` | 0 | tutte | `1` per il collegamento cifrato (https). |
+| `[ECOMMERCE]` | `chiamate_minuto` | 0 | tutte | Il numero massimo di chiamate al minuto verso il negozio; `0` = nessun limite. Vedi [Limitare le chiamate al negozio](index.md#limitare-le-chiamate-al-negozio). |
+| `[ECOMMERCE]` | `api_path_media` | il valore di `api_path` | 935 | Il percorso della libreria di WordPress per le immagini, di solito `wp-json/wp/v2`. Con questa chiave e le due seguenti lo stesso file serve anche alle altre operazioni, per esempio nell'[esecuzione continua](#lesecuzione-continua-938). |
+| `[ECOMMERCE]` | `utente_media`, `password_media` | i valori di `api_key` e `api_secret` | 935 | L'utente WordPress e la sua *password applicazione* per caricare le immagini. |
 | `[ECOMMERCE]` | `on_url` | 0 | 931-937 | `1` per passare le chiavi nell'indirizzo invece che con la firma della richiesta (solo con `https`). |
 | `[ECOMMERCE]` | `depositi_disp` | 1 | 931, 932 | I depositi sommati per la disponibilità, separati da virgole. |
 | `[ECOMMERCE]` | `listino_uff` | 1 | 933, 934 | Il listino del prezzo pieno. |
@@ -74,8 +83,11 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 | `[ECOMMERCE]` | `b2b_id` | 0 | 933 | Il gruppo di clienti di un'estensione B2B: con un valore diverso da 0 i prezzi vanno a quel gruppo. |
 | `[ECOMMERCE]` | `deposito` | il deposito attivo della ditta | 930, 933 | Il deposito delle righe degli ordini e delle promozioni. |
 | `[ECOMMERCE]` | `registro` | vuoto | 930 | Il registro degli ordini importati. |
-| `[ECOMMERCE]` | `pagamento`, `cateco` | 0 | 930 | Pagamento e categoria economica dei clienti. |
+| `[ECOMMERCE]` | `pagamento`, `cateco` | 0 | 930 | Pagamento e categoria economica dei clienti **nuovi**. Quelli che ci sono già li tengono. |
+| `[ECOMMERCE]` | `valuta` | `EUR` | 930 | La valuta degli ordini da importare. Un ordine in un'altra valuta non entra e va inserito a mano. |
 | `[ARTICOLI]` | `cod_buono_sco`, `cod_spese_tra` | — | 930 | Gli articoli delle righe di sconto e commissioni e di quelle delle spese di trasporto. Se mancano si usano gli articoli `SCONTO` e `TRASPORTO`. |
+| `[ARTICOLI]` | `cod_contanti` | — | 930 | L'articolo delle commissioni **in positivo**, per esempio il supplemento del contrassegno. Se manca, vanno sull'articolo dello sconto. |
+| `[CICLO]` | `pausa`, `exit` e una chiave per operazione | — | 938 | Vedi [L'esecuzione continua](#lesecuzione-continua-938). |
 | `[STATO]` | `ultimo_import` | — | 930 | Data e ora dell'ultima importazione riuscita. **La scrive Facile**: serve a `interval = 0`. |
 | `[OPTIONS]` | `GRUPPO_0000` … `GRUPPO_0099` | — | 936 | I nomi dei gruppi all'ingrosso sul negozio. |
 | `[OPTIONS]` | `tags` | 0 | 934 | Diverso da 0: le stagioni diventano tag del prodotto. |
@@ -95,12 +107,22 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 
 - **Categorie e attributi (934):** le tassonomie e i loro elementi diventano
   categorie; marchi, stagioni, reparti e le tabelle aggiuntive diventano
-  attributi del prodotto, creati sul negozio se mancano.
+  attributi del prodotto, creati sul negozio se mancano. Se sul negozio c'è già
+  una categoria o un valore con lo stesso nome, Facile si collega a quello
+  invece di crearne un altro. Una categoria nasce dopo la sua categoria
+  superiore, anche quando i codici sono in un altro ordine.
 - **Articoli nuovi (934):** si creano gli articoli con **Includi WEB** non
   ancora collegati, con nome, codice, prezzo del listino `listino_uff`, peso in
   chilogrammi e descrizioni, inizialmente *non disponibili*: la quantità arriva
-  con l'operazione giacenze. Se un prodotto con lo stesso codice esiste già sul
-  negozio, l'articolo viene collegato a quello.
+  con l'operazione giacenze. Un articolo senza prezzo nel listino nasce senza
+  prezzo, quindi non acquistabile, invece che a 0,00. Se un prodotto con lo
+  stesso codice esiste già sul negozio, l'articolo viene collegato a quello e
+  riceve i dati di Facile; se il codice è di una variante, l'articolo non si
+  collega e il registro lo segnala.
+- **Prodotti cancellati sul negozio:** se un prodotto o una variante collegati
+  non ci sono più sul negozio, Facile toglie il collegamento e li ricrea al
+  successivo invio dei prodotti. Un negozio che non risponde, o che ha
+  WooCommerce spento, non fa togliere nessun collegamento.
 - **Articoli cambiati (934):** si aggiornano nome, descrizioni, prezzo, peso,
   categorie con tutti i livelli superiori, attributi, codici a barre, articoli
   collegati e alternativi, immagini già caricate. Un articolo che perde
@@ -108,7 +130,8 @@ Oltre alle sezioni comuni descritte in [E-commerce](index.md#il-file-di-configur
 - **Immagini (935):** si caricano le immagini a grandezza piena, ridimensionate
   a 1024 pixel e convertite in JPEG. L'aggancio al prodotto lo fa la successiva
   operazione prodotti. Un'immagine cambiata viene tolta dal negozio e ricaricata
-  al giro successivo.
+  nello stesso giro. Un'immagine che non si riesce a leggere viene saltata e
+  segnalata nel registro, e le altre partono lo stesso.
 
 Lo stesso archivio può alimentare anche un negozio Shopify: i due connettori
 ricordano ciascuno per conto proprio che cosa hanno inviato, e una modifica in
@@ -118,8 +141,10 @@ Facile arriva su tutti e due. Vedi
 ## Giacenze e prezzi
 
 - **Giacenze (932):** per gli articoli pubblicati, la somma di
-  *esistenza − ordinato clienti − impegnato* nei depositi `depositi_disp`. Si
-  manda solo se è diversa da quella del negozio. Con meno di una unità, con
+  *esistenza − ordinato clienti − impegnato* nei depositi `depositi_disp`,
+  arrotondata per difetto: con 2,6 pezzi il negozio ne vende 2. Si manda solo
+  se è diversa da quella del negozio; un prodotto che sul negozio non ha la
+  giacenza gestita la riceve da Facile. Con meno di una unità, con
   **Includi WEB** spento o con un [marchio](../magazzino/marchi.md) che ha
   **Stock Ecommerce** impostato a non esporre le giacenze, il prodotto risulta
   non disponibile.
@@ -135,23 +160,38 @@ Facile arriva su tutti e due. Vedi
 
 | `interval` | Ordini riletti |
 |---|---|
-| `0` | Dall'ultima importazione riuscita, con un'ora e dieci minuti di margine; la prima volta dal 1° gennaio dell'esercizio |
-| `1` | Di oggi |
-| `2` | Degli ultimi 7 giorni |
-| `3` | Degli ultimi 31 giorni |
-| `4` | Dal 1° gennaio dell'esercizio |
+| `0` | Modificati dall'ultima importazione riuscita, con un'ora e dieci minuti di margine; la prima volta dal 1° gennaio dell'esercizio |
+| `1` | Modificati oggi |
+| `2` | Modificati negli ultimi 7 giorni |
+| `3` | Modificati negli ultimi 31 giorni |
+| `4` | Modificati dal 1° gennaio dell'esercizio |
 | `5` | Tutti |
 
-Il negozio restituisce gli ordini a pagine di cento: Facile le legge tutte.
-L'importazione si considera riuscita solo se tutti gli ordini sono entrati;
-altrimenti con `interval = 0` il giro dopo riparte dalla stessa data.
+Il periodo guarda l'**ultima modifica** dell'ordine, non la data in cui è
+stato fatto. Così entra anche un ordine fatto prima ma passato dopo a uno stato
+da importare, per esempio un bonifico pagato il giorno dopo. Gli ordini già in
+Facile si riconoscono e si saltano.
 
-- **Quali ordini:** quelli negli stati accesi in `[STATI]`, creati nell'anno
-  dell'esercizio della ditta e non già importati.
+Il negozio restituisce gli ordini a pagine di cento: Facile le legge tutte.
+Un ordine che non entra non ferma gli altri. In quel caso l'importazione non
+si considera riuscita, e con `interval = 0` il giro dopo riparte dalla stessa
+data, così l'ordine si riprova.
+
+- **Quali ordini:** quelli negli stati accesi in `[STATI]`, nella valuta di
+  `valuta` e non già importati.
+- **Anno:** l'ordine va nell'esercizio del suo anno, anche se non è quello
+  aperto. Se quell'esercizio non c'è, un ordine di un anno passato va inserito
+  a mano. Uno di un anno successivo, quando l'esercizio non è ancora stato
+  aperto, si riprova finché l'esercizio non c'è.
+- **Tutto o niente:** testata e righe dell'ordine si scrivono insieme. Se
+  qualcosa va storto, in Facile non resta un ordine a metà.
 - **Cliente:** si cerca il cliente collegato al cliente del negozio, poi per
   email; se non c'è viene creato dai dati di **fatturazione**, come persona
-  giuridica se c'è l'azienda. Se esiste, i suoi dati vengono **aggiornati** con
-  quelli dell'ordine. Tutto in maiuscolo.
+  giuridica se c'è l'azienda. Se esiste, si aggiornano indirizzo, telefono ed
+  email, ma restano quelli di Facile il **pagamento**, la **categoria
+  economica**, la **ragione sociale di un'azienda** quando l'ordine non la
+  riporta, e il collegamento al cliente del negozio quando l'ordine è di un
+  ospite. Tutto in maiuscolo.
 - **Destinazione:** dall'indirizzo di spedizione; da quello di fatturazione se
   la spedizione è vuota. Se il cliente ha già una destinazione uguale, si usa
   quella.
@@ -163,7 +203,8 @@ altrimenti con `interval = 0` il giro dopo riparte dalla stessa data.
 - **Sconto:** una riga in negativo sull'articolo `cod_buono_sco` solo per la
   parte dello sconto dell'ordine che il negozio non ha ripartito sugli
   articoli; di norma non c'è. Le commissioni del negozio entrano sullo stesso
-  articolo, ciascuna con il suo nome.
+  articolo, ciascuna con il suo nome. Quelle in positivo, come il supplemento
+  del contrassegno, vanno sull'articolo `cod_contanti`, se è indicato.
 - **Spese di trasporto:** una riga sull'articolo `cod_spese_tra`. Con i prezzi
   IVA esclusa la riga è netta e l'IVA la calcola Facile.
 
@@ -255,21 +296,130 @@ l'ordine in Facile e, se serve, aggiorna il negozio a mano.
 
 L'operazione guarda gli ordini dell'esercizio aperto e di quello precedente.
 
+## Il catalogo già sul negozio (939)
+
+Se il negozio ha già i suoi prodotti, per esempio caricati a mano o da un altro
+programma, lancia l'abbinamento **prima** del primo invio dei prodotti.
+Altrimenti la **934** li creerebbe una seconda volta.
+
+L'operazione **939** legge tutti i prodotti del negozio, anche le bozze, e
+collega ogni prodotto all'articolo che ha come codice il suo **SKU**, oppure a
+quello che ha lo SKU tra i suoi **codici a barre**. Un articolo collegato si
+segna da rimandare: al giro successivo la **934** gli manda nome, descrizioni,
+categorie, attributi e immagini di Facile, la **932** la giacenza e la **933**
+i prezzi.
+
+Con le taglie e i colori collega anche le **varianti**: lo SKU di una
+variante è il codice dell'articolo, di 6 cifre, seguito da taglia e colore, con
+o senza la cifra di controllo finale.
+
+Prima dei prodotti collega **per nome** anche le categorie e i valori degli
+attributi che ci sono già sul negozio, così il primo invio non li crea una
+seconda volta. Il confronto non bada a maiuscole, accenti e spazi doppi.
+
+| In Facile | Sul negozio |
+|---|---|
+| Tassonomie | Categorie di primo livello |
+| Elementi delle tassonomie | Categorie sotto la categoria collegata all'elemento superiore (o alla tassonomia) |
+| Marchi, stagioni, reparti | Valori degli attributi *Marchi*, *Stagioni*, *Reparti* |
+| Tabelle aggiuntive | Valori dell'attributo con il nome della tabella |
+| Colori | Valori dell'attributo *Colori* |
+| Scale taglie | Un attributo con il nome della scala, e le sue misure come valori |
+
+Un attributo rinominato sul negozio si riconosce anche dal nome tecnico con cui
+è nato (per esempio `pa_marchi`). Se sul negozio ci sono più voci con lo stesso
+nome, o la voce è già collegata a un'altra riga di Facile, non si collega
+niente e il registro lo segnala: correggi i doppioni sul negozio e rilancia
+l'abbinamento.
+
+Non si collega, e il registro dice perché:
+
+- un prodotto senza SKU, o con uno SKU che non è un articolo di Facile;
+- un articolo che corrisponde a più prodotti del negozio;
+- un articolo già collegato a un altro prodotto che c'è ancora sul negozio;
+- un prodotto già collegato a un altro articolo;
+- un articolo senza **Includi WEB**.
+
+L'abbinamento non crea e non cancella nulla sul negozio, e si può ripetere:
+quello che è già collegato resta com'è. Decide solo dopo aver letto tutto il
+negozio: se la lettura si interrompe, non cambia nessun collegamento.
+
+!!! info "Le immagini del negozio"
+
+    Le immagini che il prodotto aveva sul negozio restano nella libreria di
+    WordPress, ma il prodotto mostra quelle di Facile. Se un articolo in Facile
+    non ha immagini, il prodotto tiene le sue.
+
+## L'esecuzione continua (938)
+
+L'operazione **938** fa a giri le operazioni scelte, una dopo l'altra, come
+l'[esecuzione continua di Shopify](shopify/ciclo.md): un solo file `.ini`, la
+sezione `[CICLO]` con `pausa`, `exit` e una chiave per ogni operazione, lo
+stesso modo di fermarla. Ogni chiave vale `0` (spenta), `1` (a ogni giro) o un
+numero di secondi (al massimo una volta ogni tanti secondi).
+
+| Chiave | Operazione |
+|---|---|
+| `abbina` | L'[abbinamento](#il-catalogo-gia-sul-negozio-939) (939). Normalmente `0`, oppure una volta al giorno. |
+| `ordini` | L'importazione degli [ordini](#gli-ordini) (930). Il periodo lo dice `interval` nella sezione `[COMMAND]`. |
+| `prodotti` | Categorie, attributi e [prodotti](#prodotti-categorie-e-immagini) (934). |
+| `giacenze` | Le [giacenze](#giacenze-e-prezzi) (932). |
+| `giacenze_azzera` | L'azzeramento delle giacenze senza contatori (931). |
+| `prezzi` | I [prezzi](#giacenze-e-prezzi) (933). |
+| `ingrosso` | I prezzi all'ingrosso (936). |
+| `stato_ordini` | Lo [stato degli ordini](#lo-stato-degli-ordini-937) verso il negozio (937). |
+| `immagini` | Le [immagini](#prodotti-categorie-e-immagini) (935). |
+
+L'ordine è fisso: gli ordini prima delle giacenze, perché la disponibilità
+tiene conto dell'ordinato dei clienti, e le immagini per ultime. Il file `.ini`
+del ciclo deve contenere le chiavi di tutte le operazioni accese, sezione per
+sezione. Per le immagini servono `api_path_media`, `utente_media` e
+`password_media`, perché vanno a WordPress con credenziali diverse. Le righe del registro cominciano con *Ciclo WooCommerce*.
+
+```ini
+[COMMAND]
+operation = 938
+interval  = 0
+
+[CICLO]
+pausa        = 300
+ordini       = 1
+prodotti     = 3600
+giacenze     = 1
+prezzi       = 3600
+stato_ordini = 1
+immagini     = 86400
+```
+
 ## Messaggi del registro
 
 | Riga del registro | Che cosa significa |
 |---|---|
-| `Salto Ordine … (anno esercizio diverso)` | L'ordine è di un altro anno. |
 | `Salto Ordine … (già trovato in archivio)` | L'ordine era già stato importato. |
-| `ORDER KEY - ordine non trovato` | Un ordine del negozio non ha il suo identificativo: l'importazione si ferma. |
+| `Ordine … del … importato come ordine …/… dell'anno … - cliente …` | L'ordine è entrato in Facile ed è stato emesso. |
+| `Ordine … non importato: manca la chiave dell'ordine (order_key)` | Il negozio ha mandato un ordine senza il suo identificativo. Gli altri ordini entrano lo stesso; questo si riprova al giro dopo. |
+| `Ordine … NON importabile: e' in … e non in … ([ECOMMERCE] valuta); va inserito a mano` | L'ordine è in un'altra valuta: inseriscilo a mano. |
+| `Ordine … del … NON importato: l'esercizio … non c'e' in questo archivio (o non e' aggiornato a questa versione); va inserito a mano` | L'ordine è di un anno passato che in questo archivio non c'è. |
+| `Ordine … del … non importato: l'esercizio … non e' ancora aperto; si riprova alla prossima importazione` | L'ordine è dell'anno nuovo: entra quando apri l'esercizio. |
+| `Ordine …: l'ordine … dell'anno … era rimasto salvato, emesso ora` | Un giro precedente aveva scritto l'ordine senza emetterlo: ora è emesso. |
+| `Ordine …: in Facile c'e' l'ordine … dell'anno … salvato e con il totale … invece di …: e' rimasto a meta', va controllato e completato a mano` | Un ordine rimasto a metà da un'importazione fatta con una versione precedente di Facile: controllalo e completalo, oppure cancellalo e rilancia l'importazione. |
+| `Ordine … non importato: errore del database - …` | La scrittura in Facile non è riuscita, per esempio per un record bloccato. Si riprova al giro dopo. |
+| `… ordini non importati: si riprovano alla prossima importazione` | Il riepilogo degli ordini non entrati. |
 | `Ordine … : le righe differiscono dal totale del negozio di …` | Le righe importate non arrivano al totale dell'ordine sul negozio, per arrotondamenti o per voci che Facile non conosce: controlla l'ordine in Facile. |
 | `Codice articolo per spese di trasporto (cod_spese_tra) non impostato nel file di configurazione!` (e gli analoghi) | Manca una chiave della sezione `[ARTICOLI]`. Se non esiste nemmeno l'articolo `TRASPORTO` (o `SCONTO`), quelle righe entrano descrittive e non passano in fattura: vedi [Gli ordini](#gli-ordini). |
 | `Codice articolo per spese di trasporto (cod_spese_tra) non trovato in archivio!` (e l'analogo per il buono sconto) | Il codice scritto nella sezione `[ARTICOLI]` non corrisponde a un articolo: correggi il codice o crea l'articolo. |
 | `Articolo … : Nessuna risposta dal server` | Il negozio non ha risposto. |
-| `Impossibile aggiornare Art. … : …` | Il negozio ha rifiutato l'aggiornamento di un prodotto; segue il motivo. |
+| `Impossibile aggiornare Art. … : …` | Il negozio ha rifiutato l'aggiornamento di un prodotto; segue il motivo che ha dato il negozio, per esempio `"code":"rest_invalid_json"`. |
 | `Impossibile aggiornare Art. … - Disp. …` / `Impossibile aggiornare Art. … - Prezzo …` | Il negozio ha rifiutato la disponibilità o il prezzo. |
 | `Errore Tassonomia … : …`, `Errore Marchio … : …` e simili | Il negozio ha rifiutato una categoria o un attributo. |
-| `Impossibile determinare il tipo di file` | Un'immagine dell'articolo non è leggibile: l'invio delle immagini si ferma. |
+| `Categoria: c'era gia' sul negozio con lo stesso nome, collegato all'id …` (e gli analoghi per marchio, stagione, reparto, tabella, taglia e colore) | Sul negozio c'era già: Facile si è collegato a quella. |
+| `Categoria … non creata: la categoria padre non e' sul negozio` | La categoria superiore non è sul negozio, per esempio perché è disattivata in Facile. |
+| `Articolo … : c'era gia' sul negozio con lo stesso SKU, collegato al prodotto …` | Il prodotto c'era già: l'articolo è collegato a quello e riceve i dati di Facile. |
+| `Articolo … : lo SKU e' gia' usato sul negozio da …, che non e' un prodotto (una variante?): non collegato` | Il codice dell'articolo è lo SKU di una variante del negozio: correggi lo SKU sul negozio. |
+| `… : il prodotto … non c'e' piu' sul negozio, scollegato (si ricrea …)` | Il prodotto è stato cancellato sul negozio: lo ricrea il prossimo invio dei prodotti. Lo stesso per le varianti. |
+| `Variante … : c'era gia' sul negozio, collegata alla variante …` | La variante c'era già con lo stesso SKU. |
+| `… : immagine … di tipo sconosciuto, saltata` / `… : immagine … non leggibile` | Un'immagine dell'articolo non si riesce a leggere: è saltata, le altre partono. Ricaricala in Facile. |
+| `[ECOMMERCE] depositi_disp = '…' non valido (numeri separati da virgole): si usa il deposito 1` | Correggi la chiave nel file `.ini`. |
 
 Messaggi dello stato degli ordini (937):
 
@@ -294,6 +444,21 @@ Messaggi dello stato degli ordini (937):
 | `Stato ordini verso WooCommerce fermato da un errore di collegamento con il negozio (…): si riprende al prossimo giro` | Il negozio non risponde o rifiuta le chiavi. |
 | `Esercizio … non disponibile: i suoi ordini non si guardano` | L'esercizio precedente non c'è o non è aggiornato a questa versione di Facile. |
 | `Fine stato ordini verso WooCommerce - scritture sul negozio: …` | Il riepilogo: quante modifiche sono state mandate al negozio. |
+
+Messaggi dell'abbinamento (939):
+
+| Riga del registro | Che cosa significa |
+|---|---|
+| `Abbinamento WooCommerce: … prodotti sul negozio` | Quanti prodotti sono stati letti. |
+| `Articolo … collegato al prodotto … (per codice)` / `(per codice a barre)` | Il collegamento nuovo. |
+| `Prodotto … non abbinato: …` / `Articolo … non abbinato: …` | Il prodotto o l'articolo non si collega; segue il motivo. |
+| `Abbinamento WooCommerce: lettura dei prodotti non riuscita (…): nessun collegamento cambiato` | Il negozio non ha risposto: rilancia l'abbinamento. |
+| `Categoria … (…) collegato alla voce … del negozio` (e gli analoghi per marchio, stagione, reparto, tabella, colore) | Una categoria o un valore che c'era già è collegato. |
+| `Taglie … (…) collegate all'attributo … del negozio` | La scala taglie è collegata all'attributo con lo stesso nome. |
+| `… non abbinato: sul negozio ci sono piu' voci con questo nome` | Ci sono doppioni sul negozio: correggili e rilancia. |
+| `… non abbinato: la voce … del negozio e' gia' collegata a un'altra riga di Facile` | Due righe di Facile hanno lo stesso nome: una sola si collega. |
+| `Abbinamento WooCommerce: categorie e valori degli attributi collegati …, con piu' voci dello stesso nome o gia' usate …` | Il riepilogo di categorie e attributi. |
+| `Abbinamento WooCommerce: fine; prodotti collegati …, gia' collegati …, …` | Il riepilogo. |
 
 ## Vedi anche
 

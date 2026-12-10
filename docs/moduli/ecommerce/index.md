@@ -54,7 +54,7 @@ dell'operazione si scrive nel file di configurazione.
 | Shopify | Prodotti, immagini, giacenze, prezzi, listino ingrosso, ordini e stato degli ordini | [Connettore Shopify](shopify/index.md) |
 | WooCommerce | Prodotti, immagini, giacenze, prezzi, prezzi all'ingrosso, ordini | [Connettore WooCommerce](woocommerce.md) |
 | Magento 2 | Categorie, prodotti, immagini, disponibilità, prezzi, ordini | [Connettore Magento](magento.md) |
-| PrestaShop 1.6 | Clienti, categorie, prodotti, giacenze, prezzi, immagini, ordini | [Connettore PrestaShop](prestashop.md) |
+| PrestaShop 8.2 e 9 | Catalogo, taglie e colori, immagini, giacenze, prezzi, clienti, ordini, stato degli ordini | [Connettore PrestaShop](prestashop.md) |
 | nopCommerce | Solo ordini | [Connettore nopCommerce](nopcommerce.md) |
 
 ## Prerequisiti
@@ -94,8 +94,10 @@ Facile gira su un server remoto (Terminal Server), le cartelle `cfg` e `log`
 sono quelle dell'utente, in `%LOCALAPPDATA%\Facile`.
 
 Quando ha finito l'operazione, FacileToWeb si chiude da solo. Fa eccezione
-l'[esecuzione continua](shopify/ciclo.md) di Shopify, che lavora a giri
-finché non la si ferma.
+l'esecuzione continua, che lavora a giri finché non la si ferma: quella di
+[Shopify](shopify/ciclo.md) (979), di
+[PrestaShop](prestashop.md#lesecuzione-continua-960) (960) e di
+[WooCommerce](woocommerce.md#lesecuzione-continua-938) (938).
 
 ### Avviarlo a orari fissi
 
@@ -148,11 +150,34 @@ operation         = 982
 | `[LOGIN]` | `pg_port` | La porta di PostgreSQL; se manca, 5432. |
 | `[COMMAND]` | `operation` | Il numero dell'operazione da eseguire. |
 | `[COMMAND]` | `interval` | Usato da alcune operazioni, per esempio per decidere quanti giorni di ordini rileggere. |
+| `[ECOMMERCE]` | `chiamate_minuto` | Il numero massimo di chiamate al minuto verso il negozio, per Shopify, WooCommerce e PrestaShop. `0`, o chiave assente, vuol dire nessun limite. Vedi più sotto. |
+| `[ECOMMERCE]` | `user_agent` | Il nome con cui FacileToWeb si presenta al negozio, per Shopify, WooCommerce e PrestaShop. Se manca, *FacileToWeb* con la versione e il connettore. Alcuni hosting con protezione antibot chiedono di mettere qui la stringa di un browser: fallo solo se lo chiede l'hosting del negozio. |
 
 Le altre sezioni dipendono dal negozio: per Shopify sono descritte nel
 [file di configurazione del connettore](shopify/configurazione.md), da cui
 si può scaricare un file di prova completo. L'installazione di Facile non
 porta file di configurazione.
+
+### Limitare le chiamate al negozio
+
+Alcuni hosting, soprattutto quelli economici, sopportano male molte richieste
+ravvicinate: dopo qualche centinaio di chiamate rispondono con una pagina di
+verifica antibot, rifiutano o rallentano. Succede di solito al primo invio di
+tutto il catalogo. Per evitarlo, indica quante chiamate al minuto il negozio
+deve ricevere al massimo:
+
+```ini
+[ECOMMERCE]
+chiamate_minuto = 100
+```
+
+Con `100` fra una chiamata e l'altra passano almeno 0,6 secondi. Il limite
+vale per tutta l'operazione, o per tutto il giro dell'esecuzione continua, e
+rallenta di conseguenza i tempi: con 100 chiamate al minuto, mandare 10.000
+combinazioni richiede circa due ore. All'avvio il registro lo conferma con la
+riga *«Limite delle chiamate al negozio: … al minuto ([ECOMMERCE]
+chiamate_minuto), una ogni … ms»*. Se il negozio non ha problemi, lascia la
+chiave a `0` o non metterla.
 
 !!! warning "Il file contiene password"
 
@@ -175,6 +200,12 @@ data e ora.
 Il registro si può aprire, con il Blocco note o con qualsiasi altro
 programma, **anche mentre l'operazione è in corso**: è il modo più semplice
 per vedere a che punto è. Non va modificato mentre il programma scrive.
+
+Le operazioni lunghe scrivono all'inizio quante cose hanno da fare, per
+esempio *«Giacenze: 7211 da fare»*. Poi, al massimo una volta al minuto,
+scrivono a che punto sono e quanto manca, per esempio *«Giacenze: fatte 2209
+di 7211 (30%), mancano 5002, circa 53 minuti»*. La stima si basa sul ritmo
+tenuto fino a quel momento.
 
 ## Controlli e messaggi
 
