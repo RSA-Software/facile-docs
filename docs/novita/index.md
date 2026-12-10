@@ -309,6 +309,21 @@ stampare o scaricare dalla finestra in cui si apre.
   estratto conto per email il file temporaneo non veniva cancellato; ora sì.
   Vedi [Controllo crediti](../moduli/scadenze/controllo-crediti.md).
 
+### Voci tolte
+
+Il vecchio connettore per **PrestaShop 1.6**, con le operazioni **900** e
+**901** di FacileToWeb, non c'è più. Al suo posto c'è il
+[connettore PrestaShop](../moduli/ecommerce/prestashop.md) nuovo, con le
+operazioni 960-969, che funziona con PrestaShop 8.2 e 9. Un file del vecchio
+connettore rimasto pianificato non fa più niente e lo scrive nel registro.
+
+!!! warning "Chi ha ancora il negozio su PrestaShop 1.6"
+
+    Con questa versione il negozio non riceve più catalogo, giacenze e prezzi
+    e non manda più gli ordini. Prima di aggiornare Facile va aggiornato il
+    negozio a PrestaShop 8.2 o 9; poi si passa al connettore nuovo come
+    spiegato in [Passare dal vecchio connettore](../moduli/ecommerce/prestashop.md#passare-dal-vecchio-connettore).
+
 ## Versione 2026 B11.00
 
 ### Nuove funzioni
