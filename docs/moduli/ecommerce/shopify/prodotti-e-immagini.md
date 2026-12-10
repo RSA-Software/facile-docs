@@ -132,6 +132,14 @@ configurazione, come i prodotti nuovi.
 Le **collezioni create a mano** sul negozio restano: Facile aggiunge e toglie
 solo le collezioni che vengono dalle sue tassonomie.
 
+Prima di creare una collezione, Facile cerca sul negozio una collezione con lo
+**stesso titolo**, senza badare alle maiuscole. Se ce n'è una sola, e non è già
+collegata a un'altra tassonomia o a un altro elemento, la collega invece di
+crearne un'altra. Da quel momento è una collezione di Facile: segue i
+cambiamenti della tassonomia, e se l'elemento viene disabilitato viene tolta
+dal negozio. Se ci sono più collezioni con lo stesso titolo, Facile ne crea una
+nuova e lo scrive nel registro.
+
 ## Taglie e colori
 
 Nella versione di Facile con le taglie e colori, un articolo a taglie

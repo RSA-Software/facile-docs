@@ -76,6 +76,7 @@ Usata solo dall'[esecuzione continua](ciclo.md) (operazione 979).
 | Chiave | Predefinito | Usata da | Descrizione |
 |---|---|---|---|
 | `web_host` | — | tutte | L'indirizzo del negozio, nella forma *nomenegozio*`.myshopify.com`. |
+| `chiamate_minuto` | 0 | tutte | Il numero massimo di chiamate al minuto verso il negozio; `0` = nessun limite. Vedi [Limitare le chiamate al negozio](../index.md#limitare-le-chiamate-al-negozio). |
 | `api_version` | 2026-10 | tutte | La versione del sistema di scambio dati di Shopify. Si cambia solo insieme a un aggiornamento di Facile. |
 | `client_id`, `client_secret` | — | tutte | Le credenziali dell'app creata dal Dev Dashboard di Shopify, il modo previsto per le app nuove. |
 | `token` | — | tutte | Il token di accesso di un'app creata dall'amministrazione del negozio prima del 1° gennaio 2026. Se c'è, vince su `client_id` e `client_secret`. |
