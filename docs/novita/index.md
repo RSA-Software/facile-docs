@@ -245,6 +245,12 @@ Il connettore WooCommerce ha tre operazioni nuove:
 
 ### Miglioramenti
 
+- **[Vendite in trasfert fuori dal Flusso MOV](../moduli/vendite/flusso-mov.md#cosa-entra-nel-file).**
+  Il file MOV per il Ministero non comprende più i documenti con **Tipo
+  Vendita** `T` (trasfert), resi compresi: al reso di merce venduta in
+  trasfert va dato lo stesso tipo vendita. Se un documento in trasfert era già
+  stato comunicato, alla prossima generazione parte la sua cancellazione. Vale
+  anche in Facile Next.
 - **[Password della posta salvata cifrata](../moduli/anagrafiche/ditte.md).**
   La password del server di posta in uscita, sia quella della ditta sia quella
   personale dell'utente, in archivio non è più leggibile: viene cifrata al
