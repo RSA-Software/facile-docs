@@ -26,8 +26,10 @@ In preparazione.
 Da **Menu ▸ File ▸ Tema** si sceglie l'aspetto di Facile fra nove temi: il
 **Classico**, uguale a quello delle versioni precedenti, e otto temi moderni
 nello stile di Office 2019, Office 2024, Windows 11 e Visual Studio. Il
-predefinito è **Office 2024 a colori**. Il cambio è immediato, anche nelle
-maschere aperte, e ogni utente ritrova il suo tema al prossimo accesso.
+predefinito è **Office 2024 a colori**. Il tema colora anche le griglie
+(intestazioni, righe alternate, selezione, barre di scorrimento e fogli). Il
+cambio è immediato, anche nelle maschere aperte, e ogni utente ritrova il suo
+tema al prossimo accesso.
 
 ## Versione 2026 B12.00
 

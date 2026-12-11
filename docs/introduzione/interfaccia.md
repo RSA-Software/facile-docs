@@ -50,8 +50,15 @@ uso c'è un pallino.
 | **Windows 11** | Nello stile delle finestre di Windows 11. |
 | **Visual Studio 2022 blu**, **Visual Studio 2026 chiaro** | Nello stile dell'ambiente di sviluppo Microsoft Visual Studio. |
 
-Il tema cambia subito, anche nelle maschere già aperte. Fanno eccezione le
-linguette delle schede, che prendono i nuovi colori quando riapri la maschera.
+Il tema vale anche per le griglie: intestazioni delle colonne, righe alternate,
+riga selezionata, barre di scorrimento e linguette dei fogli, come quelle dei
+clienti del banco. Le celle restano chiare anche con **Office 2024 scuro**,
+come le caselle delle maschere. Nel **Classico** le griglie hanno i colori di
+sempre.
+
+Il tema cambia subito, anche nelle maschere già aperte e nelle loro griglie.
+Fanno eccezione le linguette delle schede, che prendono i nuovi colori quando
+riapri la maschera.
 
 Il tema è **per utente**: ognuno ritrova il suo al prossimo accesso, e chi
 entra per la prima volta parte con quello dell'ultimo utente che ha usato la
