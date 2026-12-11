@@ -56,9 +56,10 @@ clienti del banco. Le celle restano chiare anche con **Office 2024 scuro**,
 come le caselle delle maschere. Nel **Classico** le griglie hanno i colori di
 sempre.
 
-Il tema cambia subito, anche nelle maschere già aperte e nelle loro griglie.
-Fanno eccezione le linguette delle schede, che prendono i nuovi colori quando
-riapri la maschera.
+Il tema cambia subito, anche nelle maschere già aperte, nelle loro griglie e
+nelle linguette delle schede. Le linguette che una maschera distingue con un
+colore proprio, come **Ordini** o **Scadenze** nei clienti, lo conservano con
+qualsiasi tema.
 
 Il tema è **per utente**: ognuno ritrova il suo al prossimo accesso, e chi
 entra per la prima volta parte con quello dell'ultimo utente che ha usato la
