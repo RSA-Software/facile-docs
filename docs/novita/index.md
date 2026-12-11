@@ -16,6 +16,19 @@ una versione specifica del programma lo dicono in apertura, per esempio
 Non sono elencate le modifiche interne, che non cambiano nulla a video, e
 quelle dei prodotti che hanno un manuale proprio, come Hotel e RistoFacile.
 
+## Versione 2027 B01.00
+
+In preparazione.
+
+### Nuove funzioni
+
+**[Il tema dell'interfaccia](../introduzione/interfaccia.md#il-tema).**
+Da **Menu ▸ File ▸ Tema** si sceglie l'aspetto di Facile fra nove temi: il
+**Classico**, uguale a quello delle versioni precedenti, e otto temi moderni
+nello stile di Office 2019, Office 2024, Windows 11 e Visual Studio. Il
+predefinito è **Office 2024 a colori**. Il cambio è immediato, anche nelle
+maschere aperte, e ogni utente ritrova il suo tema al prossimo accesso.
+
 ## Versione 2026 B12.00
 
 In preparazione.

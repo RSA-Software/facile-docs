@@ -33,6 +33,36 @@ prossimo accesso.
     Chi non è amministratore può spostarle e nasconderle, ma non aggiungere o
     togliere pulsanti.
 
+## Il tema
+
+Dalla versione 2027 B01.00 l'aspetto di Facile, cioè i colori di menu, barre,
+maschere e caselle, si sceglie da **Menu ▸ File ▸ Tema**. Accanto al tema in
+uso c'è un pallino.
+
+![Il menu File con l'elenco dei temi](../assets/img/introduzione/tema.png)
+
+| Tema | Aspetto |
+|---|---|
+| **Classico** | Quello delle versioni precedenti, nei toni dell'azzurro. |
+| **Office 2019 bianco**, **Office 2019 a colori** | Nello stile di Microsoft Office 2019. |
+| **Office 2024 bianco**, **Office 2024 a colori** | Nello stile di Microsoft Office 2024. **Office 2024 a colori** è il tema predefinito. |
+| **Office 2024 scuro** | Barre e maschere grigio scuro. |
+| **Windows 11** | Nello stile delle finestre di Windows 11. |
+| **Visual Studio 2022 blu**, **Visual Studio 2026 chiaro** | Nello stile dell'ambiente di sviluppo Microsoft Visual Studio. |
+
+Il tema cambia subito, anche nelle maschere già aperte. Fanno eccezione le
+linguette delle schede, che prendono i nuovi colori quando riapri la maschera.
+
+Il tema è **per utente**: ognuno ritrova il suo al prossimo accesso, e chi
+entra per la prima volta parte con quello dell'ultimo utente che ha usato la
+postazione. La finestra di accesso, che si apre prima di sapere chi entra, usa
+il tema dell'ultimo utente.
+
+Se nella cartella del programma mancano i file del tema scelto, Facile parte
+con il **Classico** e accanto a **Classico** compare il pallino. Il tema scelto
+torna da solo quando i file vengono rimessi, per esempio reinstallando il
+programma.
+
 ## Le due famiglie di finestre
 
 Quasi tutte le maschere di Facile appartengono a una di due famiglie, e ciascuna
