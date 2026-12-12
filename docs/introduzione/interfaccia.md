@@ -33,6 +33,26 @@ prossimo accesso.
     Chi non è amministratore può spostarle e nasconderle, ma non aggiungere o
     togliere pulsanti.
 
+### La pagina iniziale
+
+Quando l'area di lavoro è libera, Facile mostra la pagina iniziale: le
+operazioni più frequenti raccolte in riquadri, come nella home di Facile Next.
+
+![La pagina iniziale](../assets/img/introduzione/pagina-iniziale.png)
+
+In alto ci sono il logo, la data, il saluto, la ditta e l'esercizio su cui si
+sta lavorando. Sotto, quattro gruppi: **Anagrafiche**, **Vendite**, **Ordini e
+Magazzino** e **Contabilità**. Un clic su un riquadro apre la stessa maschera
+della voce di menu corrispondente.
+
+Compaiono solo i riquadri delle maschere che l'utente collegato può aprire:
+quelli che la licenza o i permessi tolgono dal menu non ci sono, e un gruppo
+senza riquadri non compare. I colori seguono il [tema](#il-tema) scelto e le
+misure seguono la scala dello schermo di Windows.
+
+La pagina sta sotto le maschere aperte: per rivederla basta chiuderle o
+ridurle a icona.
+
 ## Il tema
 
 Dalla versione 2027 B01.00 l'aspetto di Facile, cioè i colori di menu, barre,
@@ -211,11 +231,12 @@ impaginato e, in alto, una barra dei comandi.
 |---|---|
 | **Stampa** | Manda la stampa alla stampante, chiedendo quale e quante copie. Con ++f2++ la stampa parte subito, senza domande, sulla stampante già scelta per quella stampa. |
 | **Esporta** | Salva la stampa in un file: chiede il formato (PDF, Excel, Word e altri) e dove salvarlo. |
-| **Aggiorna** | Rilegge i dati e rifà la stampa. |
+| **Aggiorna** | Rilegge i dati e rifà la stampa, con gli stessi filtri e le stesse intestazioni. |
 | **Albero dei gruppi** | Mostra o nasconde, a sinistra, l'elenco dei gruppi della stampa, per saltare a un gruppo con un clic. |
+| **Chiudi la scheda di dettaglio** | Compare solo dopo aver aperto il dettaglio di un gruppo con un doppio clic sulla stampa: chiude quella scheda e torna all'anteprima. |
 | **Prima pagina**, **Pagina precedente**, **Pagina successiva**, **Ultima pagina** | Scorrono le pagine. Anche con ++home++, ++page-up++, ++page-down++ e ++end++. |
 | Casella della pagina | Scrivi il numero e premi ++enter++ per andare a quella pagina. Accanto c'è il totale: finché l'anteprima non ha impaginato tutto è seguito da un **+**, per esempio «di 1+». |
-| Casella dello zoom | Una percentuale dall'elenco o scritta a mano, oppure **Larghezza pagina** e **Pagina intera**. |
+| Casella dello zoom | Una percentuale dall'elenco o scritta a mano, dal 25% al 400%, oppure **Larghezza pagina** e **Pagina intera**. |
 | Casella del testo e **Trova** | Scrivi il testo e premi ++enter++, o **Trova**: l'anteprima va alla prima pagina che lo contiene e lo evidenzia. Ripeti per passare al successivo. |
 | **Esci** | Chiude l'anteprima. Anche con ++escape++. |
 
