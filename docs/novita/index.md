@@ -40,7 +40,9 @@ Ci sono solo le maschere che l'utente può aprire; i colori seguono il tema.
 Con la stellina, o con **+ Aggiungi** per una voce qualunque del menu, si
 sceglie cosa mettere fra **I miei preferiti**, che si riordinano col tasto
 destro, valgono in tutte le ditte e si condividono con Facile Next. Le voci
-disabilitate per l'utente compaiono sbiadite e non si aprono.
+disabilitate per l'utente compaiono sbiadite e non si aprono. Sugli schermi
+piccoli e sui touch i gruppi vanno uno sotto l'altro, i riquadri si fanno
+compatti e la pagina si scorre con la rotellina, col dito o con la barra.
 
 **[Icone nuove](../introduzione/interfaccia.md#la-finestra-principale).**
 Le icone della barra principale, dei menu, della pagina iniziale e delle barre

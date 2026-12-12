@@ -74,6 +74,13 @@ misure seguono la scala dello schermo di Windows.
 La pagina sta sotto le maschere aperte: per rivederla basta chiuderle o
 ridurle a icona.
 
+**Schermi piccoli.** Su una finestra stretta, per esempio un 1024×768, i
+quattro gruppi vanno uno sotto l'altro a tutta larghezza; su una finestra bassa
+i riquadri si fanno compatti, senza la riga di descrizione. Se la pagina non
+entra nella finestra si scorre con la rotellina, trascinandola con il dito sugli
+schermi touch o con il mouse, oppure con la barra sottile che compare a destra.
+Un trascinamento non apre il riquadro su cui è cominciato.
+
 ## Il tema
 
 Dalla versione 2027 B01.00 l'aspetto di Facile, cioè i colori di menu, barre,
