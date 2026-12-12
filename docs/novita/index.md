@@ -31,6 +31,25 @@ predefinito è **Office 2024 a colori**. Il tema colora anche le griglie
 cambio è immediato, anche nelle maschere aperte, e ogni utente ritrova il suo
 tema al prossimo accesso.
 
+**[Icone nuove](../introduzione/interfaccia.md#la-finestra-principale).**
+Le icone della barra principale, dei menu, della pagina iniziale e delle barre
+delle maschere sono state ridisegnate in uno stile unico, lo stesso di Facile
+Next, con un colore per significato: verde per inserire, rosso per eliminare,
+blu per cercare e salvare. Restano nitide anche sugli schermi ingranditi.
+
+**[Barra nuova nei riquadri di testo formattato](../introduzione/interfaccia.md#il-riquadro-di-testo-formattato).**
+Le note, il testo delle email e gli altri riquadri di scrittura hanno una
+barra dei comandi nuova, con le stesse icone e gli stessi colori del resto
+del programma, leggibile anche sugli schermi ingranditi. In più rispetto a
+prima ci sono **Inserisci tabella** e **Inserisci immagine**; non ci sono più
+la casella degli stili e i pulsanti di data e numero di pagina.
+
+**[Barra nuova nell'anteprima di stampa](../introduzione/interfaccia.md#lanteprima-di-stampa).**
+L'anteprima di stampa ha una barra dei comandi nuova, con le stesse icone e
+gli stessi colori del resto del programma e leggibile sugli schermi
+ingranditi: **Stampa**, **Esporta**, **Aggiorna**, albero dei gruppi,
+pagine con «pagina n di m», zoom, ricerca del testo ed **Esci**.
+
 ## Versione 2026 B12.00
 
 In preparazione.
