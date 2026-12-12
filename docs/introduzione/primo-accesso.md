@@ -44,19 +44,33 @@ ci sono i campi per entrare.
 
 ### La connessione
 
-Sotto la password una riga dice a quale archivio ci si collega e su quale
-computer, per esempio **COMEDIL su 192.168.1.101**. Di solito non c'è niente da
-cambiare: **Cambia** apre i campi del collegamento, **Nascondi** li richiude.
+Sotto la password una riga dice a quale archivio ci si collega, su quale
+computer e con quale database, per esempio **COMEDIL su 192.168.1.101 ·
+PostgreSQL**. Di solito non c'è niente da cambiare: **Cambia** apre i campi del
+collegamento, **Nascondi** li richiude.
+
+![La connessione aperta, con la scelta del database](../assets/img/introduzione/accesso-connessione.png)
 
 | Campo | Descrizione |
 |---|---|
+| **Database** | Il tipo di database degli archivi: **FairCom c-tree** o **PostgreSQL**. Il pulsante scelto è pieno. La scelta si ricorda su questo computer, per il tuo utente di Windows: le volte successive Facile parte già con quella. |
 | **Server** | Il nome del server dei dati. In una installazione nuova è proposto `FAIRCOMS`. |
 | **Host** | Il computer su cui il server gira: `LOCALHOST` se è lo stesso, altrimenti il nome o l'indirizzo di rete. |
 | **Archivio** | La cartella degli archivi sul server. In una installazione nuova è proposta `ARCHIVI`. |
 | **Crea struttura directory** | Riservata all'installazione: crea le cartelle di lavoro. Su archivi SQL l'etichetta diventa **Crea/Aggiorna Database**. |
 
-I campi si aprono da soli quando manca il server, l'host o l'archivio, e
-quando premi ++f2++ senza server o senza archivio.
+I campi si aprono da soli quando manca il server, l'host o l'archivio, quando
+il database non è mai stato scelto su questo computer, e quando premi ++f2++
+senza server o senza archivio.
+
+!!! note "Il database si sceglie all'ingresso"
+
+    Facile, Facile CRM e Facile Hotel sono lo stesso programma per FairCom
+    c-tree e per PostgreSQL: chi non ha mai scelto parte da **FairCom c-tree**.
+    Se la connessione non riesce, la finestra si ripresenta e puoi passare
+    all'altro database. Una volta dentro il tipo non si cambia più: in
+    **Seleziona Archivio** la riga lo mostra ma non lo fa scegliere; per
+    cambiarlo esci e rientra.
 
 !!! note "La connessione non sempre si vede"
 
@@ -208,6 +222,7 @@ domande. Si aggiungono al collegamento uno o più di questi parametri:
 | `/ditta<numero>` | Apre direttamente quella ditta e vieta il cambio ditta. Esempio: `/ditta3`. |
 | `/server<nome>` `/host<nome>` `/arc<nome>` | Server, computer e archivio, senza chiederli. |
 | `/usr<nome>` `/pwd<password>` | Nome utente e password. |
+| `/db<tipo>` | Il database: `/dbFAIRCOM` o `/dbPOSTGRESQL`. Vale al posto della scelta ricordata dal login, che non cambia. Serve ai collegamenti e ai lavori pianificati che girano con un altro utente di Windows; nei file dei comandi lo stesso si scrive `database=` nella sezione `[COMMAND]`. |
 | `/ini<percorso>` | Usa un file di impostazioni diverso da quello predefinito. |
 | `/x<n>` `/y<n>` `/w<n>` `/h<n>` | Posizione e dimensioni della finestra all'apertura. |
 
