@@ -40,10 +40,31 @@ operazioni più frequenti raccolte in riquadri, come nella home di Facile Next.
 
 ![La pagina iniziale](../assets/img/introduzione/pagina-iniziale.png)
 
-In alto ci sono il logo, la data, il saluto, la ditta e l'esercizio su cui si
-sta lavorando. Sotto, quattro gruppi: **Anagrafiche**, **Vendite**, **Ordini e
-Magazzino** e **Contabilità**. Un clic su un riquadro apre la stessa maschera
-della voce di menu corrispondente.
+In alto ci sono il logo, la data, il saluto con il nome dell'utente collegato
+(la sua descrizione, con le iniziali maiuscole), la ditta e l'esercizio su cui
+si sta lavorando. Poi la scheda **I miei preferiti** e quattro gruppi:
+**Anagrafiche**, **Vendite**, **Ordini e Magazzino** e **Contabilità**. Un clic
+su un riquadro apre la stessa maschera della voce di menu corrispondente.
+
+**I preferiti.** Ogni riquadro dei quattro gruppi ha in alto a destra una
+stellina: un clic la accende e il riquadro compare anche fra **I miei
+preferiti**; un altro clic la spegne. Il clic sulla stellina non apre la
+maschera. Con **+ Aggiungi**, in alto a destra nella scheda, si apre una copia
+del menu principale: la voce scelta va fra i preferiti, qualunque sia. Le voci
+già fra i preferiti hanno il segno di spunta, e sceglierle di nuovo le toglie.
+Con il tasto destro su un riquadro dei preferiti si sceglie **Sposta a
+sinistra**, **Sposta a destra** o **Togli dai preferiti**.
+
+Un riquadro la cui voce di menu è disabilitata per l'utente compare sbiadito e
+non si apre, come la voce di menu.
+
+I preferiti sono dell'utente e valgono in tutte le ditte. Sono salvati
+nell'archivio, quindi si ritrovano su ogni PC, e la lista è la stessa della
+home di Facile Next: i riquadri di questa pagina accesi in Facile Next si
+vedono anche qui entro mezzo minuto, e viceversa. Le altre voci si vedono solo
+dove sono state aggiunte: una voce del menu aggiunta qui non compare in
+Facile Next, e una funzione aggiunta in Facile Next non compare qui. Nessuno
+dei due toglie le voci dell'altro.
 
 Compaiono solo i riquadri delle maschere che l'utente collegato può aprire:
 quelli che la licenza o i permessi tolgono dal menu non ci sono, e un gruppo
