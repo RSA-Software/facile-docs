@@ -179,6 +179,50 @@ campi che il programma pretende.
     [carico merci](../moduli/magazzino/carico-merci.md), non per quello già
     salvato in archivio.
 
+### Il riquadro di testo formattato
+
+Le note dei clienti e degli articoli, il testo delle email e altri riquadri
+dello stesso tipo si scrivono come in un programma di videoscrittura. Sopra il
+riquadro c'è una barra su due righe.
+
+![La barra del riquadro di testo formattato](../assets/img/introduzione/barra-testo.png)
+
+| Riga | Pulsanti |
+|---|---|
+| Prima | **Nuovo**, **Apri**, **Salva**, **Stampa** e **Anteprima di stampa**, dove la maschera li prevede; **Taglia**, **Copia**, **Incolla**; **Annulla** e **Ripeti**; **Trova**; **Inserisci tabella** e **Inserisci immagine**; **Mostra i segni di paragrafo**; **Zoom**. |
+| Seconda | Il carattere e la sua dimensione; **Grassetto**, **Corsivo**, **Sottolineato**; **Colore carattere** e **Colore evidenziatore testo**; i quattro allineamenti; **Elenco numerato** ed **Elenco puntato**; **Riduci rientro** e **Aumenta rientro**. |
+
+Passando il mouse su un pulsante ne compare il nome. I pulsanti di formato
+restano premuti quando il testo su cui ti trovi ha quel formato, e quelli che
+in quel momento non si possono usare sono grigi: **Taglia** e **Copia**, per
+esempio, finché non selezioni del testo.
+
+Nella casella della dimensione scegli un valore dall'elenco oppure scrivilo e
+premi ++enter++.
+
+## L'anteprima di stampa
+
+Le stampe che passano dall'anteprima si aprono in una finestra con il foglio
+impaginato e, in alto, una barra dei comandi.
+
+![La barra dell'anteprima di stampa](../assets/img/introduzione/barra-anteprima.png)
+
+| Comando | Cosa fa |
+|---|---|
+| **Stampa** | Manda la stampa alla stampante, chiedendo quale e quante copie. Con ++f2++ la stampa parte subito, senza domande, sulla stampante già scelta per quella stampa. |
+| **Esporta** | Salva la stampa in un file: chiede il formato (PDF, Excel, Word e altri) e dove salvarlo. |
+| **Aggiorna** | Rilegge i dati e rifà la stampa. |
+| **Albero dei gruppi** | Mostra o nasconde, a sinistra, l'elenco dei gruppi della stampa, per saltare a un gruppo con un clic. |
+| **Prima pagina**, **Pagina precedente**, **Pagina successiva**, **Ultima pagina** | Scorrono le pagine. Anche con ++home++, ++page-up++, ++page-down++ e ++end++. |
+| Casella della pagina | Scrivi il numero e premi ++enter++ per andare a quella pagina. Accanto c'è il totale: finché l'anteprima non ha impaginato tutto è seguito da un **+**, per esempio «di 1+». |
+| Casella dello zoom | Una percentuale dall'elenco o scritta a mano, oppure **Larghezza pagina** e **Pagina intera**. |
+| Casella del testo e **Trova** | Scrivi il testo e premi ++enter++, o **Trova**: l'anteprima va alla prima pagina che lo contiene e lo evidenzia. Ripeti per passare al successivo. |
+| **Esci** | Chiude l'anteprima. Anche con ++escape++. |
+
+**Stampa** ed **Esporta** non compaiono nelle anteprime da cui non si
+può stampare. Mentre l'anteprima sta ancora leggendo i dati i comandi sono
+grigi.
+
 ## I messaggi che si incontrano ovunque
 
 Queste risposte non appartengono a una maschera in particolare: le dà il
