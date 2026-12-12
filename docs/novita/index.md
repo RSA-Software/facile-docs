@@ -63,7 +63,8 @@ subito, come ++f2++.
 Facile, Facile CRM e Facile Hotel sono ora un solo programma per FairCom
 c-tree e per PostgreSQL. Nella connessione della finestra di accesso si sceglie
 **FairCom c-tree** o **PostgreSQL**; la scelta si ricorda su quel computer per
-quell'utente, e chi non ha mai scelto parte da FairCom. Se la connessione non
+quell'utente. Chi non ha mai scelto trova già proposto PostgreSQL, se sul
+server risponde e contiene l'archivio, altrimenti FairCom. Se la connessione non
 riesce, la finestra si ripresenta e si può passare all'altro database. Per i
 collegamenti e i lavori pianificati c'è il parametro `/dbFAIRCOM` o
 `/dbPOSTGRESQL` (nei file dei comandi `database=`).
