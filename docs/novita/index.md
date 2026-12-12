@@ -33,10 +33,14 @@ tema al prossimo accesso.
 
 **[La pagina iniziale](../introduzione/interfaccia.md#la-pagina-iniziale).**
 Al posto del logo al centro, l'area di lavoro mostra la pagina iniziale: la
-data, il saluto, la ditta e l'esercizio, e le operazioni più frequenti in
-riquadri divisi per area (anagrafiche, vendite, ordini e magazzino,
-contabilità), come in Facile Next. Un clic su un riquadro apre la maschera.
+data, il saluto con il nome dell'utente, la ditta e l'esercizio, e le
+operazioni più frequenti in riquadri divisi per area (anagrafiche, vendite,
+ordini e magazzino, contabilità), come in Facile Next. Un clic su un riquadro apre la maschera.
 Ci sono solo le maschere che l'utente può aprire; i colori seguono il tema.
+Con la stellina, o con **+ Aggiungi** per una voce qualunque del menu, si
+sceglie cosa mettere fra **I miei preferiti**, che si riordinano col tasto
+destro, valgono in tutte le ditte e si condividono con Facile Next. Le voci
+disabilitate per l'utente compaiono sbiadite e non si aprono.
 
 **[Icone nuove](../introduzione/interfaccia.md#la-finestra-principale).**
 Le icone della barra principale, dei menu, della pagina iniziale e delle barre
