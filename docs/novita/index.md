@@ -31,6 +31,13 @@ predefinito è **Office 2024 a colori**. Il tema colora anche le griglie
 cambio è immediato, anche nelle maschere aperte, e ogni utente ritrova il suo
 tema al prossimo accesso.
 
+**[La pagina iniziale](../introduzione/interfaccia.md#la-pagina-iniziale).**
+Al posto del logo al centro, l'area di lavoro mostra la pagina iniziale: la
+data, il saluto, la ditta e l'esercizio, e le operazioni più frequenti in
+riquadri divisi per area (anagrafiche, vendite, ordini e magazzino,
+contabilità), come in Facile Next. Un clic su un riquadro apre la maschera.
+Ci sono solo le maschere che l'utente può aprire; i colori seguono il tema.
+
 **[Icone nuove](../introduzione/interfaccia.md#la-finestra-principale).**
 Le icone della barra principale, dei menu, della pagina iniziale e delle barre
 delle maschere sono state ridisegnate in uno stile unico, lo stesso di Facile
@@ -48,7 +55,9 @@ la casella degli stili e i pulsanti di data e numero di pagina.
 L'anteprima di stampa ha una barra dei comandi nuova, con le stesse icone e
 gli stessi colori del resto del programma e leggibile sugli schermi
 ingranditi: **Stampa**, **Esporta**, **Aggiorna**, albero dei gruppi,
-pagine con «pagina n di m», zoom, ricerca del testo ed **Esci**.
+pagine con «pagina n di m», zoom, ricerca del testo ed **Esci**. **Aggiorna**
+ora conserva le intestazioni della stampa (ditta, agente e gli altri testi
+che dipendono dalle scelte fatte), che prima sparivano dopo l'aggiornamento.
 
 ## Versione 2026 B12.00
 
