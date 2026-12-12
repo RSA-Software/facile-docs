@@ -87,7 +87,7 @@ movimenti dell'articolo.
 
 | Campo | Descrizione |
 |---|---|
-| **Data Iniziale**, **Data Finale** | Il periodo da guardare. |
+| **Data Iniziale**, **Data Finale** | Il periodo da guardare. All'apertura la data finale è quella dell'ultimo movimento di magazzino, oppure oggi se non ce ne sono, e la data iniziale un anno prima. Una data lasciata vuota vale «dall'inizio» o «fino a oggi». |
 | **Articolo** | L'articolo da interrogare. Accanto compare la descrizione. |
 | **Tipo Interrogazione** | Dove cercare i movimenti: `ARCHIVI LOCALI` o `SERVER REMOTO`. |
 

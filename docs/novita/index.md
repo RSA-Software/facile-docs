@@ -63,6 +63,15 @@ pagine con «pagina n di m», zoom, ricerca del testo ed **Esci**. **Aggiorna**
 ora conserva le intestazioni della stampa (ditta, agente e gli altri testi
 che dipendono dalle scelte fatte), che prima sparivano dopo l'aggiornamento.
 
+### Correzioni
+
+- **Interrogazione Articolo su archivi PostgreSQL.** La finestra si apriva con
+  l'errore «storico1 not found»: cercava i movimenti sul server c-tree anche
+  quando l'archivio è su PostgreSQL. Ora usa l'archivio in uso; il server
+  remoto resta quello indicato nella configurazione. Senza movimenti la
+  **Data Finale** non resta più vuota, e una data lasciata vuota non blocca
+  più il calcolo. Vedi [Interrogazione Articolo](../moduli/magazzino/stampe-movimenti-magazzino.md#interrogazione-articolo).
+
 ## Versione 2026 B12.00
 
 In preparazione.
