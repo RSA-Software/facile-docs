@@ -66,7 +66,10 @@ senza server o senza archivio.
 !!! note "Il database si sceglie all'ingresso"
 
     Facile, Facile CRM e Facile Hotel sono lo stesso programma per FairCom
-    c-tree e per PostgreSQL: chi non ha mai scelto parte da **FairCom c-tree**.
+    c-tree e per PostgreSQL. Finché non hai mai scelto, Facile guarda da solo:
+    se sul computer indicato in **Host** risponde PostgreSQL e contiene
+    l'archivio, propone **PostgreSQL**; altrimenti propone **FairCom c-tree**.
+    La ricerca dura un paio di secondi e si fa solo la prima volta.
     Se la connessione non riesce, dopo il messaggio di errore la finestra si
     ripresenta con i campi della connessione aperti: puoi correggerli o
     passare all'altro database. Una scelta che non ha portato dentro non viene
@@ -224,7 +227,7 @@ domande. Si aggiungono al collegamento uno o più di questi parametri:
 | `/ditta<numero>` | Apre direttamente quella ditta e vieta il cambio ditta. Esempio: `/ditta3`. |
 | `/server<nome>` `/host<nome>` `/arc<nome>` | Server, computer e archivio, senza chiederli. |
 | `/usr<nome>` `/pwd<password>` | Nome utente e password. |
-| `/db<tipo>` | Il database: `/dbFAIRCOM` o `/dbPOSTGRESQL`. Vale al posto della scelta ricordata dal login, che non cambia. Serve ai collegamenti e ai lavori pianificati che girano con un altro utente di Windows; nei file dei comandi lo stesso si scrive `database=` nella sezione `[COMMAND]`. Un valore diverso da questi non vale: nel registro del lavoro pianificato compare la riga *Tipo di database non riconosciuto* e si usa la scelta ricordata. |
+| `/db<tipo>` | Il database: `/dbFAIRCOM` o `/dbPOSTGRESQL`. Vale al posto della scelta ricordata dal login, che non cambia. Serve ai collegamenti e ai lavori pianificati che girano con un altro utente di Windows; nei file dei comandi lo stesso si scrive `database=` nella sezione `[COMMAND]`. Un valore diverso da questi non vale: nel registro del lavoro pianificato compare la riga *Tipo di database non riconosciuto* e si usa la scelta ricordata. Senza nessuna indicazione il lavoro cerca PostgreSQL sul server, come il login, e lo scrive nel suo registro. |
 | `/ini<percorso>` | Usa un file di impostazioni diverso da quello predefinito. |
 | `/x<n>` `/y<n>` `/w<n>` `/h<n>` | Posizione e dimensioni della finestra all'apertura. |
 
