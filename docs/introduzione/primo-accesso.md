@@ -28,29 +28,45 @@ L'installazione la fa l'assistenza R.S.A.: sistema il programma, gli archivi e
 
 ## La finestra di accesso
 
-All'avvio compare una finestra con la chiave, il nome del prodotto — *Facile*,
-*Facile Light*, *Facile Hotel*, *Facile CRM* secondo la versione installata — e
-i campi per entrare.
+All'avvio compare la finestra **Accesso a Facile**, divisa in due. A sinistra,
+su fondo blu, ci sono il logo o il nome del prodotto — *Facile*, *Facile
+Light*, *Facile Hotel*, *Facile CRM* secondo la versione installata —, la
+versione del programma e il riquadro **Novità di questa versione**: un clic
+apre in questo manuale l'elenco delle [novità](../novita/index.md). A destra
+ci sono i campi per entrare.
+
+![La finestra di accesso](../assets/img/introduzione/accesso.png)
+
+| Campo | Descrizione |
+|---|---|
+| **Nome utente** | Il nome con cui si è registrati in Facile — è la **UserID** della scheda utente, non la descrizione. |
+| **Password** | La password dell'utente. L'occhio a destra del campo la mostra in chiaro; un altro clic la nasconde di nuovo. Se il Bloc Maiusc è attivo, sotto il campo compare *Bloc Maiusc attivo*. |
+
+### La connessione
+
+Sotto la password una riga dice a quale archivio ci si collega e su quale
+computer, per esempio **COMEDIL su 192.168.1.101**. Di solito non c'è niente da
+cambiare: **Cambia** apre i campi del collegamento, **Nascondi** li richiude.
 
 | Campo | Descrizione |
 |---|---|
 | **Server** | Il nome del server dei dati. In una installazione nuova è proposto `FAIRCOMS`. |
 | **Host** | Il computer su cui il server gira: `LOCALHOST` se è lo stesso, altrimenti il nome o l'indirizzo di rete. |
 | **Archivio** | La cartella degli archivi sul server. In una installazione nuova è proposta `ARCHIVI`. |
-| **Utente** | Il nome con cui si è registrati in Facile — è la **UserID** della scheda utente, non la descrizione. |
-| **Password** | La password dell'utente. |
 | **Crea struttura directory** | Riservata all'installazione: crea le cartelle di lavoro. Su archivi SQL l'etichetta diventa **Crea/Aggiorna Database**. |
 
-!!! note "I primi tre campi non sempre si vedono"
+I campi si aprono da soli quando manca il server, l'host o l'archivio, e
+quando premi ++f2++ senza server o senza archivio.
 
-    **Server**, **Host** e **Archivio** riguardano il collegamento al server dei
-    dati. Quando Facile lavora su archivi locali, o quando il collegamento è già
-    stato fatto, quei campi **spariscono** e restano solo **Utente** e
-    **Password**: non è un malfunzionamento, è la stessa finestra che si
-    presenta più corta.
+!!! note "La connessione non sempre si vede"
+
+    Quando Facile lavora su archivi locali, o quando il collegamento è già
+    stato fatto, la riga della connessione **non compare** e restano solo
+    **Nome utente** e **Password**: non è un malfunzionamento, è la stessa
+    finestra che si presenta più corta.
 
     Per lo stesso motivo la finestra può comparire **due volte**: la prima per
-    entrare nel server dei dati, la seconda — senza i tre campi in alto — per
+    entrare nel server dei dati, la seconda — senza la connessione — per
     riconoscere l'utente fra quelli registrati in Facile. Se la seconda non
     compare, vuol dire che il nome e la password del server sono andati bene
     anche per il programma.
@@ -59,9 +75,10 @@ i campi per entrare.
 
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
-| **F2 - OK** | ++f2++ | Entra. |
-| **Esci** | ++esc++ | Chiude il programma senza entrare. |
-| Campo successivo | ++enter++ oppure ++down++ | Passa al campo seguente. |
+| **Accedi (F2)** | ++f2++ | Entra. |
+| **Esci (Esc)** | ++esc++ | Chiude il programma senza entrare. |
+| Entra dalla password | ++enter++ | Nel campo **Password** entra, come **Accedi**. |
+| Campo successivo | ++enter++ oppure ++down++ | Negli altri campi passa al campo seguente. |
 | Campo precedente | ++up++ | Torna al campo precedente. |
 
 ### Che cosa Facile si ricorda
@@ -80,7 +97,8 @@ Il nome utente e la password **non si ricordano**: vanno scritti ogni volta.
 
     Se invece premendo ++f2++ **si sente solo un segnale acustico** e non
     compare nessun messaggio, manca un campo obbligatorio — server, archivio o
-    utente: il cursore si posiziona su quello da riempire.
+    nome utente: il cursore si posiziona su quello da riempire, e per il server
+    e l'archivio si aprono i campi della connessione.
 
 !!! note "Chi ha dimenticato la password"
 
@@ -95,9 +113,9 @@ Il nome utente e la password **non si ricordano**: vanno scritti ogni volta.
 !!! tip "Durante la prova la password si vede"
 
     Nei primi dieci giorni di una installazione dimostrativa la password è
-    mostrata in chiaro invece che a pallini. È voluto — serve a non restare
-    fuori mentre si sta provando il programma — e smette da sé quando
-    l'installazione diventa definitiva.
+    mostrata in chiaro invece che ad asterischi; con l'occhio la puoi
+    nascondere. È voluto — serve a non restare fuori mentre si sta provando il
+    programma — e smette da sé quando l'installazione diventa definitiva.
 
 ## Scegliere la ditta
 

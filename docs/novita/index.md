@@ -50,6 +50,15 @@ delle maschere sono state ridisegnate in uno stile unico, lo stesso di Facile
 Next, con un colore per significato: verde per inserire, rosso per eliminare,
 blu per cercare e salvare. Restano nitide anche sugli schermi ingranditi.
 
+**[La finestra di accesso](../introduzione/primo-accesso.md#la-finestra-di-accesso).**
+La finestra di accesso è nuova: a sinistra il logo del prodotto, la versione
+e il riquadro **Novità di questa versione**, a destra **Nome utente** e
+**Password**. Un occhio mostra la password in chiaro e la nasconde, e un
+avviso segnala il Bloc Maiusc attivo. Server, host e archivio stanno in una
+riga che dice a quale archivio ci si collega: **Cambia** apre i campi, che
+si aprono da soli quando manca qualcosa. ++enter++ sulla password entra
+subito, come ++f2++.
+
 **[Barra nuova nei riquadri di testo formattato](../introduzione/interfaccia.md#il-riquadro-di-testo-formattato).**
 Le note, il testo delle email e gli altri riquadri di scrittura hanno una
 barra dei comandi nuova, con le stesse icone e gli stessi colori del resto
