@@ -28,6 +28,12 @@ lasciare staccate, e si nascondono da **Menu ▸ File ▸ Toolbar ▸ Barra degl
 strumenti**. La loro disposizione è **per utente**: ognuno ritrova la sua al
 prossimo accesso.
 
+Quando è visibile solo la barra principale, i suoi pulsanti hanno le icone
+grandi. Se accendi un'altra barra, da **Menu ▸ File ▸ Toolbar** o con il tasto
+destro su una barra, tutte le barre passano alle icone piccole, così entrano
+anche su uno schermo 1024×768. Quando spegni le barre aggiunte, la barra
+principale torna alle icone grandi.
+
 !!! note "Personalizzare le barre è riservato agli amministratori"
 
     Chi non è amministratore può spostarle e nasconderle, ma non aggiungere o
@@ -45,6 +51,26 @@ In alto ci sono il logo, la data, il saluto con il nome dell'utente collegato
 si sta lavorando. Poi la scheda **I miei preferiti** e quattro gruppi:
 **Anagrafiche**, **Vendite**, **Ordini e Magazzino** e **Contabilità**. Un clic
 su un riquadro apre la stessa maschera della voce di menu corrispondente.
+
+**Cerca una funzione.** A destra nella scheda in alto c'è la casella **Cerca
+una funzione... (Ctrl+K)**. Serve ad aprire una voce del menu senza sapere
+dove si trova:
+
+1. Fai clic nella casella, oppure premi ++ctrl+k++.
+2. Scrivi una parte del nome, per esempio `fatt`. Puoi scrivere più parole,
+   anche il nome del menu che contiene la voce: `fatture ins`.
+3. Sotto la casella compaiono le prime dieci voci che corrispondono, ognuna
+   con la sua icona, il nome e il percorso nel menu. Scegli con le frecce, o
+   con ++page-up++ e ++page-down++.
+4. Premi ++enter++ o fai clic sulla voce: si apre la stessa maschera della
+   voce di menu.
+
+++esc++ svuota la casella e chiude l'elenco. Si cercano tutte le voci del
+menu che l'utente collegato vede. Quelle disabilitate per lui compaiono in
+grigio, con la scritta *(non disponibile)*, e non si aprono, come nel menu.
+Se nessuna voce corrisponde, l'elenco dice *Nessuna funzione trovata*.
+
+![La ricerca di una funzione](../assets/img/introduzione/pagina-iniziale-ricerca.png)
 
 **I preferiti.** Ogni riquadro dei quattro gruppi ha in alto a destra una
 stellina: un clic la accende e il riquadro compare anche fra **I miei
@@ -72,11 +98,14 @@ senza riquadri non compare. I colori seguono il [tema](#il-tema) scelto e le
 misure seguono la scala dello schermo di Windows.
 
 La pagina sta sotto le maschere aperte: per rivederla basta chiuderle o
-ridurle a icona.
+ridurle a icona. Anche la casella di ricerca resta sotto le maschere: si usa
+quando la pagina iniziale è scoperta.
 
 **Schermi piccoli.** Su una finestra stretta, per esempio un 1024×768, i
 quattro gruppi vanno uno sotto l'altro a tutta larghezza; su una finestra bassa
-i riquadri si fanno compatti, senza la riga di descrizione. Se la pagina non
+i riquadri si fanno compatti, senza la riga di descrizione. La casella di
+ricerca si stringe e l'elenco delle voci si allinea al suo bordo destro, così
+resta dentro la finestra. Se la pagina non
 entra nella finestra si scorre con la rotellina, trascinandola con il dito sugli
 schermi touch o con il mouse, oppure con la barra sottile che compare a destra.
 Un trascinamento non apre il riquadro su cui è cominciato.

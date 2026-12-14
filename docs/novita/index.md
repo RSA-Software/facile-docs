@@ -44,6 +44,19 @@ disabilitate per l'utente compaiono sbiadite e non si aprono. Sugli schermi
 piccoli e sui touch i gruppi vanno uno sotto l'altro, i riquadri si fanno
 compatti e la pagina si scorre con la rotellina, col dito o con la barra.
 
+**[Cerca una funzione](../introduzione/interfaccia.md#la-pagina-iniziale).**
+A destra nella scheda in alto della pagina iniziale c'è la casella **Cerca una
+funzione... (Ctrl+K)**: scrivi una parte del nome di una voce del menu, anche
+più parole (`fatture ins`), e sotto compaiono le voci che corrispondono, con
+l'icona e il percorso nel menu. ++enter++ o un clic apre la maschera, ++esc++
+chiude l'elenco. Le voci disabilitate per l'utente compaiono in grigio e non si
+aprono.
+
+**[Barra principale con le icone grandi](../introduzione/interfaccia.md#la-finestra-principale).**
+Quando è visibile solo la barra principale, i suoi pulsanti hanno le icone
+grandi. Se accendi un'altra barra da **Menu ▸ File ▸ Toolbar**, tutte tornano
+alle icone piccole, così entrano anche su uno schermo 1024×768.
+
 **[Icone nuove](../introduzione/interfaccia.md#la-finestra-principale).**
 Le icone della barra principale, dei menu, della pagina iniziale e delle barre
 delle maschere sono state ridisegnate in uno stile unico, lo stesso di Facile
