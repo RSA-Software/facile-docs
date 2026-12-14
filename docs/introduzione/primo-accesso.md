@@ -32,8 +32,9 @@ All'avvio compare la finestra **Accesso a Facile**, divisa in due. A sinistra,
 su fondo blu, ci sono il logo o il nome del prodotto — *Facile*, *Facile
 Light*, *Facile Hotel*, *Facile CRM* secondo la versione installata —, la
 versione del programma e il riquadro **Novità di questa versione**: un clic
-apre in questo manuale l'elenco delle [novità](../novita/index.md). A destra
-ci sono i campi per entrare.
+apre in questo manuale l'elenco delle [novità](../novita/index.md). In basso
+c'è il collegamento al sito di R.S.A., **www.rsaweb.com**. A destra ci sono i
+campi per entrare.
 
 ![La finestra di accesso](../assets/img/introduzione/accesso.png)
 
@@ -54,7 +55,7 @@ collegamento, **Nascondi** li richiude.
 | Campo | Descrizione |
 |---|---|
 | **Database** | Il tipo di database degli archivi: **FairCom c-tree** o **PostgreSQL**. Il pulsante scelto è pieno. La scelta si ricorda su questo computer, per il tuo utente di Windows, quando l'accesso riesce: le volte successive Facile parte già con quella. |
-| **Server** | Il nome del server dei dati. In una installazione nuova è proposto `FAIRCOMS`. |
+| **Server** | Il nome del server FairCom c-tree. In una installazione nuova è proposto `FAIRCOMS`. Con **PostgreSQL** il campo non c'è: bastano **Host** e **Archivio**. Ricompare solo quando si importano gli archivi da c-tree a PostgreSQL, con l'etichetta **Server c-tree da importare**. |
 | **Host** | Il computer su cui il server gira: `LOCALHOST` se è lo stesso, altrimenti il nome o l'indirizzo di rete. |
 | **Archivio** | La cartella degli archivi sul server. In una installazione nuova è proposta `ARCHIVI`. |
 | **Crea struttura directory** | Riservata all'installazione: crea le cartelle di lavoro. Su archivi SQL l'etichetta diventa **Crea/Aggiorna Database**. |
@@ -99,6 +100,7 @@ senza server o senza archivio.
 | Entra dalla password | ++enter++ | Nel campo **Password** entra, come **Accedi**. |
 | Campo successivo | ++enter++ oppure ++down++ | Negli altri campi passa al campo seguente. |
 | Campo precedente | ++up++ | Torna al campo precedente. |
+| **Guida (F1)** | ++f1++ | Apre questa pagina del manuale; fa lo stesso il pulsante **?** in alto a destra, accanto a «Bentornato». |
 
 ### Che cosa Facile si ricorda
 
@@ -225,7 +227,7 @@ domande. Si aggiungono al collegamento uno o più di questi parametri:
 | Parametro | Effetto |
 |---|---|
 | `/ditta<numero>` | Apre direttamente quella ditta e vieta il cambio ditta. Esempio: `/ditta3`. |
-| `/server<nome>` `/host<nome>` `/arc<nome>` | Server, computer e archivio, senza chiederli. |
+| `/server<nome>` `/host<nome>` `/arc<nome>` | Server, computer e archivio, senza chiederli. Con PostgreSQL `/server` non serve. |
 | `/usr<nome>` `/pwd<password>` | Nome utente e password. |
 | `/db<tipo>` | Il database: `/dbFAIRCOM` o `/dbPOSTGRESQL`. Vale al posto della scelta ricordata dal login, che non cambia. Serve ai collegamenti e ai lavori pianificati che girano con un altro utente di Windows; nei file dei comandi lo stesso si scrive `database=` nella sezione `[COMMAND]`. Un valore diverso da questi non vale: nel registro del lavoro pianificato compare la riga *Tipo di database non riconosciuto* e si usa la scelta ricordata. Senza nessuna indicazione il lavoro cerca PostgreSQL sul server, come il login, e lo scrive nel suo registro. |
 | `/ini<percorso>` | Usa un file di impostazioni diverso da quello predefinito. |

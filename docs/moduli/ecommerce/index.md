@@ -225,7 +225,7 @@ all'avvio:
 |---|---|---|
 | `Manca l' User ID : Inserire il parametro -usr` | Nella sezione `[LOGIN]` manca `usr`. | Indica l'utente di Facile. |
 | `Manca la Password : Inserire il parametro -pwd` | Nella sezione `[LOGIN]` manca `pwd`. | Indica la password dell'utente. |
-| `Manca il nome del server : Inserire i parametri -host e -server` | Nella sezione `[LOGIN]` mancano `server` e `host`. | Indica il server dell'archivio. |
+| `Manca il nome del server : Inserire i parametri -host e -server` | Archivi FairCom c-tree: nella sezione `[LOGIN]` mancano `server` e `host`. Con PostgreSQL il server non serve e il messaggio non compare. | Indica il server dell'archivio. |
 | `Manca l' Archivio : Inserire il parametro -arc` | Nella sezione `[LOGIN]` manca `arc`. | Indica l'archivio. |
 | `Apertura del database fallita...` | L'archivio non è raggiungibile, oppure utente o password sono sbagliati. | Prova ad accedere a Facile con gli stessi dati dalla stessa macchina. |
 | `Archivi della Versione 2026 B09.01, programma della Versione 2026 B10.00: gli archivi vanno aggiornati aprendoli con Facile` | FacileToWeb è più nuovo degli archivi. Non li aggiorna da solo, perché nessuno è davanti al computer per confermare. I numeri sono d'esempio. | Apri Facile su quegli archivi: l'aggiornamento parte all'avvio, come descritto in [Primo accesso](../../introduzione/primo-accesso.md#programma-e-archivi-di-versioni-diverse). |

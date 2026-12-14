@@ -57,7 +57,9 @@ e il riquadro **Novità di questa versione**, a destra **Nome utente** e
 avviso segnala il Bloc Maiusc attivo. Server, host e archivio stanno in una
 riga che dice a quale archivio ci si collega: **Cambia** apre i campi, che
 si aprono da soli quando manca qualcosa. ++enter++ sulla password entra
-subito, come ++f2++.
+subito, come ++f2++. Il pulsante **?** in alto a destra apre la pagina del
+manuale, come ++f1++; in basso a sinistra c'è il collegamento al sito di
+R.S.A.
 
 **[Il database si sceglie all'ingresso](../introduzione/primo-accesso.md#la-connessione).**
 Facile, Facile CRM e Facile Hotel sono ora un solo programma per FairCom
@@ -67,7 +69,10 @@ quell'utente. Chi non ha mai scelto trova già proposto PostgreSQL, se sul
 server risponde e contiene l'archivio, altrimenti FairCom. Se la connessione non
 riesce, la finestra si ripresenta e si può passare all'altro database. Per i
 collegamenti e i lavori pianificati c'è il parametro `/dbFAIRCOM` o
-`/dbPOSTGRESQL` (nei file dei comandi `database=`).
+`/dbPOSTGRESQL` (nei file dei comandi `database=`). Con PostgreSQL il campo
+**Server** non c'è più, perché non serve, e i lavori pianificati non lo
+chiedono; Facile Hotel su PostgreSQL non ha più bisogno del server c-tree
+acceso.
 
 **[Barra nuova nei riquadri di testo formattato](../introduzione/interfaccia.md#il-riquadro-di-testo-formattato).**
 Le note, il testo delle email e gli altri riquadri di scrittura hanno una
