@@ -237,14 +237,19 @@ Valgono inoltre in tutta la maschera:
 
 ### Ritrovare e modificare un fornitore
 
-1. Apri **Menu ▸ Archivi ▸ Fornitori ▸ Modifica**: la maschera si apre
-   sull'ultimo fornitore inserito.
-2. Premi **F5 - Cerca**.
-3. Nella finestra **Cerca Fornitori** digita quello che sai — **Codice**,
-   **Partita IVA**, **Cod. Fiscale** o **Descrizione** — e, se vuoi, restringi
-   l'elenco con **Filtra Tipo:**.
-4. Scegli la riga e conferma: il fornitore viene caricato nella maschera.
-5. Correggi i dati e premi **F2 - Salva**.
+1. Apri **Menu ▸ Archivi ▸ Fornitori ▸ Modifica**: si apre prima l'elenco
+   **Cerca Fornitori**, grande quasi quanto la finestra di Facile.
+2. Digita quello che sai — **Codice**, **Partita IVA**, **Cod. Fiscale** o
+   **Descrizione** — e, se vuoi, restringi l'elenco con **Filtra Tipo:**.
+3. Evidenzia la riga e premi **F2 - OK**: il fornitore viene caricato nella
+   maschera.
+4. Correggi i dati e premi **F2 - Salva**.
+
+Dallo stesso elenco **F3 - Nuovo** apre la maschera vuota per inserire un
+fornitore nuovo, e **F4 - Modifica** apre il fornitore della riga senza
+chiudere l'elenco: quando chiudi la maschera, l'elenco si rimette su quel
+fornitore. Con l'anagrafica già aperta, **F5 - Cerca** riporta allo stesso
+elenco.
 
 ### Compilare i dati per la fattura elettronica
 

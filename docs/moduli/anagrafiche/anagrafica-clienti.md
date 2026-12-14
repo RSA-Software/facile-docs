@@ -298,14 +298,19 @@ Valgono inoltre in tutta la maschera:
 
 ### Ritrovare e modificare un cliente
 
-1. Apri **Menu ▸ Archivi ▸ Clienti ▸ Modifica**: la maschera si apre
-   sull'ultimo cliente inserito.
-2. Premi **F5 - Cerca**.
-3. Nella finestra **Cerca Clienti** digita quello che sai: **Codice**,
-   **Partita IVA**, **Cod. Fiscale**, **Fidelity Card**, **Email**,
-   **Telefono**, **Cellulare**, **Città** o **Descrizione**.
-4. Scegli la riga e conferma: il cliente viene caricato nella maschera.
-5. Correggi i dati e premi **F2 - Salva**.
+1. Apri **Menu ▸ Archivi ▸ Clienti ▸ Modifica**: si apre prima l'elenco
+   **Cerca Clienti**, grande quasi quanto la finestra di Facile.
+2. Digita quello che sai: **Codice**, **Partita IVA**, **Cod. Fiscale**,
+   **Fidelity Card**, **Email**, **Telefono**, **Cellulare**, **Città** o
+   **Descrizione**.
+3. Evidenzia la riga e premi **F2 - OK**: il cliente viene caricato nella
+   maschera.
+4. Correggi i dati e premi **F2 - Salva**.
+
+Dallo stesso elenco **F3 - Nuovo** apre la maschera vuota per inserire un
+cliente nuovo, e **F4 - Modifica** apre il cliente della riga senza chiudere
+l'elenco: quando chiudi la maschera, l'elenco si rimette su quel cliente. Con
+l'anagrafica già aperta, **F5 - Cerca** riporta allo stesso elenco.
 
 ### Compilare i dati per la fattura elettronica
 
