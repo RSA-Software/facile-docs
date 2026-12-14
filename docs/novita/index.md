@@ -97,6 +97,10 @@ che dipendono dalle scelte fatte), che prima sparivano dopo l'aggiornamento.
   remoto resta quello indicato nella configurazione. Senza movimenti la
   **Data Finale** non resta più vuota, e una data lasciata vuota non blocca
   più il calcolo. Vedi [Interrogazione Articolo](../moduli/magazzino/stampe-movimenti-magazzino.md#interrogazione-articolo).
+- **Suggerimento del pulsante F7 - Allegati della Prima Nota.** Passandoci
+  sopra con il mouse parlava ancora dell'«immagine del documento», una
+  funzione tolta da anni. Ora dice che il pulsante allega documenti alla
+  registrazione e apre quelli già allegati. Vedi [Registrazione di prima nota](../moduli/contabilita/registrazione-prima-nota.md#pulsanti-e-comandi).
 
 ## Versione 2026 B12.00
 
