@@ -133,6 +133,13 @@ gli elenchi di clienti e fornitori, per esempio, sono più leggibili.
   relazione "artcount" trovata per la riga»: le tabelle divise per anno non
   avevano ancora lo spazio per l'anno nuovo quando Facile vi copiava i dati
   degli articoli. Ora lo crea prima della copia.
+- **Finestra di Facile che non si riusciva a ingrandire.** Facile riapre la
+  finestra dove era stata chiusa. Se nel frattempo era stato scollegato uno
+  schermo, era cambiata la risoluzione o si lavorava da desktop remoto, la
+  finestra restava fuori vista: si vedeva il pulsante nella barra di Windows,
+  ma non si riusciva a portarla sullo schermo. Ora, se la posizione salvata
+  non è più raggiungibile, la finestra si apre al centro dello schermo
+  principale; se era stata chiusa ridotta a icona, si riapre normale.
 - **Interrogazione Articolo su archivi PostgreSQL.** La finestra si apriva con
   l'errore «storico1 not found»: cercava i movimenti sul server c-tree anche
   quando l'archivio è su PostgreSQL. Ora usa l'archivio in uso; il server
