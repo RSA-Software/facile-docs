@@ -111,8 +111,28 @@ pagine con «pagina n di m», zoom, ricerca del testo ed **Esci**. **Aggiorna**
 ora conserva le intestazioni della stampa (ditta, agente e gli altri testi
 che dipendono dalle scelte fatte), che prima sparivano dopo l'aggiornamento.
 
+### Miglioramenti
+
+**[Clienti](../moduli/anagrafiche/anagrafica-clienti.md#ritrovare-e-modificare-un-cliente) e [Fornitori](../moduli/anagrafiche/anagrafica-fornitori.md#ritrovare-e-modificare-un-fornitore): Modifica parte dall'elenco.**
+Come per gli articoli, **Archivi ▸ Clienti ▸ Modifica** e **Archivi ▸
+Fornitori ▸ Modifica** aprono prima l'elenco di ricerca, grande quasi quanto
+la finestra di Facile, invece della scheda dell'ultimo inserito. Da lì
+**F2 - OK** carica nella scheda il cliente o il fornitore scelto, **F3 -
+Nuovo** ne inserisce uno nuovo e **F4 - Modifica** apre quello della riga
+senza chiudere l'elenco. Lo stesso vale per i riquadri **Clienti** e
+**Fornitori** della pagina iniziale.
+
+**Righe delle griglie più alte.** Le griglie che avevano le righe più basse
+di quella standard ora la raggiungono, così il testo non resta schiacciato:
+gli elenchi di clienti e fornitori, per esempio, sono più leggibili.
+
 ### Correzioni
 
+- **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**
+  L'apertura dell'anno nuovo si fermava con l'errore «nessuna partizione della
+  relazione "artcount" trovata per la riga»: le tabelle divise per anno non
+  avevano ancora lo spazio per l'anno nuovo quando Facile vi copiava i dati
+  degli articoli. Ora lo crea prima della copia.
 - **Interrogazione Articolo su archivi PostgreSQL.** La finestra si apriva con
   l'errore «storico1 not found»: cercava i movimenti sul server c-tree anche
   quando l'archivio è su PostgreSQL. Ora usa l'archivio in uso; il server
