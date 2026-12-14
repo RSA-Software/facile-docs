@@ -74,6 +74,15 @@ collegamenti e i lavori pianificati c'è il parametro `/dbFAIRCOM` o
 chiedono; Facile Hotel su PostgreSQL non ha più bisogno del server c-tree
 acceso.
 
+**[Facile TS nella versione Ortofrutta](../moduli/versioni/ortofrutta/index.md).**
+Facile TS, il programma a tocco per gli ordini e i carichi, ha la stessa
+finestra di accesso di Facile, con la scelta fra **FairCom c-tree** e
+**PostgreSQL**, e prende il tema scelto dall'utente. Su PostgreSQL utente e
+password si controllano nell'archivio, senza bisogno del server c-tree, e il
+collegamento è lo stesso di Facile. Il database si può indicare anche con
+`/dbFAIRCOM` o `/dbPOSTGRESQL`, oppure con `database=` nella sezione `[LOGIN]`
+del file di configurazione.
+
 **[Barra nuova nei riquadri di testo formattato](../introduzione/interfaccia.md#il-riquadro-di-testo-formattato).**
 Le note, il testo delle email e gli altri riquadri di scrittura hanno una
 barra dei comandi nuova, con le stesse icone e gli stessi colori del resto
