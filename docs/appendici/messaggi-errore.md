@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-10 — **1466 messaggi**.
+Aggiornato al 2026-12-10 — **1468 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -118,6 +118,8 @@ Aggiornato al 2026-12-10 — **1466 messaggi**.
 | *Autenticazione Fallita!* | [Gestione documenti](../moduli/vendite/gestione-documenti.md) | Con **F4** il programma accede al servizio delle fatture elettroniche prima di aprire il portale, e il servizio ha rifiutato l'accesso. | Riprova; se si ripete, contatta l'assistenza. |
 | *Bilancia non a livello!* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | La bilancia non è in piano. | Va livellata. |
 | *Bilancia non a livello!* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | La bilancia non è in piano. | Va livellata, altrimenti pesa male. |
+| *Il campo "ute_crm_prom_freq" è stato aggiunto in questa versione del programma, ma il catalogo dati dell'archivio non è ancora aggiornato.<br>Fai uscire gli altri utenti dal programma ed esegui «Aggiorna Catalogo Dati» dal menu Utility.* | [Manutenzione degli archivi](../moduli/utility/manutenzione-archivi.md) | Archivi c-tree: il programma usa un campo nuovo che il catalogo dati dell'archivio non ha ancora. Il nome del campo è d'esempio. | Fai uscire gli altri utenti, poi lancia **Aggiorna Catalogo Dati** e rispondi **No** alla domanda sulla ricostruzione completa. |
+| *Il campo "ute_crm_prom_freq" è stato aggiunto in questa versione del programma, ma il database non è ancora aggiornato.<br>Chiudi il programma e accedi di nuovo spuntando «Crea/Aggiorna Database».* | [Primo accesso](../introduzione/primo-accesso.md) | Archivi PostgreSQL: il programma usa un campo nuovo che il database non ha ancora, perché dopo l'installazione nessuno ha fatto l'accesso con **Crea/Aggiorna Database**. Il nome del campo è d'esempio. Può comparire all'accesso o in una maschera; dopo **OK**, all'accesso, il programma si chiude. | Rientra spuntando **Crea/Aggiorna Database** (si apre con **Cambia**): il database si aggiorna e il programma parte. |
 | *…<br><br>L'erogazione potrebbe essere avvenuta in parte: verificare la cassa automatica.* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Un reso o un prelievo non è stato erogato tutto. | Controlla quanto è uscito dalla macchina e dai il resto a mano. |
 | *…<br><br>Non e' stato erogato l'importo di Euro …* | [Cassa automatica Cashlogy](../moduli/casse-bilance/casse-automatiche/cashlogy.md) | Un **Prelievo** non è riuscito. | Controlla la macchina. |
 | *…<br><br>Se la cassa automatica ha erogato denaro, verificarlo prima di ripetere l'operazione.* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Il servizio non ha risposto durante un'erogazione. | Controlla la macchina prima di riprovare. |

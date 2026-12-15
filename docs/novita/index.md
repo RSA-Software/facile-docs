@@ -122,6 +122,15 @@ Nuovo** ne inserisce uno nuovo e **F4 - Modifica** apre quello della riga
 senza chiudere l'elenco. Lo stesso vale per i riquadri **Clienti** e
 **Fornitori** della pagina iniziale.
 
+**Campo nuovo e archivio non aggiornato: un messaggio che dice cosa fare.** Se il
+programma usa un campo aggiunto in questa versione e l'archivio non lo ha ancora,
+al posto dell'errore tecnico «Field ... not found» compare un avviso con il nome
+del campo. Sugli archivi PostgreSQL chiede di accedere di nuovo spuntando
+**[Crea/Aggiorna Database](../introduzione/primo-accesso.md#controlli-e-messaggi)**;
+sugli archivi c-tree di eseguire **[Aggiorna Catalogo Dati](../moduli/utility/manutenzione-archivi.md#controlli-e-messaggi)**
+con gli altri utenti fuori dal programma. L'errore tecnico resta nel registro
+degli errori per l'assistenza.
+
 **Righe delle griglie più alte.** Le griglie che avevano le righe più basse
 di quella standard ora la raggiungono, così il testo non resta schiacciato:
 gli elenchi di clienti e fornitori, per esempio, sono più leggibili.
