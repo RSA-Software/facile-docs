@@ -140,6 +140,10 @@ gli elenchi di clienti e fornitori, per esempio, sono più leggibili.
   ma non si riusciva a portarla sullo schermo. Ora, se la posizione salvata
   non è più raggiungibile, la finestra si apre al centro dello schermo
   principale; se era stata chiusa ridotta a icona, si riapre normale.
+- **Menu del tasto destro sui campi.** Le voci erano tradotte male («Taglio»,
+  «Ricevuto» al posto di Copia, «Pasta» al posto di Incolla, «Seleziona
+  Tutti»). Ora sono **Annulla**, **Taglia**, **Copia**, **Incolla**, **Elimina**
+  e **Seleziona tutto**, con accanto le scorciatoie da tastiera.
 - **Interrogazione Articolo su archivi PostgreSQL.** La finestra si apriva con
   l'errore «storico1 not found»: cercava i movimenti sul server c-tree anche
   quando l'archivio è su PostgreSQL. Ora usa l'archivio in uso; il server
