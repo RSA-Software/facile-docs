@@ -144,6 +144,12 @@ divisa in anno, trimestre, mese, settimana e giorno, e le misure quantità,
 importo, costo e il nuovo **margine** in euro. La domanda sull'anno resta
 la stessa: **Sì** l'anno corrente, **No** anche quello precedente.
 
+**[Vendita al banco: le foto riempiono i tasti articolo](../moduli/vendite/vendita-al-banco.md#la-maschera).**
+Nel POS touchscreen la foto dell'articolo occupa tutto il tasto, senza
+deformarsi, e la descrizione le sta sopra in bianco su una fascia sfumata, al
+massimo su due righe, come nella cassa di RistoFacile. Le immagini PNG con
+parti trasparenti lasciano vedere il colore del tasto.
+
 ### Correzioni
 
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**

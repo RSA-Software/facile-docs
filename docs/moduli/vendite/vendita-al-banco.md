@@ -76,6 +76,18 @@ Sono due schermate a tutto schermo, costruite per essere usate senza mouse.
 - a destra il **display a due righe**, il **TOTALE** e la griglia dello
   scontrino in corso, con sotto il **tastierino numerico**.
 
+Sui **tasti articolo**, se l'articolo ha un'immagine (scheda *Immagini*
+dell'[anagrafica articoli](../anagrafiche/anagrafica-articoli.md)), la foto
+riempie tutto il tasto senza deformarsi, ritagliata al centro, e la
+descrizione le sta sopra, in alto, in bianco su una fascia che sfuma dal nero;
+se è lunga va su due righe e finisce con i puntini. Se l'articolo ha colori
+propri per il POS, la fascia prende quei colori. Con **Nascondi Descrizione
+Testo** il tasto mostra solo la foto. Le immagini PNG con parti trasparenti
+lasciano vedere il colore del tasto; nelle altre diventa trasparente solo il
+**Colore Trasparenza** dell'articolo, quando è spuntato **Applica
+Trasparenza**. Gli articoli senza immagine mostrano la descrizione sul colore
+del tasto, come sempre.
+
 Alcuni tasti cambiano nome secondo la configurazione: *Funzioni* può diventare
 *Note*, *Stampa* può diventare *Agg.Cli.*, e così via.
 
