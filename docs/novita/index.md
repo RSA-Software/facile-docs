@@ -144,8 +144,6 @@ divisa in anno, trimestre, mese, settimana e giorno, e le misure quantità,
 importo, costo e il nuovo **margine** in euro. La domanda sull'anno resta
 la stessa: **Sì** l'anno corrente, **No** anche quello precedente.
 
-
-
 ### Correzioni
 
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**
