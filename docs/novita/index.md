@@ -144,6 +144,13 @@ divisa in anno, trimestre, mese, settimana e giorno, e le misure quantità,
 importo, costo e il nuovo **margine** in euro. La domanda sull'anno resta
 la stessa: **Sì** l'anno corrente, **No** anche quello precedente.
 
+**Solo CRM. Ore e date con i campi di Facile.** L'ora d'inizio e di fine
+nelle impostazioni del CRM, la durata quando si registra un'attività dal
+ticket e, nella scheda **Varie** del ticket, la data del preventivo e le
+date dei documenti di trasporto di ingresso e di uscita sono ora campi come
+quelli del resto del programma: sulle date il doppio clic apre il
+calendario. Gli orari delle impostazioni si scrivono in ore e minuti.
+
 ### Correzioni
 
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**
