@@ -126,6 +126,15 @@ senza chiudere l'elenco. Lo stesso vale per i riquadri **Clienti** e
 di quella standard ora la raggiungono, così il testo non resta schiacciato:
 gli elenchi di clienti e fornitori, per esempio, sono più leggibili.
 
+**[Analisi Multidimensionale in Excel](../moduli/analisi-dati/analisi-vendite.md#analizzare-le-vendite-in-excel).**
+**Menu ▸ Analisi Dati ▸ Analisi Multidimensionale** non apre più il cubo dentro
+Facile: esporta i movimenti di vendita in un file Excel, una riga per
+movimento, e lo apre. Il foglio è già una tabella di Excel, pronta per
+**Inserisci ▸ Tabella pivot**, con le stesse dimensioni di prima, la data
+divisa in anno, trimestre, mese, settimana e giorno, e le misure quantità,
+importo, costo e il nuovo **margine** in euro. La domanda sull'anno resta
+la stessa: **Sì** l'anno corrente, **No** anche quello precedente.
+
 ### Correzioni
 
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**

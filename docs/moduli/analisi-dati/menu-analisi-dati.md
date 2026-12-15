@@ -1,6 +1,6 @@
 ---
 title: Analisi Dati
-description: Il menu Analisi Dati di Facile Evolution — analisi del venduto per ogni chiave, incroci cliente/agente, cubo multidimensionale, lotti, grafici pluriennali e report su misura.
+description: Il menu Analisi Dati di Facile Evolution — analisi del venduto per ogni chiave, incroci cliente/agente, analisi multidimensionale in Excel, lotti, grafici pluriennali e report su misura.
 ---
 
 # Analisi Dati
@@ -30,7 +30,7 @@ Non produce documenti né tocca gli archivi: legge e basta.
 ## Come sta andando
 
 - [Analisi delle vendite](analisi-vendite.md) — vendite di un periodo,
-  confronto fra depositi e fra periodi, analisi multidimensionale a cubo,
+  confronto fra depositi e fra periodi, analisi multidimensionale in Excel,
   analisi degli scontrini.
 - [Grafici pluriennali e report personalizzati](grafici-e-report.md) — fino a
   dieci annate a confronto, e le stampe su misura.
@@ -62,7 +62,7 @@ Non produce documenti né tocca gli archivi: legge e basta.
 
 !!! note "Le analisi pluriennali leggono lo storico"
 
-    Il cubo multidimensionale — quando non si limita all'anno corrente — e i
+    L'analisi multidimensionale — quando non si limita all'anno corrente — e i
     grafici pluriennali attingono allo **storico dei movimenti**, che va
     alimentato da
     [Utility ▸ Aggiungi Movimenti dell' Anno allo Storico](../utility/manutenzione-archivi.md).
