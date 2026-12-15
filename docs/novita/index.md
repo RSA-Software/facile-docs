@@ -173,6 +173,14 @@ la stessa: **Sì** l'anno corrente, **No** anche quello precedente.
   funzione tolta da anni. Ora dice che il pulsante allega documenti alla
   registrazione e apre quelli già allegati. Vedi [Registrazione di prima nota](../moduli/contabilita/registrazione-prima-nota.md#pulsanti-e-comandi).
 
+### Voci tolte
+
+**Tastiera virtuale.** In **[Impostazioni postazione](../moduli/utility/impostazioni-postazione.md)**
+non c'è più **Abilita Tastiera Virtuale**: la tastiera a video di Facile non
+si apre più, né con il doppio clic sulle maschere, né con il tasto ++f24++, né
+con il clic su **FACILE POS** nella [vendita al banco](../moduli/vendite/vendita-al-banco.md).
+Sui monitor senza tastiera si usa la tastiera a sfioramento di Windows.
+
 ## Versione 2026 B12.00
 
 In preparazione.

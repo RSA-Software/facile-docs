@@ -98,7 +98,6 @@ Sono caselle da attivare o disattivare. Le principali:
 | **Stampa Prezzo Scontato su Etichette** | Sulle etichette compare il prezzo già scontato. |
 | **Utilizza Server SQL ove Possibile** | Fa passare dal server SQL le operazioni che lo consentono. |
 | **Abilita Modalità TouchScreen** | Interfaccia a sfioramento per la [vendita al banco](../vendite/vendita-al-banco.md). |
-| **Abilita Tastiera Virtuale** | Mostra la tastiera a video. |
 | **Cerca prima codice a barre e poi articolo** | Inverte l'ordine di ricerca. |
 | **Blocca Emissione …** | Undici caselle che impediscono di emettere, dalla vendita, un certo tipo di documento: **Fatture**, **Fatture Acc.**, **Fatture Ric. Fiscali**, **D.D.T.**, **Bolle**, **Buoni Consegna**, **Ricevute Fiscali**, **Ordini**, **Preventivi**, **Note Credito**, **Fatture Pro Forma**. |
 
@@ -217,8 +216,8 @@ fatturazione all'ufficio.
 
 ### Passare alla vendita a sfioramento
 
-Attiva **Abilita Modalità TouchScreen** e, se il monitor non ha tastiera,
-**Abilita Tastiera Virtuale**.
+Attiva **Abilita Modalità TouchScreen**. Se il monitor non ha tastiera, usa
+la tastiera a sfioramento di Windows.
 
 ## Controlli e messaggi
 
