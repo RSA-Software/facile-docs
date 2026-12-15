@@ -199,7 +199,6 @@ si esce subito.
 | **Calcolatrice** | ++f12++ | Apre la calcolatrice di Windows. |
 | **Campo successivo** | ++enter++ | Sposta il cursore sul campo seguente. |
 | **Chiusura** | ++esc++ | Chiude la finestra. |
-| **Tastiera a video** | ++f24++ | Sulle postazioni touch, mostra e nasconde la tastiera a schermo. |
 
 !!! tip "Il doppio clic vale quanto F10"
 
