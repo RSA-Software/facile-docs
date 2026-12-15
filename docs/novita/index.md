@@ -151,6 +151,12 @@ date dei documenti di trasporto di ingresso e di uscita sono ora campi come
 quelli del resto del programma: sulle date il doppio clic apre il
 calendario. Gli orari delle impostazioni si scrivono in ore e minuti.
 
+**Solo CRM. Caselle di controllo come in Facile.** Le caselle delle
+impostazioni del CRM, quella **Attivo** dei ruoli e quelle della scheda
+**Varie** del ticket (preventivo chiesto e inviato, in garanzia, in contratto
+di assistenza, richiesta uscita del personale, in contratto all-in) hanno lo
+stesso aspetto e lo stesso comportamento di quelle del resto del programma.
+
 ### Correzioni
 
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**
