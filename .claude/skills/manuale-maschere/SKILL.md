@@ -93,6 +93,18 @@ Regole di scrittura:
 5. Inserire il riferimento allo screenshot come
    `assets/img/<modulo>/<slug-maschera>.png` anche se l'immagine non esiste
    ancora: verrà aggiunta a mano.
+6. **Scrivere la voce delle Novità nella stessa sessione.** Ogni modifica che
+   l'utente vede (funzione nuova, comportamento cambiato, correzione, campo o
+   comando tolto) va aggiunta a `docs/novita/index.md`, nella sezione della
+   versione in preparazione (la prima in alto, `## Versione AAAA Bnn.nn`), sotto
+   **Nuove funzioni**, **Miglioramenti**, **Correzioni** o **Voci tolte**, con
+   il link alla pagina e all'ancora appena scritte. Se la sezione della
+   versione in preparazione non c'è ancora, la si apre. Aggiornare solo la
+   pagina della maschera non basta: alla chiusura della B12 mancavano tre
+   lavori interi (provvigioni per sconto, cliente precedente, regime RF21),
+   perché nessuna sessione aveva scritto la loro voce. Alla chiusura di una
+   versione si confrontano comunque i commit fra i due tag con le voci, ma
+   deve restare un controllo, non la stesura.
 
 ### 5. Controllare
 

@@ -168,7 +168,13 @@ sapere se è stato emesso da questa stessa cassa.
 
 - **La fattura da cassa.** Il registratore G100 non la emette con questo
   collegamento: la fattura si fa da Facile.
-- **Versamenti e prelievi di cassa**, come con `MICRELEC`.
+
+I **versamenti e prelievi di cassa** arrivano al registratore, che li stampa,
+come con `MICRELEC`. Se l'operazione resta aperta sulla cassa compare
+*«Il prelievo e' rimasto aperto sulla cassa: chiuderlo dalla tastiera e
+controllare sul giornale se e' uscito, prima di riprovare»* (o lo stesso
+messaggio per il versamento): chiudila dalla tastiera del registratore e
+controlla sul giornale prima di ripetere l'operazione.
 
 ## Le forme di pagamento
 

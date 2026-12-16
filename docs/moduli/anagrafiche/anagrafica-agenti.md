@@ -247,8 +247,8 @@ vuoto la voce **Modifica** non apre nulla e non dà alcun messaggio.
 
 !!! info "Quale delle quindici percentuali viene usata"
 
-    Le quindici percentuali servono **solo a due** dei cinque modi. Negli
-    altri tre il programma non le guarda nemmeno.
+    Le quindici percentuali servono **solo a due** dei sei modi. Negli
+    altri quattro il programma non le guarda nemmeno.
 
     | Calcolo Provvigione Da | Da dove prende la percentuale |
     |---|---|
@@ -264,10 +264,11 @@ vuoto la voce **Modifica** non apre nulla e non dà alcun messaggio.
     quell'intervallo, la riga resta **senza provvigione**: non viene applicato
     nessun valore di ripiego.
 
-!!! warning "Il capo area guadagna solo nel modo LISTINO"
+!!! warning "Il capo area guadagna solo con LISTINO e TABELLA PROVVIGIONI"
 
     La provvigione del capo area viene calcolata **soltanto** quando l'agente
-    è impostato su **LISTINO**, e viene presa anch'essa dal listino.
+    è impostato su **LISTINO**, e allora viene presa dal listino, oppure su
+    **TABELLA PROVVIGIONI**, e allora la dà la tabella dell'articolo.
 
     Con gli altri quattro modi la quota del capo area risulta **zero**, anche
     se l'agente ha un capo area assegnato.
