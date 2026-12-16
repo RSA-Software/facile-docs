@@ -68,10 +68,10 @@ L'elenco si stampa con **Menu ▸ Oreficerie ▸ Stampa Valenze di Lavorazione**
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra la valenza. In inserimento la maschera si svuota per la successiva. |
-| **F3 - Prec.** | ++f3++ | Passa alla valenza precedente. |
-| **F4 - Succ.** | ++f4++ | Passa alla valenza successiva. |
+| **F3 - Prec.** | ++f3++ | Passa alla valenza precedente. Sulla prima la maschera resta dove si trova. |
+| **F4 - Succ.** | ++f4++ | Passa alla valenza successiva. Sull'ultima la maschera resta dove si trova. |
 | **F5 - Cerca** | ++f5++ | Apre l'elenco delle valenze. |
-| **F6 - Elimina** | ++f6++ | Cancella la valenza, previa conferma. |
+| **F6 - Elimina** | ++f6++ | Cancella la valenza, previa conferma, e passa alla successiva (alla precedente, se era l'ultima). Se non ne resta nessuna la maschera si chiude. |
 | **Ricarica** | | Rilegge la valenza dall'archivio, abbandonando le modifiche non salvate. |
 
 Valgono inoltre:
@@ -97,6 +97,16 @@ Valgono inoltre:
 2. Premi **F5 - Cerca** e scegli la valenza dall'elenco, oppure scorri con
    **F3 - Prec.** e **F4 - Succ.**.
 3. Correggi i campi e premi **F2 - Salva**.
+
+### Scorrere le valenze
+
+In **Modifica Valenze di Lavorazione** la maschera si apre sulla valenza con
+il codice più alto, e **F3 - Prec.** e **F4 - Succ.** scorrono in ordine di
+codice. Dopo **F5 - Cerca** seguono invece l'ordine dell'elenco, che parte per
+descrizione.
+
+Agli estremi la maschera non si chiude: sulla prima valenza **F3 - Prec.**, e
+sull'ultima **F4 - Succ.**, lasciano in vista quella che c'è.
 
 ## Controlli e messaggi
 

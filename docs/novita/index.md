@@ -228,6 +228,70 @@ primi.
   resta sul record in vista. Anche dopo l'eliminazione dell'ultimo record la
   maschera passa al precedente, e si chiude solo se non ne resta nessuno.
   Vedi [Le tabelle](../moduli/versioni/energy/tabelle.md#scorrere-le-schede).
+- **Oreficerie su PostgreSQL.** **Solo Oreficerie.** Con il database
+  PostgreSQL, l'accesso con **Crea/Aggiorna** si fermava con un errore SQL alla
+  creazione dell'archivio dei carichi di oro usato, e la versione Oreficerie non
+  si poteva usare. Ora l'archivio si crea. Nello stesso archivio il luogo di
+  nascita del cedente sarebbe stato sostituito dalla sua provincia: ora si
+  registra come è stato scritto.
+- **Oreficerie: carico di oro usato (vecchio).** **Solo Oreficerie.** In
+  **Oreficerie ▸ Modifica Carico Oro Usato (Vecchio)**, l'eliminazione di un
+  carico lasciava in magazzino il movimento che il carico aveva generato, e la
+  modifica del peso o del prezzo toglieva il movimento senza rifarlo. Ora il
+  movimento segue sempre il carico. Su PostgreSQL, inoltre, la stampa del buono
+  di consegna includeva anche i buoni degli anni precedenti con lo stesso
+  numero: ora stampa solo quello dell'anno.
+- **Oreficerie: scorrimento delle valenze.** **Solo Oreficerie.** In
+  **Oreficerie ▸ Modifica Valenze di Lavorazione** la maschera si apriva
+  sull'ultimo codice ma **F3 - Prec.** e **F4 - Succ.** scorrevano in ordine di
+  descrizione, saltando da una valenza all'altra. Ora scorrono in ordine di
+  codice. Vedi [Valenze di lavorazione](../moduli/versioni/oreficerie-valenze.md#scorrere-le-valenze).
+- **Articoli: F4 - Succ. negli ordinamenti per statistica, marca, fornitore
+  abituale e peso.** Nella scheda articolo e nella consultazione, dopo aver
+  scelto nell'elenco uno di questi ordinamenti, **F4 - Succ.** non andava oltre
+  gli articoli con lo stesso valore. Ora passa al valore successivo. Il peso
+  vale solo per la versione Oreficerie. Vedi [Anagrafica articoli](../moduli/anagrafiche/anagrafica-articoli.md#pulsanti-e-comandi).
+- **Oreficerie: articolo dell'oro usato nelle impostazioni.** **Solo
+  Oreficerie.** Il carico di oro usato (vecchio) registra il movimento di
+  magazzino su un articolo indicato nelle impostazioni della ditta, ma quel campo
+  non compariva in nessuna maschera, e su una ditta nuova il carico non si
+  salvava (*Il codice dell' articolo non è valido o disponibile.*). Ora si
+  imposta in **Archivi ▸ Ditte ▸ Modifica**, scheda **Parametri Magazzino**,
+  campo **Articolo Oro Usato**. Vedi [Ditte](../moduli/anagrafiche/ditte.md#scheda-parametri-magazzino).
+- **Oreficerie: totali del carico oro.** **Solo Oreficerie.** In **Carico Oro
+  Nuovo** e **Carico Argento**, dopo il salvataggio o **F3 - Azzera** la griglia
+  si svuotava ma **PesoTot.** e **TOTALE** restavano quelli del carico
+  precedente. Ora tornano a zero.
+- **Oreficerie: stampa delle valenze.** **Solo Oreficerie.** **Stampa Valenze
+  di Lavorazione** mostrava l'importo sotto l'intestazione *Descrizione*, e la
+  descrizione non c'era. Ora stampa codice, descrizione e importo. Vedi
+  [Valenze di lavorazione](../moduli/versioni/oreficerie-valenze.md).
+- **Elenco articoli su PostgreSQL.** Quando qualche articolo aveva un codice
+  nelle tabelle libere, l'elenco degli articoli mostrava righe doppie. Scrivendo
+  un codice la riga evidenziata non era quella dell'articolo cercato, **F4 -
+  Modifica** apriva un altro articolo e gli ultimi articoli in ordine non
+  comparivano. Ora ogni articolo compare una volta, e le colonne delle tabelle
+  libere mostrano la descrizione giusta. Vedi [Cerca articoli](../moduli/anagrafiche/cerca-articoli.md).
+- **Elenco delle categorie merceologiche.** La colonna **Abbr.** mostrava
+  *0,00* invece dell'abbreviativo. Vedi [Categorie merceologiche](../moduli/magazzino/categorie-merceologiche.md).
+- **Importazione dei listini fornitori.** In
+  [Gestione listini fornitori](../moduli/listini-fornitori/gestione-listini-fornitori.md),
+  **F8 - Importa** creava di nuovo, a ogni importazione, i marchi, i gruppi e i
+  sottogruppi del foglio già presenti in archivio. Ora li ritrova e li riusa.
+- **Documenti dell'articolo con un fornitore.** Nelle schede della scheda
+  articolo che elencano i documenti, le righe intestate a un fornitore non
+  mostravano il suo nome. Ora lo mostrano.
+- **Riordino articoli: ordini in file Sisa, Moderna, Ingross Levante e Gisa.**
+  Il file dell'ordine non prendeva il codice dell'articolo dal listino del
+  fornitore né il codice a barre. Ora li prende.
+- **Emissione Note di Credito Concessionari.** Le righe dei documenti di
+  partenza non venivano lette. Ora la nota riporta le righe.
+- **Ortofrutta: inserimento della partita in un ordine.** **Solo Ortofrutta.**
+  Il controllo che l'articolo fosse presente nella partita non funzionava, e
+  compariva sempre *L'articolo non è presente nella partita indicata!*. Ora
+  il controllo guarda i movimenti della partita.
+- **Esportazione delle fatture con data di inizio.** L'esportazione si fermava
+  con un errore SQL. Ora estrae le fatture modificate nel periodo.
 
 ### Voci tolte
 
