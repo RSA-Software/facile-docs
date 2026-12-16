@@ -160,6 +160,7 @@ parte sono i riferimenti fissi:
 | **Max Righe su Carico** | | Quante righe può avere al massimo un [carico merci](../magazzino/carico-merci.md). | numero |
 | **Quotazione Attuale** | | La quotazione corrente, per chi lavora a quotazione. | importo |
 | **% Incidenza Costi Fissi** | | La percentuale di costi fissi da caricare sul costo. | percentuale |
+| **Articolo Oro Usato** | | **Solo Oreficerie.** L'articolo su cui il [carico di oro usato (vecchio)](../versioni/index.md) registra il movimento di magazzino. Accanto compare la sua descrizione. Senza questo articolo il carico non si salva. | codice articolo |
 
 La seconda parte è il gruppo **C A U S A L I**: per ciascuna operazione
 automatica si indica quale [causale di magazzino](../magazzino/causali-magazzino.md)
@@ -588,6 +589,7 @@ articoli classificati secondo un significato che non c'è più.
 | *Se il mittente è un numero di telefono, deve iniziare con il prefisso internazionale (es. +39 Italia)* | Il mittente SMS è un numero senza prefisso. | Aggiungi `+39`. |
 | *La lunghezza massima del mittente è di 16 caratteri* / *…di 11 caratteri* | Il mittente SMS è troppo lungo: 16 se numerico, 11 se alfanumerico. | Accorcialo. |
 | *Controllare Totali RIBA!* / *Controllare Totali TRATTE!* / *Controllare Totali SPESE!* | Gli scaglioni dei bolli non quadrano. | Rivedi gli importi nella scheda **Bolli - Spese**. |
+| *Il codice dell' articolo non è valido o disponibile.* | Nel campo **Articolo Oro Usato** (solo Oreficerie) c'è un codice che non corrisponde a nessun articolo. Il campo si svuota. | Scrivi il codice di un articolo esistente. |
 | *Per completare la configurazione accedi alla Ditta appena creata !* | La ditta nuova è stata creata. | Fai **Cambio Ditta** sulla nuova azienda e completa le tabelle di base. |
 
 ## Note
