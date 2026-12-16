@@ -379,7 +379,9 @@ sollecito in PDF per posta certificata, all'indirizzo PEC del cliente, dalla
 casella PEC della ditta. La casella si imposta nella nuova sezione **P E C**
 della scheda **Comunicazioni** della [ditta](../moduli/anagrafiche/ditte.md), e
 il comando è attivo solo per gli utenti con il permesso **Può inviare PEC**
-([Utenti](../moduli/anagrafiche/utenti.md)). La griglia mostra la colonna
+([Utenti](../moduli/anagrafiche/utenti.md)): dopo l'aggiornamento il permesso
+è spento per tutti, amministratori compresi, e va attivato a mano; chi lo
+riceve mentre lavora deve uscire da Facile e rientrare. La griglia mostra la colonna
 **PEC** e la colonna **Ultimo invio**, con data e mezzo dell'ultimo estratto
 conto arrivato; prima di mandare di nuovo a chi l'ha già ricevuto in giornata
 il programma lo chiede. Il comando **Invii** elenca gli invii fatti al
