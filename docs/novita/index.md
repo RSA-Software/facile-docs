@@ -239,8 +239,6 @@ Sui monitor senza tastiera si usa la tastiera a sfioramento di Windows.
 
 ## Versione 2026 B12.00
 
-In preparazione.
-
 ### Nuove funzioni
 
 **[Una fattura su più milestone o SAL della commessa](../moduli/contabilita/avanzamento.md#dividere-una-fattura-fra-piu-milestone-o-sal).**
@@ -464,6 +462,156 @@ Il connettore WooCommerce ha tre operazioni nuove:
   porta sul negozio a *completato* gli ordini evasi, con il numero di
   spedizione, e ad *annullato* quelli annullati.
 
+**[Provvigioni per sconto](../moduli/magazzino/provvigioni-per-sconto.md).**
+La voce nuova **Archivi ▸ Magazzino ▸ Provvigioni per sconto** crea le
+tabelle provvigioni: fino a dieci fasce di sconto, ognuna con la provvigione
+dell'agente e quella del capo area. Più sconto fa l'agente, meno provvigione
+prende. La tabella si assegna all'articolo, nel campo **Tabella provvigioni**
+della scheda *Contatori*, e vale per gli agenti che in **Calcolo Provvigione
+Da** hanno la voce nuova **TABELLA PROVVIGIONI**.
+
+- **Sulla riga:** Facile guarda lo sconto effettivo e mette le due
+  percentuali, che non si scrivono più a mano. Lo sconto effettivo comprende
+  gli sconti in cascata, lo sconto merce, lo sconto a valore e quello di
+  testata. Oltre l'ultima fascia la provvigione è zero.
+- **Articoli senza tabella:** prendono le percentuali di riserva scritte
+  sull'agente, **% Senza tabella** e **% Capo area senza tabella**.
+- **All'emissione:** le percentuali si fermano. Una tabella cambiata dopo non
+  tocca i documenti già emessi, finché non si cambia lo sconto della riga.
+- **Cambio d'agente:** le percentuali della tabella si tolgono e la
+  provvigione resta solo al nuovo agente.
+- **Attribuzioni:** l'*Attribuzione automatica provvigioni mancanti* non dà
+  mai a questi agenti la provvigione del listino; se trova righe a zero che la
+  tabella coprirebbe, chiede se attribuirle. L'*Attribuzione provvigioni per
+  cliente* lascia fuori i loro documenti.
+
+Nell'[anagrafica dell'agente](../moduli/anagrafiche/anagrafica-agenti.md#scheda-generale)
+il riquadro delle quindici percentuali ora si chiama **% SCAGLIONI
+PROVVIGIONI**, per non confonderlo con la voce nuova. Verso i punti vendita le
+tabelle partono prima degli articoli che le usano. Le stesse funzioni ci sono
+in Facile Next, anche nella vendita al banco.
+
+**[Il cliente che ha cambiato partita IVA](../moduli/anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva).**
+Nella scheda *Totali* del cliente il campo nuovo **Cliente Precedente** collega
+la nuova anagrafica a quella vecchia. Lo imposta solo un amministratore, e i
+collegamenti si concatenano all'indietro. Da quel momento scaduto, note e fido
+seguono tutta la catena:
+
+- le [partite scadute](../moduli/vendite/vendita-al-banco.md#le-partite-scadute)
+  mostrano le scadenze di ogni cliente della catena con il suo **Subtotale**,
+  e il **TOTALE** in fondo; le note dei precedenti seguono quelle del cliente
+  scelto;
+- il controllo del fido conta anche quello che i precedenti devono ancora
+  pagare, e lo dice con *«L'esposizione comprende i clienti precedenti.»*;
+- scegliendo il cliente vecchio nella **Vendita** al banco o in un documento
+  nuovo compare *«Il cliente è stato sostituito dal cliente … - ….»*;
+- un cliente indicato come precedente di un altro non si può eliminare, e il
+  collegamento arriva anche con le ricezioni che portano i clienti.
+
+**Controlla Scad.**, nella scheda *Parametri Magazzino* della
+[ditta](../moduli/anagrafiche/ditte.md#scheda-parametri-magazzino), ha ora tre
+voci: `NO`, `BANCO` (il vecchio `SI`) e `BANCO+DOC.`. Con `BANCO+DOC.` le
+partite scadute si aprono, in sola consultazione, anche quando scegli il
+cliente in un [documento di vendita](../moduli/vendite/documento-di-vendita.md#quando-si-indica-il-cliente)
+nuovo. La finestra delle partite scadute è più larga: note a sinistra,
+scadenze a destra, ragioni sociali per intero. Le stesse funzioni ci sono in
+Facile Next.
+
+**[Contropartita abituale del fornitore](../moduli/anagrafiche/anagrafica-fornitori.md#impostare-la-contropartita-abituale).**
+Nella scheda *Impostazioni* del fornitore il campo nuovo **Contropartita
+abituale** (mastro, conto e sottoconto) indica il conto di costo delle sue
+fatture, per esempio *Energia elettrica* o *Cancelleria*. Quando una fattura
+del fornitore si contabilizza, dalle fatture elettroniche passive, dal
+**Controllo Merci in Entrata** o dal **Carico Merci**, le righe di costo della
+causale prendono quel conto: basta così una sola causale di acquisto per tutti
+i fornitori. Se la causale ha le righe di costo su conti diversi compare
+*«Contropartita abituale del fornitore non applicata: la causale contabile non
+ha righe sul totale imponibile, oppure le ha su conti diversi.»* e restano i
+conti della causale. Un sottoconto usato come contropartita non si può
+cancellare. Il campo c'è anche in Facile Next.
+
+**[Esiti delle fatture elettroniche da qualsiasi computer](../moduli/vendite/fatture-elettroniche-attive.md#aggiornare-gli-esiti).**
+Il **Cruscotto Fatture Elettroniche** scarica gli esiti da solo all'apertura,
+con una barra di avanzamento e il pulsante **Interrompi**; **F2 -
+Sincronizza** li riscarica quando si vuole. Basta che sull'utente sia acceso
+**Abilita download Stati Fatture Attive**: non serve più un computer abilitato
+sulla ditta.
+
+- **Da dove arrivano:** oltre che dall'FTP, gli stati arrivano anche dal web
+  service di Digithera, per le fatture inviate via FTP e con le API, per le
+  autofatture e per le integrazioni.
+- **Linea che cade:** Facile ritenta da solo, e alla sincronizzazione
+  successiva riprende da dove era arrivato senza rifare i file già scaricati.
+- **Stato della fattura:** è quello dell'ultimo invio e dell'esito più
+  significativo; un secondo invio scartato come duplicato non cancella la
+  consegna del primo.
+- **Controllo annuale:** la prima volta in un anno, su ogni computer, Facile
+  propone un controllo che riabbina le notifiche alle fatture. Prima di
+  cominciare chiede *«Vuoi eseguire adesso il controllo degli esiti del …?»*,
+  con **Esegui adesso**, **Più tardi** e **Non eseguire e non chiedere più**.
+
+In Facile Next il cruscotto e le fatture elettroniche passive hanno il
+pulsante **Sincronizza**, che fa lo stesso lavoro.
+
+**[Il cruscotto delle fatture elettroniche rinnovato](../moduli/vendite/fatture-elettroniche-attive.md#la-maschera).**
+Il cruscotto mostra insieme fatture e autofatture.
+
+- **Colonne nuove:** **Tipo**, il tipo documento della fattura elettronica
+  (TD01, TD04, TD17…), e **Intestatario**, che per le autofatture è il
+  fornitore.
+- **Filtri:** **Tipo Doc.** sceglie fra `TUTTE`, `FATTURE`, `AUTOFATTURE` e
+  `INTEGRAZIONI`. **Filtra** ha una voce per ogni stato, con i nomi della
+  legenda, più `DA CONTROLLARE` per scarti, rifiuti, mancate consegne e
+  impossibilità di recapito.
+- **Icone:** una busta con un tondo colorato, azzurro in viaggio, verde
+  arrivata, giallo da guardare, rosso respinta, grigio in attesa. Lo stato che
+  prima era *Firmata* ora si chiama *Inviata allo SdI*, e la conservazione
+  *Inviata in conservazione*.
+- **Esiti:** nella griglia ogni riga dice a parole cosa è successo, per
+  esempio *Consegnata al cliente*. Il doppio clic o **F8 - Visualizza Esito**
+  apre il file dell'esito, **F7 - Salva Esito** lo salva. Gli stessi comandi
+  ci sono nella finestra **Controlla Esiti** del documento, anche per le
+  autofatture.
+
+In Facile Next il cruscotto ha le stesse colonne, gli stessi filtri e le
+stesse icone, con **Visualizza Esito** e **Salva Esito**; l'esito si legge in
+una finestra della pagina, la stessa delle ricevute RENTRI. Anche l'XML delle
+autofatture si può esportare.
+
+**[I controlli del Sistema di Interscambio prima dell'invio](../moduli/vendite/fatture-elettroniche-attive.md#note).**
+Generando il file della fattura, Facile rifà gli stessi controlli che il
+Sistema di Interscambio applica alla ricezione, con le stesse tolleranze:
+struttura del file, natura e aliquota IVA, riepiloghi, calcoli di righe,
+imponibile e imposta, date, ritenuta, scissione dei pagamenti, codice
+destinatario, autofatture e integrazioni. Se un controllo non passa compare
+*«Il Sistema di Interscambio scarterebbe questa fattura: …»*, con quello che
+non va e il codice del controllo. Con **No** si corregge il documento, con
+**Sì** il file viene salvato ma la fattura non parte. Così uno scarto si
+scopre subito, non il giorno dopo. Restano al Sistema di Interscambio solo i
+controlli sulle sue banche dati, come l'esistenza della partita IVA. Gli
+stessi controlli valgono quando la fattura si genera da Facile Next.
+
+**[Registratori Edit con il protocollo nativo (versione beta)](../moduli/casse-bilance/registratori/index.md#i-modelli-in-elenco).**
+In **Stampante Fiscale** c'è la voce nuova `EDIT E.D.It NATIVO (9600,N,8,1)`,
+per i registratori Edit collegati in seriale con il loro protocollo E.D.It. Il
+registratore risponde a ogni comando: un comando rifiutato si ferma con il
+messaggio della cassa, e uno scontrino interrotto viene annullato sul
+registratore. Facile legge dalla macchina matricola, numero dello scontrino e
+azzeramento, e li registra sullo scontrino. Vanno al registratore anche resi,
+annulli, versamenti e prelievi, il codice fiscale e il codice lotteria. Va
+provato sulla cassa del cliente prima di usarlo tutti i giorni.
+
+**[Cassa automatica Cashmatic attraverso il FacileWebApiService](../moduli/casse-bilance/casse-automatiche/index.md#i-modelli-in-elenco).**
+In **Cassa Automatica** c'è la voce nuova `CASHMATIC API`, per la Cashmatic
+SelfPay pilotata dal FacileWebApiService, come la
+[PagAmico](../moduli/casse-bilance/casse-automatiche/pagamico.md): Facile non
+parla con la macchina, chiede al servizio incassi, erogazioni e prelievi. Si
+usa come la PagAmico, dal **Pos Touchscreen**, con ++f6++ **Rendiresto** in
+vendita e da **Funzioni ▸ Cassa Automatica**. La macchina si dichiara nella
+configurazione del servizio; in `cfg\cashmatic.ini` la chiave `id_cassa` dice
+quale usare (`0` è la predefinita). La voce `CASHMATIC`, che scambia file con
+il programma della Cashmatic, resta com'era.
+
 ### Miglioramenti
 
 - **[Vendite in trasfert fuori dal Flusso MOV](../moduli/vendite/flusso-mov.md#cosa-entra-nel-file).**
@@ -541,6 +689,102 @@ Il connettore WooCommerce ha tre operazioni nuove:
 - **[Shopify: collezioni già sul negozio](../moduli/ecommerce/shopify/prodotti-e-immagini.md#le-collezioni).**
   Prima di creare una collezione, Facile cerca sul negozio quella con lo stesso
   titolo e la collega, invece di farne una seconda.
+
+- **[Regime fiscale RF21 e descrizioni del formato 1.5](../moduli/anagrafiche/ditte.md#scheda-generale).**
+  Nel **Regime Fiscale** di ditta, clienti e fornitori c'è la voce nuova
+  `REGIME FORFETARIO DEL TERZO SETTORE`, che il Sistema di Interscambio accetta
+  dall'11/01/2027: prima di quella data la fattura non si genera e compare
+  *«Regime Fiscale RF21 impostato su Ditta: il Sistema di Interscambio lo
+  accetta solo dall'11/01/2027. …»*. Tutte le voci riportano gli articoli di
+  legge del formato 1.5, con il riferimento precedente fra parentesi. Anche
+  in Facile Next.
+- **[Caratteri ammessi nella fattura elettronica](../moduli/vendite/fatture-elettroniche-attive.md#note).**
+  Il controllo dei caratteri segue il tracciato su tutti i campi di testo:
+  codici e numeri (CUP, CIG, numero d'ordine, contratto, DDT, REA, telefono,
+  unità di misura) solo con caratteri semplici, il testo libero anche con le
+  lettere accentate. Un `N° 12` viene scritto `N. 12` senza segnalazioni; le
+  virgolette curve, i trattini lunghi e gli altri caratteri di un incolla da
+  Word diventano quelli semplici, e i caratteri invisibili si tolgono. Gli
+  altri casi danno *«… contiene un carattere non valido (…) alla posizione
+  …»* con il nome del campo da correggere.
+- **[Avviso prima di rimandare una fattura già inviata](../moduli/vendite/fatture-elettroniche-attive.md#rimandare-una-fattura-gia-inviata).**
+  Se la fattura ha già un esito compare *«La fattura risulta già consegnata:
+  un nuovo invio sarà scartato come duplicato. …»*; se è partita ma l'esito
+  non è arrivato, *«La fattura è già stata inviata e l'esito non è ancora
+  arrivato: …»*. L'avviso non blocca: **Annulla** rinuncia, **OK** manda lo
+  stesso. Non compare nell'invio massivo. Lo stesso avviso c'è in Facile Next.
+- **[Fatture elettroniche passive da qualsiasi computer](../moduli/contabilita/fatture-elettroniche-passive.md#note).**
+  All'apertura della maschera le fatture nuove si scaricano da sole, con la
+  barra di avanzamento e **Interrompi**; basta il permesso **Abilita download
+  Fatture Passive** sull'utente. Se la linea cade lo scarico riprende alla
+  volta dopo senza rifare i file già presi, e un file già in archivio non
+  consuma credito. Se il credito finisce a metà, il riepilogo lo dice con
+  *«Credito esaurito: le fatture passive non sono state scaricate.»*
+- **[La richiesta di licenza si stampa](../moduli/utility/gestione-licenza.md#richiedere-la-licenza).**
+  Nella finestra **Licenza** di un PC ancora senza licenza, **Richiedi
+  licenza...** apre il modulo con i dati della ditta da comunicare a R.S.A.
+  Ragione sociale, partita IVA, email e telefono sono obbligatori, e il
+  programma ne controlla la forma. **F7 - Stampa** prepara il foglio, da
+  stampare o salvare in PDF; se l'archivio è già configurato i dati sono già
+  compilati.
+- **[Scadenziario clienti: filtro per gruppo aziende](../moduli/scadenze/stampe-scadenze.md#stampare-le-scadenze-di-un-gruppo-di-aziende).**
+  La stampa, i solleciti e la sintesi dello scadenziario clienti hanno il
+  campo **Gruppo Azi.**, con **Escludi** accanto. Con il raggruppamento
+  `TIPO PAGAMENTO`, i filtri su categoria economica e zona davano *«Nome di
+  campo sconosciuto»*: ora funzionano. Anche in Facile Next.
+- **[Stampe magazzino clienti: filtro per canale di vendita](../moduli/magazzino/stampe-magazzino-clienti.md#campi).**
+  Il campo **Canale** restringe le stampe ai clienti di un canale di vendita,
+  quello che il cliente ha oggi in anagrafica. C'è in tutte le stampe del
+  sottomenu tranne il giornale dei prodotti fiscali, anche nel **Confronto
+  Vendite - Sostituzioni** e nella **Sintesi Movimenti per Articolo con
+  Dettaglio Promozioni**. Anche in Facile Next.
+- **[Logo dei documenti per archivio](../moduli/anagrafiche/utenti.md#note).**
+  Facile cerca il logo della ditta prima nella sottocartella di `template`
+  con il nome dell'archivio, per esempio `template\ROSSI\dit00001.bmp`; se lì
+  non c'è, usa quello in `template` come prima. Serve quando sulla stessa
+  installazione più aziende, ognuna col suo archivio, hanno ditte con lo
+  stesso codice. Vale anche per le stampe di Facile Next.
+- **[Prelievo e versamento con i registratori Micrelec](../moduli/casse-bilance/registratori/micrelec.md).**
+  Con `MICRELEC G100` e `MICRELEC` il prelievo e il versamento di cassa
+  arrivano al registratore, che li stampa. Prima restavano solo in Facile.
+- **Ethos: esportazioni più veloci.** L'esportazione dell'anagrafica GDS e
+  quella delle vendite leggono l'archivio in un quarto del tempo di prima: 2
+  minuti e mezzo invece di quasi 10 per 17.000 righe di anagrafica.
+- **Facile Next: ricerche, date e schede.**
+  - Nella fascia blu delle ricerche, accanto a **Cerca**, ci sono
+    **Aggiungi**, **Scheda**, **Modifica**, **Seleziona** e **Annulla**:
+    **Aggiungi** crea un record nuovo senza lasciare la ricerca, **Scheda**
+    mostra in sola lettura le linguette della riga scelta, **Modifica** la
+    apre. La ricerca degli articoli ha i filtri del programma per Windows:
+    deposito, **Solo Articoli con Esistenza Positiva**, **Includi Fuori
+    Assortimento** e classificazione.
+  - Le date si scrivono con le sole cifre e si completano uscendo dal campo:
+    `12` è il 12 del mese in corso, `1212` il 12 dicembre, `121226` e
+    `12122026` il 12/12/2026; nei campi con l'ora, dopo uno spazio si scrive
+    l'ora.
+  - **Invio** passa al campo successivo, saltando quelli in sola lettura; nei
+    campi su più righe va a capo.
+  - Salvando un record nuovo la scheda resta aperta in modifica; la fascia
+    delle linguette è azzurra; i campi evidenziati, come totali e saldi, hanno
+    lo stile del programma per Windows, con il saldo negativo in rosso. La
+    pagina iniziale ha anche **Commesse** e **Preventivi**.
+- **Facile Next: fatture.** In ogni riga dell'elenco delle fatture il tastino
+  **Scadenze** mostra in sola lettura le scadenze del documento. Nell'invio
+  massivo delle fatture elettroniche la casella **Visualizza anche quelle
+  inviate** sta accanto al registro, gli stati sono **Tutte**, **Stampate** e
+  **Contabilizzate** con il numero dei documenti, e le fatture già trasmesse
+  sono sempre in rosso, quelle con il solo file generato in blu.
+- **[Facile Next: Duplica negli articoli](../moduli/anagrafiche/manutenzione-articoli.md#duplicare-un-articolo).**
+  Nell'elenco degli articoli il comando **Duplica** crea un articolo nuovo
+  copiando quello selezionato, anagrafica e listini, con il codice e la
+  descrizione che scrivi, come **Archivi ▸ Articoli ▸ Duplica** di Facile.
+- **Facile Next: Excel della contabilità.** Il comando **Esp. Excel** c'è in
+  **Gestione Prima Nota** (con tutti i movimenti scelti, non solo la pagina a
+  video), nelle schede contabili di clienti, fornitori e conti, nelle
+  **Stampe Contabili** (Brogliaccio, Libro Giornale, Libro Mastro, Registri
+  IVA, Elenchi IVA, Bilancio di Verifica) e nelle statistiche e liquidazioni.
+  Il file ha il nome della schermata, date e importi come valori veri, i
+  totali per gruppo e il totale generale.
 
 ### Correzioni
 
@@ -631,6 +875,147 @@ Il connettore WooCommerce ha tre operazioni nuove:
     nell'esecuzione continua. Vedi
     [WooCommerce](../moduli/ecommerce/woocommerce.md#il-file-di-configurazione).
 
+- **Fatture elettroniche: allegati che restavano dopo la cancellazione.**
+  Cancellando un'autofattura restavano in archivio il file inviato, gli esiti
+  e le notifiche; per le fatture inviate con le API restava la risposta
+  dell'invio. Ora se ne vanno insieme al documento, anche da Facile Next. Vedi
+  [Documento di vendita](../moduli/vendite/documento-di-vendita.md#pulsanti-e-comandi).
+- **Rate delle scadenze al centesimo.** Il totale da dividere si porta al
+  centesimo prima del calcolo, e prima e ultima rata sono arrotondate: le rate
+  sommano esattamente al totale del documento. Prima un totale di un centesimo
+  poteva non generare la scadenza, e l'ultima rata poteva avere una frazione
+  di centesimo. In Facile Next una scadenza così bloccava il salvataggio della
+  distinta di incasso con *«Scadenza n. …: importo selezionato maggiore
+  dell'importo della scadenza!»*. Vedi
+  [Gestione scadenze](../moduli/scadenze/gestione-scadenze.md#note).
+- **[Stampa scadenze](../moduli/scadenze/stampe-scadenze.md#campi): elenco
+  delle zone.** Il doppio clic o ++f10++ sul campo **Zona** apriva l'elenco
+  posizionato sul codice della **Cat. Economica**: ora si apre sulla zona.
+- **[Commesse](../moduli/contabilita/commesse.md#scheda-milestonesal) e
+  [SAL del subappaltatore](../moduli/contabilita/sal-subappaltatore.md#lelenco-dei-sal):
+  avanzamenti nell'ordine di inserimento.** Gli elenchi ordinavano il numero
+  del SAL come testo, e *SAL 10* finiva prima di *SAL 2*. Ora elenchi e piano
+  di fatturazione seguono l'ordine di inserimento. Anche in Facile Next.
+- **Lotti senza codice.** I lotti vuoti, senza codice e senza date, creati in
+  passato dal salvataggio dei documenti, comparivano come ultima riga vuota
+  dell'elenco dei lotti dell'articolo, che si apriva posizionato lì; in
+  Facile Next comparivano come lotti aperti senza nome. Ora sono esclusi,
+  tranne nella versione Ortofrutta. In Facile Next i lotti in vendita senza
+  scadenza vanno in fondo all'elenco.
+- **[Anagrafica clienti](../moduli/anagrafiche/anagrafica-clienti.md#scheda-totali):
+  Ricarica.** Ricaricando lo stesso cliente la scheda *Totali* non veniva
+  riletta, e restavano a video **Max. Fido**, **Anticipo** e **Fatturato
+  Previsto** modificati e non salvati.
+- **[Fido superato](../moduli/vendite/documento-di-vendita.md#quando-si-indica-il-cliente).**
+  Nel messaggio gli importi hanno il punto delle migliaia e due decimali, per
+  esempio *16.285,35*, e il simbolo dell'euro non compare più come punto
+  interrogativo.
+- **[Messaggi sugli archivi](../moduli/utility/manutenzione-archivi.md#controlli-e-messaggi)
+  al centro della finestra principale.** La domanda di aggiornamento degli
+  archivi, l'avviso sugli archivi più nuovi del programma, quello di
+  **Aggiorna Catalogo Dati** sugli altri computer e quello delle tabelle
+  rimaste aperte comparivano sopra la finestra che li apriva, per esempio in
+  alto a sinistra da **Scegli Esercizio**. Ora si centrano sulla finestra
+  principale.
+- **[Registratori 3i](../moduli/casse-bilance/registratori/index.md#le-casse-3i):
+  comandi rivisti sul manuale del costruttore.**
+  - Facile si accorge quando la cassa rifiuta una riga o un pagamento, che
+    prima passavano per riusciti: compare *«La cassa ha rifiutato il comando …
+    (XOFF). …»*, o con la cassa in rete *«La cassa ha chiuso la connessione
+    dopo il comando …: comando rifiutato.»*.
+  - Prima di un annullo o di un reso Facile chiede alla cassa se li accetta;
+    se no si ferma con *«La cassa non accetta l'annullo del documento …: …»*.
+    Nel **Pos Touchscreen** un annullo rifiutato non si registra. Dopo un
+    annullo Facile rilegge dalla cassa il numero del documento di annullo.
+  - Il non riscosso generico arriva al registratore; il codice fiscale non ha
+    più spazi in coda; il display mostra due righe di 38 caratteri; nella
+    ricevuta del POS non ci sono più righe vuote, che la cassa rifiutava.
+- **[Registratori Ditron](../moduli/casse-bilance/registratori/index.md#i-modelli-in-elenco):
+  comandi rivisti sulla documentazione per i registratori telematici.**
+  - Il pagamento con carta di credito arrivava all'Agenzia delle Entrate come
+    contanti: ora va come pagamento elettronico. Il buono multiuso non viene
+    più registrato come buono pasto.
+  - L'annullo si chiude sul registratore con le righe dello scontrino
+    originale; prima mandava una vendita sola sul reparto 1, che poteva
+    bloccare la cassa. Il reso usa il documento di reso del registratore.
+  - Codice fiscale e lotteria partono prima delle vendite; gli importi vanno
+    in euro con il punto, e acconto, omaggio e buono monouso non arrivano più
+    con un importo sbagliato. Con lo spooler, dopo una riga rifiutata lo
+    scontrino non viene più chiuso.
+- **[Registratori Edit](../moduli/casse-bilance/registratori/index.md#i-modelli-in-elenco)
+  in XON/XOFF: comandi rivisti sul manuale XML7 rev. 3.0.** Il Bancomat
+  arriva come pagamento elettronico anche su Zero Top e Seven Top; codice
+  fiscale e lotteria partono prima delle vendite; il non riscosso con fattura
+  a seguire esce come «segue fattura»; il display scrive le due righe
+  separate; l'annullo di uno scontrino di un'altra cassa manda le vendite
+  prese dall'archivio.
+- **Ethos.** Gli articoli con una promozione scaduta da non più di sette
+  giorni arrivavano a Ethos con prezzo di vendita e d'acquisto a zero: ora
+  hanno il prezzo di listino. Nell'esportazione delle vendite il primo codice
+  a barre non usciva mai. Su PostgreSQL gli scontrini del giorno di partenza
+  non venivano esportati. L'importazione degli scontrini scrive ogni scontrino
+  tutto insieme: se si interrompe, i file restano per il giro successivo e il
+  registro dice a quale scontrino e con quale causale si è fermata.
+- **[Genera Dati per Facile Mobile](../moduli/trasferimenti/esportazioni-specifiche.md#preparare-i-dati-per-gli-agenti).**
+  Un filtro di un agente che non si può applicare fa saltare quell'agente con
+  un messaggio, invece di mandargli dati non suoi. Codici a barre, lotti,
+  listini e righe riguardano solo gli articoli e i documenti esportati. I
+  file di un agente non finiscono più nello zip del successivo, e le immagini
+  già mandate non si rimandano.
+- **Operazioni di FacileToWeb su PostgreSQL.**
+  [nopCommerce](../moduli/ecommerce/nopcommerce.md#il-periodo-riletto) e la
+  sincronizzazione dei listini ripartivano sempre dall'inizio; con più coppie
+  di listini le date si spostavano a vicenda, ora ogni coppia ha la sua. I
+  fornitori dell'importazione Fenapro non si aggiornavano. L'esportazione
+  [DDT - SAMMONTANA](../moduli/trasferimenti/esportazione-documenti.md#ddt-verso-i-fornitori)
+  leggeva l'archivio c-tree. Le operazioni lanciate da riga di comando non
+  partivano, con *«Ditta 1 non trovata»*. Su tutti gli archivi: l'esportazione
+  delle email dei clienti, senza server FTP, lascia il file nella cartella
+  `out`; Lasersoft Geri esporta tutti gli articoli, non più i primi 1000.
+- **Archivi PostgreSQL.**
+  - Molte stampe davano un errore o riportavano i dati di un altro archivio,
+    fra cui Elenco Lotti, fatturato e statistiche mensili, scadenze,
+    etichette e movimenti dell'articolo; altre non trovavano i dati, come
+    Produzione per lotto, Movimenti Articolo, Compleanni e la **Sintesi
+    Movimenti per Articolo con Dettaglio Promozioni**.
+  - [**Escludi** e i filtri «senza»](../moduli/scadenze/stampe-scadenze.md#note)
+    toglievano anche le righe in cui il dato manca, o non le trovavano: nelle
+    scadenze e nei solleciti, nella **Stampa Vendite con Ricavo - Margine -
+    Ricarico**, nelle schede contabili senza mastro, nella stampa dei banchi.
+    Lo stesso in Facile Next.
+  - Si fermavano con un errore, fra le altre: **Fabbisogno di Produzione**,
+    **Esportazione Movimenti per TeamSystem**, le esportazioni DDT FRONERI e
+    GLOBE NESTLE', la ricerca per matricola, le letture dal palmare Android,
+    l'incasso dell'assegno nel **Credito Circolante**, la **Stampa Ordini per
+    Articolo**.
+  - Il [riepilogo delle fatture](../moduli/vendite/riepiloghi-e-statistiche.md#riepilogo)
+    raggruppato per **GIORNO E ALIQUOTA IVA** si fermava; su tutti gli
+    archivi, poi, due righe uguali di aliquote diverse ne lasciavano una sola.
+  - Sugli archivi già in uso nessun utente si salvava, e il lotto scelto
+    dall'elenco in fattura si perdeva.
+- **Facile Next.**
+  - Con l'agente su **CATEG. MERCEOLOGICA** ogni riga con uno sconto prendeva
+    provvigione zero.
+  - Emettendo, annullando o cancellando una fattura con ENASARCO, i totali
+    ENASARCO della ditta si aggiornavano su tutti gli esercizi.
+  - [Aliquote IVA](../moduli/contabilita/aliquote-iva.md#scheda-generale): il
+    campo **Natura** restava vuoto aprendo un'aliquota dopo un'altra, e al
+    salvataggio si scriveva la prima natura dell'elenco.
+  - Le [descrizioni degli articoli](../moduli/anagrafiche/anagrafica-articoli.md#scheda-generale)
+    si fermavano a 45 caratteri: ora arrivano a 127, come nel programma per
+    Windows.
+  - La tendina **Regime Fiscale** del fornitore era ferma a RF19, con le
+    descrizioni vecchie: ora è quella di ditta e clienti.
+  - La [ricerca delle causali di magazzino](../moduli/magazzino/causali-magazzino.md#lelenco-delle-causali)
+    indicava carico al posto di scarico e viceversa; la casella **Cerca** dello
+    scadenziario non trovava le scadenze per numero.
+  - **Controlla Esiti** non faceva niente, e il pulsante **Portale Fatture**
+    non apriva il portale: ora funzionano.
+  - Le note scritte dal programma per Windows comparivano con una riga vuota
+    dopo ogni riga.
+  - La [Valorizzazione Costi Movimenti](../moduli/utility/manutenzione-archivi.md#valorizzazione-costi-movimenti)
+    su PostgreSQL si fermava sui movimenti senza orario.
+
 ### Voci tolte
 
 Il vecchio connettore per **PrestaShop 1.6**, con le operazioni **900** e
@@ -645,6 +1030,18 @@ connettore rimasto pianificato non fa più niente e lo scrive nel registro.
     e non manda più gli ordini. Prima di aggiornare Facile va aggiornato il
     negozio a PrestaShop 8.2 o 9; poi si passa al connettore nuovo come
     spiegato in [Passare dal vecchio connettore](../moduli/ecommerce/prestashop.md#passare-dal-vecchio-connettore).
+
+Dalla scheda **Fatture Elettroniche** della [ditta](../moduli/anagrafiche/ditte.md#scheda-fatture-elettroniche)
+sono tolti **Computer abilitato download Stati Fatture Attive** e **Computer
+abilitato download Fatture Passive**, anche in Facile Next: esiti e fatture
+ricevute si scaricano da qualsiasi computer, con il permesso sull'utente.
+
+Le operazioni **908** e **909** di FacileToWeb, chiusura e controllo dei
+documenti con merce in transito, non ci sono più. Il comando **Rimozione flag
+Merce in Transito per Bolle e DDT** del menu resta.
+
+**Genera Dati per Facile Mobile** esporta solo nel formato JSON: il formato
+CSV/TXT non c'è più.
 
 ## Versione 2026 B11.00
 

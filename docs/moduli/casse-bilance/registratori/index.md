@@ -141,8 +141,13 @@ il magazzino senza scontrino e interrompere.
   buono si ferma al primo errore invece di aspettare la cassa riga per riga: il
   buono resta registrato e il motivo va nel file degli errori (vedi
   [Quando la cassa non stampa il buono](../../vendite/buoni-sconto.md#quando-la-cassa-non-stampa-il-buono)).
-  Un comando rifiutato dalla cassa si vede solo sul display e sulla carta: la
-  3i non dice a Facile come è andato.
+  Un comando rifiutato dalla cassa ferma Facile con *«La cassa ha rifiutato
+  il comando … (XOFF). Leggere l'errore sul display della cassa (ERRORE
+  XON/XOFF), premere C sulla cassa e poi Riprova.»*; con la cassa in rete,
+  *«La cassa ha chiuso la connessione dopo il comando …: comando
+  rifiutato.»*. Quanto aspettare la risposta si regola nella sezione
+  `[OPTIONS]` di `cfg\3i.ini`: `attesa_xoff` per le righe (150 millesimi di
+  secondo se manca) e `attesa_xoff_pagamento` per i pagamenti (500).
 - Il codice a barre dei resi, in fondo allo scontrino, ha 13 cifre (EAN-13 con
   la cifra di controllo). In **Vendita** esce subito dopo lo scontrino e prima
   del buono sconto, come nel **Pos Touchscreen**.

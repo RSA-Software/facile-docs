@@ -105,7 +105,7 @@ esiti, una per ogni notifica.
 |---|:---:|---|---|
 | **Data Iniziale**, **Data Finale** | | Il periodo. | date |
 | **Tipo Doc.** | | Mostra solo le fatture, solo le autofatture o solo le integrazioni. Sono integrazioni i documenti con tipologia da TD16 a TD19 (reverse charge interno, acquisto di servizi dall'estero, acquisto di beni intracomunitari, acquisto di beni ex art. 17 c. 2); le autofatture sono quelle da TD20 in poi. Vale insieme a **Filtra**. | `TUTTE`, `FATTURE`, `AUTOFATTURE`, `INTEGRAZIONI` |
-| **Filtra** | | Mostra solo i documenti in uno stato, con i nomi della legenda delle icone. **DA CONTROLLARE** raccoglie quelli su cui intervenire: scartati, rifiutati dal committente, non consegnati o con impossibilità di recapito. | `TUTTE`, `DA CONTROLLARE`, `INVIATA, NESSUNA RISPOSTA`, `PRESA IN CARICO DA DIGITHUB`, `SCARTATA DA DIGITHUB`, `FIRMATA E INVIATA ALLO SDI`, `SCARTATA DALLO SDI`, `CONSEGNATA`, `MANCATA CONSEGNA`, `IMPOSSIBILITÀ DI RECAPITO`, `ACCETTATA DAL COMMITTENTE`, `RIFIUTATA DAL COMMITTENTE`, `DECORRENZA TERMINI`, `IN CONSERVAZIONE` |
+| **Filtra** | | Mostra solo i documenti in uno stato, con i nomi della legenda delle icone. **DA CONTROLLARE** raccoglie quelli su cui intervenire: scartati, rifiutati dalla PA, non consegnati o con impossibilità di recapito. | `TUTTE`, `DA CONTROLLARE`, `INVIATA, NESSUNA RISPOSTA`, `PRESA IN CARICO DAL SERVIZIO DI TRASMISSIONE`, `SCARTATA DAL SERVIZIO DI TRASMISSIONE`, `INVIATA ALLO SDI`, `SCARTATA DALLO SDI`, `CONSEGNATA`, `MANCATA CONSEGNA`, `IMPOSSIBILITÀ DI RECAPITO`, `ACCETTATA DALLA PA`, `RIFIUTATA DALLA PA`, `DECORRENZA TERMINI`, `INVIATA IN CONSERVAZIONE` |
 
 !!! tip "I due scarti non sono la stessa cosa"
 
