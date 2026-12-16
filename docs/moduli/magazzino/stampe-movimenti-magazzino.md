@@ -39,7 +39,6 @@ settore.
 | **Valore Magazzino** | Quanto vale la merce in giacenza. |
 | **Stampa Registro Sostanze Zuccherine** | Il registro delle sostanze zuccherine. |
 | **Modello HACCP Merci in Accettazione** | Il modulo HACCP per la merce in entrata. |
-| **Esistenze da Lettore Formula 734** | Acquisisce le esistenze rilevate con il lettore Formula 734. |
 
 ## Prerequisiti
 
@@ -108,12 +107,6 @@ vedere i movimenti di un'altra sede senza cambiare archivio.
 riprendere da dove la stampa precedente si era fermata, e i due progressivi a
 far tornare i totali di carico e scarico con il registro già stampato.
 
-### Esistenze da Lettore Formula 734
-
-*Nessun campo.* Se i depositi sono più d'uno il programma chiede **quale**,
-partendo da quello attivo; con un solo deposito non chiede niente. Poi legge
-il terminale e carica le esistenze.
-
 ## Campi
 
 | Campo | Obbl. | Descrizione | Valori ammessi |
@@ -172,8 +165,7 @@ niente, esce un modulo vuoto.
 !!! note "Adempimenti di settore"
 
     **Registro Sostanze Zuccherine** e **Modello HACCP Merci in Accettazione**
-    riguardano settori specifici — enologia e alimentare. **Esistenze da
-    Lettore Formula 734** serve a chi usa quel terminale per l'inventario.
+    riguardano settori specifici — enologia e alimentare.
 
 !!! info "Il criterio di valorizzazione lo scegli tu"
 

@@ -78,7 +78,7 @@ pulsante: dice da dove leggere e dove mettere quello che arriva.
 |---|:---:|---|---|
 | **Deposito** | ● | Dove mettere le letture che arrivano. | codice |
 | **Sezione** | | La sezione a cui riferirle. Se l'utente ne ha una assegnata, arriva già compilata e bloccata. | codice |
-| **Origine** | ● | Da dove leggere. | `PALMARE ANDROID`, `DATALOGIC FORMULA 734`, `METEOR ECO 486`, `UNITECH PT630D`, `METEOR PT10`, `ZEBEX 2030`, `EIA THUNDER`, `EIA SOLARIS`, `SYMBOL PDT3100`, `TYSSO BCP8000 - ET8000`, `DENSO N661`, `PALMARE WINDOWS MOBILE` |
+| **Origine** | ● | Da dove leggere. | `PALMARE ANDROID`, `METEOR ECO 486`, `UNITECH PT630D`, `METEOR PT10`, `ZEBEX 2030`, `EIA THUNDER`, `EIA SOLARIS`, `SYMBOL PDT3100`, `TYSSO BCP8000 - ET8000`, `DENSO N661`, `PALMARE WINDOWS MOBILE` |
 
 !!! note "**EIA THUNDER** e **EIA SOLARIS** sono la stessa scelta"
 
@@ -186,7 +186,7 @@ versione con taglie e colori si aggiungono **IDXTAG** e **COLORE**.
 | *Acquisizione dati conclusa regolarmente !* | L'acquisizione da carico merci è finita. | Controlla le letture da **Modifica Dati Acquisiti**. |
 | *E' obbligatorio indicare la matricola!* | Con la gestione matricole attiva il campo è vuoto. | Compila la **Matricola**. |
 | *La quantità indicata deve essere obbligatoriamente pari a uno!* | Con le matricole ogni lettura vale un pezzo. | Metti `1` e registra una lettura per matricola. |
-| *Le funzionalità per i lettori Formula sono fornite a richiesta.<br>Contattare la R.S.A. per l' installazione dei componenti necessari.* | Manca il componente per i lettori Datalogic Formula. | Chiedi all'assistenza l'installazione. |
+| *Le funzionalità per i lettori portatili sono fornite a richiesta.<br>Contattare la R.S.A. per l' installazione dei componenti necessari.* | Manca il componente per il lettore Meteor Eco 486. | Chiedi all'assistenza l'installazione. |
 | *Impossibile Caricare RAPI.DLL !<br>Controllare presenza installazione ActiveSync.* | Manca ActiveSync per i palmari Windows Mobile. | Installa ActiveSync sulla postazione. |
 | *File SCARICA.BAT non trovato !* — anche nelle forme *File C:\\symbol\\RICEZWIN.BAT non trovato !* e *File C:\\ptcomm\\SCARICA.BAT non trovato !* | Manca il programma di scarico del terminalino. | Chiedi all'assistenza: sono componenti installati a parte. |
 | *Tipo terminale non conosciuto !* | L'**Origine** scelta non ha una procedura di scarico. | Scegli il modello giusto. |
