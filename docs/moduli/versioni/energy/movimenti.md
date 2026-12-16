@@ -13,7 +13,7 @@ di fine giornata, con tutto quello che l'Agenzia delle Dogane vuole sapere.
 !!! info "In sintesi"
 
     - **Percorso:** Menu ▸ Energy ▸ Movimenti ▸ Inserimento Movimento *(oppure* Modifica Movimento*)*
-    - **Scorciatoia:** ++f2++ salva, ++f5++ cerca, ++f6++ elimina
+    - **Scorciatoia:** ++f2++ salva, ++f3++ precedente, ++f4++ successivo, ++f5++ cerca, ++f6++ elimina
     - **Prerequisiti:** registro, soggetto obbligato, ufficio, prodotto e causale — vedi [Le tabelle](tabelle.md)
 
 ---

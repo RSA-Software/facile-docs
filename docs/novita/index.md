@@ -150,6 +150,17 @@ deformarsi, e la descrizione le sta sopra in bianco su una fascia sfumata, al
 massimo su due righe, come nella cassa di RistoFacile. Le immagini PNG con
 parti trasparenti lasciano vedere il colore del tasto.
 
+**[Energy: le maschere lavorano in SQL](../moduli/versioni/energy/index.md).**
+**Solo Energy.** Le maschere del modulo Energy (le tabelle e i loro elenchi di
+ricerca, i movimenti, i flussi per l'Agenzia delle Dogane, i riepiloghi di
+accise, crediti e ravvedimenti, il controllo delle giacenze, la variazione del
+codice prodotto e i corrispettivi in XML) leggono e scrivono l'archivio in SQL,
+come il resto di Facile, e funzionano anche sugli archivi PostgreSQL. I file
+dei flussi restano quelli di prima, carattere per carattere. Le
+[importazioni dai fogli dell'Agenzia](../moduli/versioni/energy/tabelle.md#come-funziona-limportazione)
+leggono direttamente i file `.xlsx`, che la finestra di scelta propone per
+primi.
+
 ### Correzioni
 
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**
@@ -178,6 +189,45 @@ parti trasparenti lasciano vedere il colore del tasto.
   sopra con il mouse parlava ancora dell'«immagine del documento», una
   funzione tolta da anni. Ora dice che il pulsante allega documenti alla
   registrazione e apre quelli già allegati. Vedi [Registrazione di prima nota](../moduli/contabilita/registrazione-prima-nota.md#pulsanti-e-comandi).
+- **Energy: ricerca dei flussi per codice.** **Solo Energy.** In
+  **Flussi ▸ Modifica**, **F5 - Cerca** per codice portava sempre all'ultimo
+  flusso invece che a quello indicato. Vedi [Flussi e riepiloghi](../moduli/versioni/energy/flussi-e-riepiloghi.md#flussi).
+- **Energy: duplicazione dei movimenti di un flusso.** **Solo Energy.**
+  **F9 - Duplica** dava ai movimenti copiati un codice molto più alto del primo
+  libero. Ora prendono il primo codice libero dell'anno di lavoro.
+- **Energy: cancellazione di un fornitore.** **Solo Energy.** L'eliminazione
+  di un fornitore si fermava con un errore SQL al controllo dei movimenti dei
+  prodotti energetici. Ora il controllo funziona e blocca solo i fornitori che
+  hanno movimenti.
+- **Energy: importazione degli Uffici Agenzia Dogane.** **Solo Energy.** Se
+  nel foglio mancava la colonna della descrizione, il messaggio parlava della
+  colonna NAZIONE. Ora dice *Colonna DESCRIZIONE non trovata nel documento !*.
+- **Energy: vettore del DAS.** **Solo Energy.** Il salvataggio di un DAS
+  cercava il vettore fra le destinazioni diverse invece che fra i vettori: un
+  vettore il cui codice non esisteva anche fra le destinazioni veniva rifiutato
+  come non valido. Vedi [Documenti accompagnatori semplificati](../moduli/vendite/documenti-accompagnatori-semplificati.md).
+- **Energy: movimenti di un altro anno nel flusso.** **Solo Energy.** Nella
+  griglia di un flusso, il doppio clic su un movimento registrato in un anno
+  diverso da quello di lavoro non lo apriva, o ne apriva un altro con lo stesso
+  numero. Ora apre il movimento giusto; lo stesso vale per **F9 - Duplica** e per
+  l'eliminazione dei movimenti da controllare.
+- **Inserimento di un agente.** Dalla versione 2026 B12, il salvataggio di un
+  agente nuovo si fermava con un errore SQL. La causa erano le due percentuali
+  di riserva per gli articoli senza tabella, aggiunte alla scheda in quella
+  versione. Per lo stesso motivo, l'importazione degli archivi da c-tree a
+  PostgreSQL scartava tutti gli agenti e, a cascata, i loro clienti, con le
+  destinazioni, le scadenze e i documenti di quei clienti. Ora l'agente si salva
+  e si importa. Vedi [Anagrafica agenti](../moduli/anagrafiche/anagrafica-agenti.md).
+- **Importazione degli archivi da c-tree a PostgreSQL interrotta.** Su alcuni
+  archivi l'importazione si fermava con «Errore irrecuperabile sul Database»
+  (errore 48) arrivata a una tabella vuota, per esempio quella dei Riferimenti.
+  Ora le tabelle vuote si saltano e l'importazione prosegue.
+- **Energy: schede che si chiudevano scorrendo.** **Solo Energy.** Nelle
+  schede delle tabelle, dei movimenti e dei flussi, **F3 - Prec.** sul primo
+  record e **F4 - Succ.** sull'ultimo chiudevano la maschera. Ora la scheda
+  resta sul record in vista. Anche dopo l'eliminazione dell'ultimo record la
+  maschera passa al precedente, e si chiude solo se non ne resta nessuno.
+  Vedi [Le tabelle](../moduli/versioni/energy/tabelle.md#scorrere-le-schede).
 
 ### Voci tolte
 
