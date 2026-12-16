@@ -60,6 +60,14 @@ Per l'invio **via PEC** servono invece:
   riquadro **P E C**);
 - sull'[utente](../anagrafiche/utenti.md) il permesso **Può inviare PEC**.
 
+!!! note "Il permesso va dato a mano"
+    Il permesso **Può inviare PEC** nasce spento per tutti gli utenti,
+    amministratori compresi: dopo l'aggiornamento **Invia PEC** resta spento
+    finché non lo attivi nella scheda dell'utente. Il programma legge i
+    permessi all'accesso: se lo attivi per un utente che sta già lavorando,
+    deve uscire da Facile e rientrare. Nella parte web basta ricaricare la
+    pagina.
+
 ## Le maschere
 
 Le sei voci aprono tre cose diverse: una finestra di filtri, la griglia del
@@ -157,7 +165,7 @@ Sugli estratti conto:
 | **F5 - Calcola Saldi** | ++f5++ | Rilegge le scadenze aperte e riempie la griglia. |
 | **F3 - Sel. Tutti** / **F4 - Desel. Tutti** | ++f3++ / ++f4++ | Spuntano o liberano tutte le righe. |
 | **F2 - Invia Email** | ++f2++ | Manda il sollecito in PDF ai clienti spuntati, uno per uno. |
-| **Invia PEC** | | Come **F2 - Invia Email**, ma per posta certificata, all'indirizzo della colonna **PEC**. Acceso solo per gli utenti con il permesso **Può inviare PEC**. |
+| **Invia PEC** | | Come **F2 - Invia Email**, ma per posta certificata, all'indirizzo della colonna **PEC**. Acceso solo dopo il calcolo, con almeno un cliente in griglia, e per gli utenti con il permesso **Può inviare PEC**. |
 | **Invii** | | Apre l'elenco degli invii fatti al cliente della riga, riusciti e non. |
 | **F6 - Stampa** | ++f6++ | Stampa i solleciti dei clienti spuntati. |
 | **F7 - Esporta Excel** | ++f7++ | Scrive la griglia in un foglio Excel, con l'indirizzo e-mail e la PEC di ogni cliente. |
