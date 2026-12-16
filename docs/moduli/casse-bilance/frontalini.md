@@ -162,7 +162,6 @@ Stampa**. L'ultima dice quando quel frontalino è stato stampato l'ultima volta:
 
     | Voce | Terminale |
     |---|---|
-    | **Terminale Formula 734** | Formula 734 |
     | **Terminale EIA Thunder - Solaris** | EIA Thunder / Solaris |
     | **Terminale TYSSO BCP8000** | Tysso BCP8000 |
     | **Terminale DENSO N661** | Denso N661 |
@@ -170,14 +169,13 @@ Stampa**. L'ultima dice quando quel frontalino è stato stampato l'ultima volta:
     | **Terminale Unitech PT630D** | Unitech PT630D |
     | **Terminale Symbol PDT3011** | Symbol PDT3011 |
 
-    Tre di questi lasciano il file in una posizione fissa, che vale la pena
+    Due di questi lasciano il file in una posizione fissa, che vale la pena
     conoscere quando la lettura non arriva:
 
     | Terminale | File letto |
     |---|---|
     | Tysso BCP8000 | `in\letture.txt` |
     | Denso N661 | `in\dati.dat` |
-    | Formula 734 | i file `in\term*.dat` |
 
     Lo stesso menu porta anche le voci che non riguardano i terminali —
     **Data Variazione Listino**, **Flag Variazione Listino**, **Flag Variazione

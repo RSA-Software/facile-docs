@@ -139,7 +139,7 @@ Le voci cambiano con il tipo di documento:
 
 | Voce | Documento | Cosa fa |
 |---|---|---|
-| **Palmare Android**, **Lettore Formula 734**, **Lettore Meteor Eco 486**, **Lettore Meteor PT10**, **Lettore Unitech PT630D**, **Lettore Zebex 2030**, **Lettore Eia Thunder**, **Lettore BCP8000 - ET8000**, **Lettore DENSO N661** | tutti | Scaricano le letture di un terminale portatile o di un lettore di codici a barre. |
+| **Palmare Android**, **Lettore Meteor Eco 486**, **Lettore Meteor PT10**, **Lettore Unitech PT630D**, **Lettore Zebex 2030**, **Lettore Eia Thunder**, **Lettore BCP8000 - ET8000**, **Lettore DENSO N661** | tutti | Scaricano le letture di un terminale portatile o di un lettore di codici a barre. |
 | **Foglio Excel** | tutti | Prende le righe da un foglio Excel: vedi [Importare le righe da un foglio Excel](#importare-le-righe-da-un-foglio-excel), con il [modello da scaricare](../../assets/modelli/documento-righe-importazione.xlsx). |
 | **Articoli** | tutti | Apre la [ricerca articoli](../anagrafiche/cerca-articoli.md) per scegliere gli articoli da mettere nel documento. |
 | **Ordine C.S.R.S.**, **Ordine EspriNet** | ordini a fornitore | Leggono l'ordine dal file del fornitore. |

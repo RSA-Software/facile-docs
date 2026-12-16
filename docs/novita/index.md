@@ -237,6 +237,14 @@ si apre più, né con il doppio clic sulle maschere, né con il tasto ++f24++, n
 con il clic su **FACILE POS** nella [vendita al banco](../moduli/vendite/vendita-al-banco.md).
 Sui monitor senza tastiera si usa la tastiera a sfioramento di Windows.
 
+**Lettore Datalogic Formula 734.** Il terminale non si produce più e il suo
+supporto è stato tolto: non ci sono più la voce **Esistenze da Lettore Formula
+734** del menu Magazzino, le voci **Lettore Formula 734** e **Terminale Formula
+734** nei menu dei lettori portatili ([documento di vendita](../moduli/vendite/documento-di-vendita.md),
+carico merci, [frontalini](../moduli/casse-bilance/frontalini.md)) e l'origine
+`DATALOGIC FORMULA 734` nell'[acquisizione delle letture](../moduli/inventario/acquisizione-letture.md).
+Gli altri lettori restano come prima.
+
 ## Versione 2026 B12.00
 
 ### Nuove funzioni
