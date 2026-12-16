@@ -67,6 +67,14 @@ L'elenco di chi può firmare i DAS. È la
 [maschera comune delle tabelle](../../magazzino/tabelle-di-classificazione.md),
 con codice e descrizione, e si stampa da **Firme ▸ Stampa**.
 
+### Scorrere le schede
+
+In modifica, **F3 - Prec.** e **F4 - Succ.** passano al record precedente o
+successivo, nell'ordine scelto nell'elenco. Sul primo e sull'ultimo record la
+scheda resta dov'è. Dopo **F6 - Elimina** la scheda mostra il record seguente,
+o il precedente se era l'ultimo; si chiude solo quando non resta nessun record.
+Lo stesso vale per i [movimenti](movimenti.md) e per i [flussi](flussi-e-riepiloghi.md#flussi).
+
 ## Le tabelle dell'Agenzia delle Dogane
 
 Queste tabelle **le pubblica l'Agenzia**, in fogli Excel identificati da una
@@ -86,20 +94,26 @@ lancia l'importazione, si sceglie il file.
 
 ### Come funziona l'importazione
 
-Si apre la finestra di scelta del file, che propone i **Documenti Excel 2003
-(\*.xls)** e i **Documenti Excel 2007 (\*.xlsx)**. Facile legge il foglio
-cercando le colonne **dalle intestazioni**, non dalla posizione: quello che
-conta è che ci siano le colonne attese — `CODICE`, `DESCRIZIONE`, e per gli
-uffici anche `NAZIONE`.
+Si apre la finestra di scelta del file, che propone i **Documenti Excel 2007
+(\*.xlsx)** e i **Documenti Excel 2003 (\*.xls)**. Facile legge il primo foglio
+del file cercando le colonne **dalle intestazioni**, nelle prime cento righe, e
+non dalla posizione: quello che conta è che ci siano le colonne attese —
+`CODICE` e `DESCRIZIONE`, e per i prodotti energetici `NC` e `PRODOTTO`.
+
+Prima di leggere le righe del foglio, Facile rende **non attive** tutte le righe
+della tabella (per le causali, solo quelle del tipo che si importa, di carico o
+di scarico). Le righe presenti nel foglio si aggiornano, o si aggiungono, e
+tornano attive: i codici che l'Agenzia non pubblica più restano in archivio,
+disattivati.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *Colonna CODICE non trovata nel documento !* | Il foglio non ha quella colonna, o l'intestazione è scritta diversamente. | Verificare di aver scaricato il foglio giusto e di non aver rinominato le colonne. |
 | *Colonna DESCRIZIONE non trovata nel documento !* | Come sopra. | Come sopra. |
-| *Colonna NAZIONE non trovata nel documento !* | Manca nel foglio degli uffici. | Come sopra. |
-| *Formato file non compatibile!* | Il file non è un foglio Excel leggibile. | Riaprirlo in Excel e risalvarlo come `.xls` o `.xlsx`. |
-| *File utilizzato da un' altra applicazione o formato file non compatibile!* | Il foglio è aperto in Excel. | Chiuderlo e riprovare. |
-| *Impossibile Creare la tabella* | Non si riesce a preparare la tabella di appoggio. | È un caso da assistenza. |
+| *Colonna NC non trovata nel documento !* | Manca nel foglio dei prodotti energetici. | Come sopra. |
+| *Colonna PRODOTTO non trovata nel documento !* | Manca nel foglio dei prodotti energetici. | Come sopra. |
+| *File utilizzato da un' altra applicazione o formato file non compatibile!* | Il foglio è aperto in Excel, oppure il file non è un foglio Excel leggibile. | Chiuderlo in Excel e riprovare; se non basta, riaprirlo in Excel e risalvarlo come `.xlsx`. |
+| *Impossibile inizializzare il file excel!* | Non si riesce a preparare la lettura del foglio. | È un caso da [assistenza](../../utility/assistenza.md). |
 
 !!! tip "Le tabelle ministeriali si aggiornano, non si correggono"
 
