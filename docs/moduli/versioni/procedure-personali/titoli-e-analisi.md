@@ -65,6 +65,12 @@ i **sospesi** e le **anticipazioni varie**.
 | **Importo** | Di quanto. |
 | **Oggetto** | Cinque righe di testo libero per descriverla. |
 
+**F3 - Prec.** e **F4 - Succ.** scorrono le partite nell'ordine scelto con
+**F5 - Cerca** (codice, data o descrizione); sulla prima e sull'ultima emettono
+un segnale acustico e la maschera resta aperta. Dopo **F6 - Elimina** si passa
+alla partita seguente, o alla precedente se era l'ultima: la maschera si chiude
+solo quando non ne resta nessuna.
+
 !!! note "Cinque righe di descrizione, e nessun cliente"
 
     La maschera non chiede a chi si riferisce la partita: c'è solo l'oggetto.
@@ -83,6 +89,14 @@ i **sospesi** e le **anticipazioni varie**.
 I due importi si scrivono a mano perché non stanno nella contabilità corrente:
 servono a depurare la disponibilità di cassa e banca da quello che è già
 impegnato, e quindi a leggere **quanto è davvero disponibile**.
+
+La volta dopo la maschera ripropone gli importi dell'ultima analisi della
+stessa ditta e dello stesso anno, da qualunque postazione sia stata fatta.
+
+Con **F2 - OK** si apre il **riepilogo del giorno**: la prima nota di cassa e
+banche del giorno, i sospesi e le varie, la situazione della cassa e dei
+bonifici, quella delle banche e dei prestiti (del giorno e da inizio anno) e i
+castelletti di cambiali, tratte e ricevute bancarie.
 
 ## Analisi CO.ME.
 

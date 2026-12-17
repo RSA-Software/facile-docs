@@ -34,8 +34,8 @@ dal cliente o si paga il fornitore. La stessa maschera serve i due versi —
 | **Inserimento Distinta Incasso** / **Pagamento** | Registra l'incasso dal cliente o il pagamento al fornitore, chiudendo le scadenze. |
 | **Visualizza Distinta Incasso** / **Pagamento** | Riapre una distinta già registrata per consultarla o correggerla. |
 | **Stampa Elenco Distinte Incasso** / **Pagamento** | Stampa l'elenco delle distinte di un periodo. |
-| **Acquisizione Incassi Agente** | Porta dentro gli incassi che l'agente ha registrato in giro, da un file `.json`. |
-| **Ricezione Distinte Incasso dal Server FTP** | Scarica le distinte compilate fuori sede. |
+| **Acquisizione Incassi Agente** | Conferma le distinte di incasso che gli agenti hanno compilato fuori sede. Finché non le confermi restano in attesa. Quelle senza data dell'assegno si contabilizzano alla **Data Acquisizione**; quelle con la data dell'assegno passano nel [credito circolante](controllo-crediti.md), e la contabilizzazione resta sospesa. |
+| **Ricezione Distinte Incasso dal Server FTP** | Scarica le distinte compilate fuori sede dagli agenti, che poi si confermano con **Acquisizione Incassi Agente**. |
 
 ## Prerequisiti
 
@@ -110,10 +110,19 @@ Facile lo dice con un messaggio.
 
 ### Registrare gli incassi raccolti dall'agente
 
-1. Apri **Acquisizione Incassi Agente**.
+1. Apri **Ricezione Distinte Incasso dal Server FTP**.
 2. Alla domanda *«Vuoi Collegarti al server FTP ?»* rispondi **Sì** per
    scaricare il file dal server, oppure **No** per sceglierlo a mano.
-3. Avvia l'acquisizione e controlla le scadenze chiuse dalla
+3. Apri **Acquisizione Incassi Agente** e scrivi il codice dell'**Agente**:
+   l'elenco mostra le sue distinte ancora da confermare.
+4. Controlla la **Data Acquisizione**: è la data con cui si contabilizzano le
+   distinte senza data dell'assegno.
+5. Spunta le distinte da confermare. Il doppio clic sull'intestazione della
+   colonna di spunta le seleziona o le toglie tutte.
+6. Premi **F2 - OK** e rispondi **Sì** alla domanda *«Confermi le distinte di
+   incasso ?»*. Le distinte confermate escono dall'elenco; quelle con la data
+   dell'assegno le trovi nel [credito circolante](controllo-crediti.md).
+7. Controlla le scadenze chiuse dalla
    [gestione scadenze](gestione-scadenze.md).
 
 ## Controlli e messaggi
@@ -130,6 +139,8 @@ Facile lo dice con un messaggio.
 | *Vuoi stampare la Distinta?* | A registrazione avvenuta. | **Sì** stampa la distinta. |
 | *Vuoi ristampare le Fatture/Note di Credito ?* | Dopo la registrazione. | **Sì** ristampa i documenti collegati. |
 | *Ci sono Fatture/Note di Credito fatte in anni di esercizio diversi<br>che non possono essere stampate da questo esercizio!* | Alcuni documenti sono di un altro anno. | Ristampali dall'anno in cui sono stati emessi. |
+| *Nessuna distinta di incasso è stata selezionata !* | In **Acquisizione Incassi Agente** si è premuto **F2 - OK** senza spuntare nessuna distinta. | Spunta le distinte da confermare. |
+| *Confermi le distinte di incasso ?* | In **Acquisizione Incassi Agente**, prima della conferma. | **Sì** conferma le distinte spuntate. La risposta preimpostata è **No**. |
 | *Selezionare nella tabella la scadenza di cui si vuole vedere il documento.* | Con **F8 - Documento**: nell'elenco non è selezionata nessuna riga. | Clicca sulla riga della scadenza e premi di nuovo **F8**. |
 | *La scadenza della riga non è più presente nello scadenzario.* | Con **F8 - Documento**: nel frattempo la scadenza è stata cancellata. | Ricarica la distinta. |
 | *La scadenza non è legata a un documento:<br>è stata inserita a mano nello scadenzario.* | Con **F8 - Documento**: la scadenza non viene da un documento. | Nessuno: non c'è un documento da mostrare. |

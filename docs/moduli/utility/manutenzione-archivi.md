@@ -35,7 +35,7 @@ movimenti, che restano l'unica verità.
 
 | Voce di menu | A cosa serve |
 |---|---|
-| **Ricalcolo Saldi Contabili** | Rifà i saldi dei conti a partire dai movimenti di [prima nota](../contabilita/registrazione-prima-nota.md). |
+| **Ricalcolo Saldi Contabili** | Rifà i saldi dei conti e i totali dei codici IVA dell'anno di lavoro a partire dai movimenti di [prima nota](../contabilita/registrazione-prima-nota.md). Il ricalcolo è un'operazione unica: se si interrompe, restano i saldi di prima. I totali IVA dell'anno precedente non si toccano. |
 | **Riporto Esistenze Magazzino Anno Precedente** | Porta nell'anno in corso le esistenze finali dell'anno prima. La finestra si chiama *Riporto esistenze magazzino anno precedente*. |
 | **Ricalcolo Movimenti di Magazzino** | Ricostruisce esistenze e progressivi a partire dai [movimenti](../magazzino/movimenti-magazzino.md). |
 | **Valorizzazione Costi Movimenti** | Attribuisce ai movimenti il costo secondo il metodo scelto. |

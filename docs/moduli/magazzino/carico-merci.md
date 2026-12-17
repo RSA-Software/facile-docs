@@ -29,11 +29,11 @@ paragone — e lascia traccia di cosa il fornitore ha consegnato.
 | Voce di menu | A cosa serve |
 |---|---|
 | **Nuovo Carico Merci**, **Modifica Carico Merci** | Registrano e correggono il carico. |
-| **Modifica Carichi Fiscali** | Corregge i carichi dei prodotti soggetti ad accisa. |
+| **Modifica Carichi Fiscali** | Corregge i carichi degli stampati fiscali (blocchi di ricevute e fatture numerate): serie, foglio iniziale, foglio finale e ultimo foglio scaricato. |
 | **Controllo Merci in Entrata** | Verifica quello che è arrivato rispetto a quello che era stato ordinato. |
 | **Stampa Riepilogo Carichi** | L'elenco dei carichi di un periodo. |
 | **Generazione e Carico Buoni Regalo** | Genera i buoni regalo e li carica a magazzino. |
-| **Stampa Giornale Carichi Prodotti Fiscali** | Il giornale dei carichi dei prodotti soggetti ad accisa. |
+| **Stampa Giornale Carichi Prodotti Fiscali** | Il giornale dei carichi degli stampati fiscali. |
 
 ## Prerequisiti
 
@@ -262,6 +262,10 @@ costo si è mosso, con il prezzo che servirebbe per tenere il margine.
     Dove c'è, **chiede una password prima di aprirsi**: è il segno di che cosa
     serve — intervenire sui movimenti già fiscalmente rilevanti, cosa che non si
     fa nel lavoro di tutti i giorni. Il carico merci normale resta questo.
+
+    I carichi si scorrono con **F3 - Prec.** e **F4 - Succ.** in ordine di anno
+    e numero del movimento. Dopo **F6 - Elimina** la maschera mostra il carico
+    precedente; se era il primo, il successivo.
 
 ## Vedi anche
 

@@ -69,10 +69,11 @@ del titolo.
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra il titolo. |
-| **F3 - Prec.** | ++f3++ | Passa al titolo precedente. |
-| **F4 - Succ.** | ++f4++ | Passa al titolo successivo. |
-| **F5 - Cerca** | ++f5++ | Apre l'elenco dei titoli. |
-| **F6 - Elimina** | ++f6++ | Cancella il titolo, previa conferma. |
+| **F3 - Prec.** | ++f3++ | Passa al titolo precedente. Sul primo emette un segnale acustico e resta lì. |
+| **F4 - Succ.** | ++f4++ | Passa al titolo successivo. Sull'ultimo emette un segnale acustico e resta lì. |
+| **F5 - Cerca** | ++f5++ | Apre la ricerca: si cerca per numero, data, scadenza o cliente, e la maschera si porta sul primo titolo da quel valore in poi (sull'ultimo, se non ce ne sono). Da lì **F3** e **F4** scorrono in quell'ordine. |
+| **F6 - Elimina** | ++f6++ | Cancella il titolo, previa conferma, e passa al seguente (al precedente, se era l'ultimo). La maschera si chiude solo quando non resta nessun titolo. |
+| **F7 - Resp** | ++f7++ | Solo in **Modifica**. Registra il titolo come respinto dalla banca: l'importo torna disponibile sulla banca e in prima nota si scrive il movimento con la causale **Titoli non Accettati**. Vale per i titoli con la **Banca** e non ancora pagati, insoluti, rinnovati o respinti. |
 | **Ricarica** | | Rilegge il titolo dall'archivio, abbandonando le modifiche non salvate. |
 
 Valgono inoltre:
@@ -133,7 +134,9 @@ dopo.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
-| *Confermi la Cancellazione....* | Conferma richiesta da **F6 - Elimina**. | Rispondi **Sì** per eliminare il titolo. |
+| *Confermi la Cancellazione...* | Conferma richiesta da **F6 - Elimina**. | Rispondi **Sì** per eliminare il titolo. |
+| *Il codice del Sottoconto non è valido o disponibile.* | Salvando un titolo con la **Banca**, o con **F7 - Resp**, il programma scrive il movimento in prima nota sul sottoconto della banca, che nel piano dei conti dell'anno non c'è. Succede con le banche che non esistono più come sottoconto. | Scegli una banca che ha il suo sottoconto, oppure crea il sottoconto nel [piano dei conti](conti.md). Il titolo non viene salvato. |
+| *Il codice della Causale Contabile non è valido o disponibile.* | Nei parametri contabili della ditta manca la causale che serve all'operazione: **Invio Titoli** per i titoli con banca, **Titoli non Accettati** per **F7 - Resp**, **Titoli Insoluti** e **Titoli Rinnovati** in **Gestione Titoli Scaduti**. | Indica la causale in [Ditte, scheda Parametri Contabili](../anagrafiche/ditte.md#scheda-parametri-contabili). L'operazione non viene registrata. |
 | *Il record è stato modificato da un altro nodo della rete.* | Un altro utente ha salvato lo stesso titolo mentre lo modificavi. | Premi **Ricarica**, verifica cosa è cambiato e rifai le tue modifiche. |
 | *Il record è stato cancellato da un altro nodo della rete.* | Un altro utente ha eliminato il titolo mentre lo modificavi. | La maschera si chiude: non c'è più nulla da salvare. |
 
@@ -144,7 +147,7 @@ dopo.
     Nello stesso menu ci sono altre due voci — **Gestione Titoli Scaduti** e
     **Gestione Titoli Attivi** — che aprono **la stessa finestra**, con un
     contenuto diverso: la prima mostra i soli titoli **scaduti**, la seconda
-    mostra anche quelli **ancora in corso**.
+    mostra anche quelli **ancora in corso**, uno per riga.
 
     Tutte e due, prima di aprirsi, fanno una pulizia: i titoli scaduti che non
     sono stati presentati in banca vengono **tolti dal castelletto**, così la
