@@ -161,8 +161,64 @@ dei flussi restano quelli di prima, carattere per carattere. Le
 leggono direttamente i file `.xlsx`, che la finestra di scelta propone per
 primi.
 
+**[Ricalcolo Saldi Contabili più veloce](../moduli/utility/manutenzione-archivi.md).**
+**Utility ▸ Ricalcolo Saldi Contabili** non riscrive più i movimenti uno per uno:
+somma le righe e le testate di prima nota dell'anno e scrive una sola volta
+ogni saldo. Su un anno di circa 7.600 movimenti è passato da quasi un'ora a meno
+di quattro minuti. Il ricalcolo è un'operazione unica: se si interrompe,
+restano i saldi di prima. Nella versione Studio gli avvisi sui movimenti che
+non si possono aggiornare non fermano più l'elaborazione, ma si vedono tutti
+insieme alla fine.
+
+**[Importazione degli archivi da c-tree a PostgreSQL più veloce](../introduzione/primo-accesso.md).**
+L'importazione scrive le righe in modo più diretto e, nelle tabelle più grandi,
+prepara una volta sola la scrittura di ogni tabella invece di rifarla a ogni
+riga: movimenti di magazzino, documenti e loro righe, prima nota con le righe
+IVA, articoli con contatori, barcode, ubicazioni, assortimenti, codici fornitore
+e listini fornitori, clienti, fornitori, destinazioni, comuni, tabelle, listini
+e variazioni di listino, scadenze, distinte di incasso e di pagamento, totali
+dei conti, dell'IVA e degli agenti, provvigioni, scontrini, righe delle
+promozioni, picking. Su un archivio di prova di circa 365.000 righe è passata da
+22 a 13 minuti. I dati importati e le righe scartate sono gli stessi di prima.
+Durante l'importazione di queste tabelle la finestra di attesa mostra quante
+righe sono state importate sul totale, per esempio «Importazione Articoli
+[ 52.000 di 105.874 ]...», e quante sono state scartate, se ce ne sono.
+
+**[Studio: le procedure personali lavorano in SQL](../moduli/versioni/procedure-personali/titoli-e-analisi.md).**
+**Solo Studio.** Titoli e gestione dei titoli scaduti, sospesi e anticipazioni
+varie, incassi e rettifiche di clienti e fornitori, incassi con emissione
+fattura, analisi cassa e banche con il riepilogo del giorno, registrazione dei
+crediti, addebiti mensili, generazione e rimozione dei sottoconti annuali,
+riporti annuali dei clienti, variazione dei sottoconti e stampa selettiva dei
+clienti leggono e scrivono l'archivio in SQL, come il resto di Facile, e
+funzionano anche sugli archivi PostgreSQL. Gli importi che **Analisi Cassa e
+Banche** ripropone (saldo accantonamenti e debito TFR) restano quelli
+dell'ultima analisi della ditta e dell'anno, anche dopo l'aggiornamento.
+
 ### Correzioni
 
+- **[Fattura con un prodotto fiscale preso da un carico dell'anno prima](../moduli/vendite/documento-di-vendita.md).**
+  **Solo Fiscali.** Con gli archivi in SQL una fattura che scaricava i fogli da un
+  carico fiscale di un anno precedente non si emetteva: il carico si cercava con
+  l'anno della fattura e il programma rispondeva «Il record richiesto non è
+  presente in archivio.». Ora si
+  cerca con l'anno del carico.
+- **[Modifica Carichi Fiscali](../moduli/magazzino/carico-merci.md): scorrimento ed eliminazione.**
+  **Solo Fiscali.** **F4 - Succ.** passava al carico successivo in ordine di
+  codice articolo invece che di anno e numero, saltando carichi; dopo
+  **F6 - Elimina** del primo carico la maschera mostrava l'ultimo. Ora i carichi
+  si scorrono in ordine di anno e numero e, eliminato il primo, si passa al
+  successivo.
+- **Importazione su PostgreSQL dei carichi fiscali degli anni prima del 2011.**
+  **Solo Fiscali.** L'importazione dall'archivio c-tree scartava tutti i carichi
+  fiscali degli anni prima del 2011, anche quelli con fogli ancora da scaricare.
+  Ora entrano tutti. Nello stesso database, inoltre, la seconda ditta importata
+  poteva vedersi rifiutare i carichi senza titolare, delegato o fornitore.
+- **[Acquisizione Incassi Agente](../moduli/scadenze/distinte-incasso-pagamento.md#registrare-gli-incassi-raccolti-dallagente) su PostgreSQL.**
+  Confermando una distinta di incasso pagata con un assegno postdatato, cioè
+  con la data dell'assegno, la conferma non veniva salvata: la distinta restava
+  nell'elenco di quelle da confermare e non passava nel credito circolante. Ora
+  si conferma come sugli archivi c-tree.
 - **[Nuovo esercizio](../moduli/utility/esercizi-e-chiusure.md#aprire-lanno-nuovo) su PostgreSQL.**
   L'apertura dell'anno nuovo si fermava con l'errore «nessuna partizione della
   relazione "artcount" trovata per la riga»: le tabelle divise per anno non
@@ -292,6 +348,52 @@ primi.
   il controllo guarda i movimenti della partita.
 - **Esportazione delle fatture con data di inizio.** L'esportazione si fermava
   con un errore SQL. Ora estrae le fatture modificate nel periodo.
+
+- **Accesso a un archivio PostgreSQL senza la ditta 1.** Se nell'archivio la
+  prima ditta non era la numero 1, l'accesso si fermava con *Il record
+  richiesto non è presente in archivio.* e la finestra di accesso si
+  ripresentava. Ora il programma passa alla prima ditta presente.
+- **Studio su PostgreSQL: accesso.** **Solo Studio.** Con il database
+  PostgreSQL l'accesso si fermava sempre con *Diritti Insufficienti per
+  Eseguire il Programma!*: il controllo guardava il gruppo dell'utente del
+  server c-tree, che con PostgreSQL non c'è. Ora sugli archivi PostgreSQL
+  l'accesso lo regolano solo gli utenti di Facile.
+- **Studio su PostgreSQL: archivio dei clienti.** **Solo Studio.** Con il
+  database PostgreSQL l'accesso con **Crea/Aggiorna** si fermava con un errore
+  SQL alla creazione dell'archivio dei clienti, che inoltre sarebbe nato senza
+  i campi aggiunti negli ultimi anni. Ora l'archivio si crea completo. Anche
+  l'importazione da un archivio c-tree non copiava i clienti, pur dicendo di
+  averli importati senza errori, e di conseguenza scartava i dati annuali dei
+  clienti e i movimenti di prima nota che li riguardano: ora li copia tutti.
+- **Studio: causale della registrazione crediti.** **Solo Studio.** In
+  **Registrazione Crediti** e **Registrazione Debiti** il programma controllava
+  la causale **Registraz. Crediti** dei parametri contabili, ma il movimento di
+  prima nota usciva con la prima causale dell'archivio. Ora usa la causale
+  indicata. Vedi [Crediti e incassi](../moduli/versioni/procedure-personali/crediti-e-incassi.md#registrazione-crediti).
+- **Ricalcolo Saldi Contabili: IVA ventilata e anno precedente.** Il ricalcolo
+  non azzerava imponibile e imposta dell'IVA ventilata prima di risommarli, e a
+  ogni ricalcolo li raddoppiava. Inoltre risommava sui totali IVA dell'anno
+  precedente i movimenti di gennaio con l'IVA di competenza di dicembre, senza
+  averli azzerati. Ora entrambi i totali tornano giusti.
+- **Studio: Ricalcolo Saldi Contabili su PostgreSQL.** **Solo Studio.** La
+  versione Studio usava ancora il vecchio ricalcolo, che con PostgreSQL non
+  funzionava. Ora usa quello di tutte le altre versioni.
+- **Studio: F7 - Resp nei titoli.** **Solo Studio.** In **Titoli ▸ Modifica**
+  il pulsante **F7 - Resp** della barra non faceva nulla: funzionava solo il
+  tasto ++f7++. Ora funzionano tutti e due. Vedi [Titoli](../moduli/contabilita/titoli.md#pulsanti-e-comandi).
+- **Studio: scorrimento di titoli e sospesi.** **Solo Studio.** Nei titoli e
+  nei sospesi **F3 - Prec.** e **F4 - Succ.** sul primo o sull'ultimo record
+  chiudevano la maschera; ora emettono un segnale e la lasciano aperta. Dopo
+  **F6 - Elimina** si passa al record seguente, o al precedente se era
+  l'ultimo. Vedi [Titoli](../moduli/contabilita/titoli.md#pulsanti-e-comandi).
+- **Studio: Gestione Titoli Attivi.** **Solo Studio.** I titoli ancora in corso
+  finivano tutti sulla stessa riga della griglia, e se ne vedeva solo l'ultimo
+  (il saldo in basso invece li contava tutti). Ora ognuno ha la sua riga.
+- **Studio: riepilogo del giorno.** **Solo Studio.** Se nelle
+  [impostazioni della postazione](../moduli/utility/impostazioni-postazione.md#impostazione-stampanti)
+  non erano indicate le **Righe** della stampante testo, il riepilogo di
+  **Analisi Cassa e Banche** si bloccava. Ora usa 66 righe, come le altre
+  stampe in modalità testo.
 
 ### Voci tolte
 

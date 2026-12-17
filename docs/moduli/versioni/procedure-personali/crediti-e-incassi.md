@@ -56,6 +56,11 @@ Il singolo credito, a mano.
 | **Contropartita** | Mastro, conto e sottoconto su cui va il ricavo. |
 | **Descrizione** | Che cosa si sta addebitando. |
 
+Con ++f2++ la registrazione finisce in prima nota con la causale
+**Registraz. Crediti** indicata nei
+[parametri contabili della ditta](../../anagrafiche/ditte.md#scheda-parametri-contabili):
+il cliente in dare e la contropartita in avere.
+
 !!! tip "«Fisso» e «Importo» non sono la stessa cosa"
 
     **Importo** è quanto vale questa registrazione. **Fisso** è invece il valore
