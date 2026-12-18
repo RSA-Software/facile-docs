@@ -87,7 +87,7 @@ collegamenti e i lavori pianificati c'è il parametro `/dbFAIRCOM` o
 chiedono; Facile Hotel su PostgreSQL non ha più bisogno del server c-tree
 acceso.
 
-**[Facile TS nella versione Ortofrutta](../moduli/versioni/ortofrutta/index.md).**
+**[Facile TS nella versione Ortofrutta](../moduli/facilets/avvio.md#il-tipo-di-database).**
 Facile TS, il programma a tocco per gli ordini e i carichi, ha la stessa
 finestra di accesso di Facile, con la scelta fra **FairCom c-tree** e
 **PostgreSQL**, e prende il tema scelto dall'utente. Su PostgreSQL utente e
@@ -95,6 +95,106 @@ password si controllano nell'archivio, senza bisogno del server c-tree, e il
 collegamento è lo stesso di Facile. Il database si può indicare anche con
 `/dbFAIRCOM` o `/dbPOSTGRESQL`, oppure con `database=` nella sezione `[LOGIN]`
 del file di configurazione.
+
+**[FacileTS: interfaccia nuova, a tocco, e archivi SQL](../moduli/facilets/index.md).**
+**Solo Ortofrutta.** FacileTS è rifatto da capo per gli schermi touch da
+1024×768 in su, e lavora in SQL: oltre che su FairCom c-tree gira anche sugli
+archivi **PostgreSQL**. Si parte da una
+[pagina iniziale](../moduli/facilets/pagina-iniziale.md) a riquadri, nello
+stile della pagina iniziale di Facile, da cui si apre ogni funzione e a cui si
+torna chiudendola; il programma si chiude solo con **Fine lavoro**. Le
+schermate occupano tutto lo schermo, con tasti grandi, un tastierino accanto a
+colli, quantità e prezzi e i colori del tema di Facile. Il manuale ha ora una
+[sezione per FacileTS](../moduli/facilets/index.md), con il
+[file di configurazione di esempio](../moduli/facilets/avvio.md#il-file-di-configurazione)
+da scaricare. Cosa cambia per chi già lo usava:
+
+- **Una schermata dove prima ce n'erano diverse.**
+  [Gestione ordini](../moduli/facilets/gestione-ordini.md) mostra clienti,
+  ordini e righe insieme; [Nuovo ordine](../moduli/facilets/nuovo-ordine.md)
+  raccoglie fido, scaduti, note, destinazione e registro;
+  [Carico ordini](../moduli/facilets/carico-ordini.md) mostra ordini e righe con
+  il ricevuto sull'ordinato; la [pesatura](../moduli/facilets/pesatura.md) ha le
+  pesate, i totali e le etichette accanto alla bilancia; l'[Inserimento
+  ordini](../moduli/facilets/inserimento-ordini.md) è una procedura sola in
+  cinque passi, con la barra dei passi in alto.
+- **La funzione d'avvio si sceglie nelle
+  [Impostazioni](../moduli/facilets/impostazioni.md)**: pagina iniziale, Ordini
+  touch o Carico ordini, scritta come `newtouch=` nel file di configurazione
+  della postazione. Il vecchio parametro `-of` vale ancora se `newtouch=` manca.
+  Dalle Impostazioni spariscono le tendine **Stampante** e **SmartCard**, che il
+  programma non usava.
+- **[Tastiera a schermo](../moduli/facilets/ricerche.md#la-tastiera-a-schermo)
+  nuova**, a tasti grandi, che si apre dal tasto accanto alle ricerche al posto
+  della tastiera virtuale di prima.
+- **La ricerca parte da sola dal terzo carattere**, appena si smette di
+  scrivere, nelle ricerche di clienti e articoli; ++enter++ cerca subito.
+- **Non si leggono più** `width` e `height` né i colori `color_r`, `color_g`,
+  `color_b` del file di configurazione, e nemmeno i parametri `-w` e `-h`: le
+  schermate sono a tutto schermo nei colori del tema. Si possono togliere dai
+  file delle postazioni.
+- **Nuovo ordine:** fra le destinazioni c'è sempre la **Sede del cliente**,
+  anche quando il cliente ha delle destinazioni; i registri si scelgono fra
+  **A**, **B** e **C**.
+- **Ultimi prezzi** è un tasto, nella riga ordine e nell'Inserimento ordini;
+  prima era un doppio clic nascosto. La colonna si chiama **Prezzo**.
+- **Pesatura:** origine e imballo mancanti sono in rosso e un messaggio dice
+  cosa manca, al posto del solo segnale acustico; i tasti **Pallet** e
+  **Colli** stampano le etichette della pesata scelta o di tutte; uscendo con
+  pesate non confermate il programma chiede conferma anche con ++esc++. Pesi e
+  quantità arrivano a 99.999,999.
+- **Il blocco delle cancellazioni** della scheda dell'utente vale anche in
+  FacileTS, come in Facile: un utente bloccato non toglie righe con
+  **Elimina** di [Gestione ordini](../moduli/facilets/gestione-ordini.md) né
+  con **Elimina riga** di [Ordini in
+  lavorazione](../moduli/facilets/ordini-in-lavorazione.md). Il blocco segue
+  l'utente collegato, anche dopo **Cambia operatore**.
+
+Corretti, insieme, i difetti che si vedevano a video:
+
+- **Inserimento ordini:** la riga va nell'ordine aperto del cliente anche quando
+  è già emesso: l'ordine si riapre e si riemette, invece di aprirne uno nuovo.
+- **Inserimento ordini:** l'avviso *Q.ta difforme dalla media !* confronta la
+  quantità con **colli × peso medio di un collo**; prima la confrontava con il
+  peso di un collo solo.
+- **Inserimento ordini:** le partite del fornitore sono solo quelle dell'anno
+  di lavoro, come gli articoli; le foto degli articoli della partita si vedono;
+  l'origine presa dalla terza classificazione dell'articolo è quella giusta.
+- **Riga ordine:** l'origine scelta si salva come origine; prima su c-tree
+  finiva su un'altra tabella e su PostgreSQL si perdeva.
+- **Input veloce:** premendo ++f2++ subito dopo aver scritto l'articolo si
+  salvava una riga senza articolo. Ora l'articolo si controlla sempre, e un
+  codice che non esiste dà *Attenzione! Articolo Inesistente*.
+- **Pesatura:** la tara di un imballo pesato in grammi era moltiplicata per
+  mille invece che divisa, e anche ettogrammi, quintali e tonnellate davano una
+  tara sbagliata: ora 1 hg è 0,1 kg, 1 quintale 100 kg e 1 tonnellata 1.000 kg; il carico confermato riportava il numero dell'ordine
+  al posto della sua data; uscendo senza confermare restava un carico vuoto.
+- **Carico ordini:** il rosso e il grassetto delle righe ricevute in parte
+  finivano sull'ultima riga dell'elenco; ora sono sulla riga giusta. Un ordine
+  ricevuto per intero, o anche di più, è **Ricevuto** e non **In parte**.
+- **Ordini in lavorazione:** dopo aver tolto una riga, i colori delle righe
+  rimaste erano quelli della riga tolta. Ora sono i loro.
+- **Gli ordini dei clienti restano sempre emessi, e la giacenza cala sempre.**
+  L'[Input veloce](../moduli/facilets/input-veloce.md) lasciava salvato
+  l'ordine del giorno se era salvato; **F4 - Nuovo ordine** di [Gestione
+  ordini](../moduli/facilets/gestione-ordini.md), uscendo senza righe,
+  lasciava un ordine vuoto, che ora si cancella (come l'ordine nuovo la cui
+  prima riga non si salva); togliendo una riga, una riga non più trovata o un
+  errore a metà potevano lasciare salvato un ordine emesso, cioè senza scalare
+  la giacenza. Ora un ordine riaperto da FacileTS torna sempre **Emesso**; un
+  ordine salvato, magari in modifica in Facile, non si emette uscendo senza
+  salvare. In
+  Gestione ordini e in [Ordini in
+  lavorazione](../moduli/facilets/ordini-in-lavorazione.md) l'ordine resta
+  emesso mentre la riga è aperta e si riapre solo al salvataggio. Se
+  l'emissione non riesce, l'avviso *L'ordine n. …/… non è stato emesso: la
+  giacenza non è aggiornata* lo dice.
+- **Un doppio tocco non ripete più il comando.** Su **F4 - Pallet** e **F5 -
+  Colli** della [pesatura](../moduli/facilets/pesatura.md) stampava due volte
+  le etichette, su **F2 - Pesa e carica** poteva aprire due pesature della
+  stessa riga, su un riquadro della pagina iniziale due funzioni una sopra
+  l'altra. Ora i tasti che aprono una finestra, stampano o registrano
+  ignorano il secondo tocco finché il primo non ha finito.
 
 **[Barra nuova nei riquadri di testo formattato](../introduzione/interfaccia.md#il-riquadro-di-testo-formattato).**
 Le note, il testo delle email e gli altri riquadri di scrittura hanno una
@@ -394,6 +494,82 @@ dell'ultima analisi della ditta e dell'anno, anche dopo l'aggiornamento.
   non erano indicate le **Righe** della stampante testo, il riepilogo di
   **Analisi Cassa e Banche** si bloccava. Ora usa 66 righe, come le altre
   stampe in modalità testo.
+- **Aggiornamento degli archivi c-tree di un anno precedente.** Entrando in un
+  anno di prima della 2026 B07 (per esempio il 2025), l'aggiornamento degli
+  archivi mostrava un errore SQL -20005 sulla tabella dei collegamenti tra
+  fatture e SAL, che in quell'anno non c'era ancora. Ora quel passo si salta:
+  in un anno così non ci sono collegamenti da sistemare.
+- **[Cerca Clienti](../moduli/anagrafiche/anagrafica-clienti.md#ritrovare-e-modificare-un-cliente): saldi, clienti cessati e filtro.**
+  Sugli archivi PostgreSQL, e su quelli c-tree fino a 50.000 clienti, l'elenco
+  mostrava **Dare**, **Avere** e **Saldo** senza i centesimi; i clienti cessati
+  comparivano in rosso, e sui touch le righe si allargavano, solo quando
+  l'elenco mostrava anche i saldi. Con l'elenco in ordine di codice, inoltre,
+  il filtro **TUTTI** / **ATTIVI** / **CESSATI** non aggiornava l'elenco. Ora i
+  saldi hanno i centesimi, i cessati sono sempre in rosso e il filtro si
+  applica anche in ordine di codice, restando sul cliente evidenziato.
+- **[Cerca articoli](../moduli/anagrafiche/cerca-articoli.md#i-caratteri-jolly-nella-descrizione): il punto interrogativo sugli archivi c-tree.**
+  Il carattere jolly `?` nella **Descrizione** non trovava nulla, perché veniva
+  cercato come un punto interrogativo vero. Ora vale un carattere qualsiasi,
+  come sugli archivi PostgreSQL.
+- **[Cerca articoli](../moduli/anagrafiche/cerca-articoli.md#colonne-dellelenco): il prezzo in rosso nelle installazioni DGC.**
+  Sugli archivi PostgreSQL, nelle installazioni avviate con il parametro
+  **DGC**, il prezzo in rosso degli articoli con modifiche da trasferire
+  compariva su righe a caso. Ora compare sugli articoli giusti.
+- **Ricerca articoli dai documenti: esistenza, articoli fuori assortimento e
+  clessidra.** Nella ricerca che si apre col comando **Articoli** di un
+  [documento](../moduli/vendite/documento-di-vendita.md), e da carichi e
+  promozioni, l'esistenza era quella del deposito della ditta anche quando la
+  ricerca lavorava su un altro deposito; ora è quella del deposito indicato
+  nella ricerca, e anche **Solo Articoli con Esistenza Positiva** guarda quel
+  deposito. Il rosso degli articoli fuori assortimento finiva sulla riga
+  evidenziata invece che su quella dell'articolo. Premendo **F5 - Cerca** senza
+  aver cambiato nulla, infine, il puntatore restava a clessidra.
+
+- **Articoli con il peso in ettogrammi.** Quando Facile portava in chili il peso
+  di un articolo indicato in ettogrammi (**Hg.**), lo divideva per cento invece
+  che per dieci: il peso risultava dieci volte più piccolo. Ora un ettogrammo
+  vale un decimo di chilo dappertutto, come già nei collegamenti con i negozi
+  online. Erano sbagliati, per questi articoli:
+    - negli [ordini tabacchi](../moduli/ordini/ordini-tabacchi.md) il peso della
+      stecca, le scorte minima e massima, l'esistenza in chili, il controllo
+      delle quantità ordinabili e il foglio Excel dell'ordine;
+    - negli ordini e nei carichi delle tabaccherie il passaggio fra chili e
+      pezzi: quantità, prezzo e ordinato al fornitore, anche quando l'ordine
+      diventa carico o fattura e quando si carica il file del fornitore;
+    - la provvigione calcolata con la
+      [competenza al chilo](../moduli/anagrafiche/agganci-trasferimento-documenti.md)
+      dell'agente e la commissione a peso, dieci volte più basse;
+    - il peso sulle etichette di tracciabilità commerciale stampate dal
+      documento, che invece era cento volte più grande;
+    - nella versione Ortofrutta, il peso degli imballaggi e dei componenti nelle
+      lavorazioni.
+- **Unità di peso dei documenti sugli archivi PostgreSQL.** Sugli archivi
+  PostgreSQL l'unità di peso delle righe e del piede dei
+  [documenti](../moduli/vendite/documento-di-vendita.md) veniva salvata in
+  maiuscolo (**KG.**, **GR.**) e, riaprendo il documento, Facile non la
+  riconosceva più. Il peso totale del documento non contava le righe in grammi,
+  ettogrammi e chili; negli ordini e nei carichi delle tabaccherie il passaggio
+  fra chili e pezzi non scattava; la casella dell'unità di peso restava vuota
+  nella riga, e nel piede del documento mostrava **Gr.** al posto di **Hg.** e
+  **Kg.**. Ora l'unità si salva come si sceglie (**Gr.**, **Hg.**, **Kg.**), e
+  quella dei documenti già salvati in maiuscolo viene riconosciuta lo stesso.
+- **Altre conversioni dell'unità di peso.** Correggendo gli ettogrammi sono
+  venuti fuori altri errori nelle conversioni del peso:
+    - sulle etichette di tracciabilità commerciale stampate dal
+      [documento](../moduli/vendite/documento-di-vendita.md), il peso degli
+      articoli in grammi era un milione di volte più grande, quello in quintali
+      circa cento volte più piccolo e quello in tonnellate un milione di volte
+      più piccolo: ora tutti i pesi sono portati in chili;
+    - nella commissione a peso, calcolata con la
+      [competenza al chilo](../moduli/anagrafiche/agganci-trasferimento-documenti.md),
+      un articolo pesato in grammi (**Gr.**) contava ogni grammo come un chilo,
+      e la commissione risultava mille volte più alta;
+    - nelle vendite ricevute dalle [bilance](../moduli/casse-bilance/bilance.md)
+      Dibal ed Elga e nello
+      [scontrino della bilancia passato in cassa](../moduli/vendite/vendita-al-banco.md#passare-in-cassa-lo-scontrino-di-una-bilancia)
+      dalle bilance Dibal, la quantità degli articoli pesati in grammi poteva
+      risultare mille volte più piccola. La bilancia manda il peso in grammi, e
+      ora per questi articoli resta così.
 
 ### Voci tolte
 
