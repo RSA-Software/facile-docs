@@ -34,6 +34,7 @@ versione è stata compilata per quel settore**.
 | [Procedure Personali](procedure-personali/index.md) | Studio | Crediti verso i clienti, incassi e rettifiche, titoli, sospesi e analisi dello studio. |
 | [Energy](energy/index.md) | Energy | Un ramo di menu intero: il registro telematico dei prodotti energetici, i flussi per l'Agenzia delle Dogane, accise e ravvedimenti. |
 | [Ortofrutta](ortofrutta/index.md) | Ortofrutta | Un ramo di menu intero: le partite in conto deposito, la chiusura della vendita, gli estratti, gli ordini delle catene e gli imballaggi. |
+| [FacileTS](../facilets/index.md) | Ortofrutta | Il programma a tocco per gli ordini dei clienti al banco e per il carico e la pesatura della merce in arrivo. Non è un menu di Facile ma un programma a parte. |
 
 ## Cosa invece è di tutti
 

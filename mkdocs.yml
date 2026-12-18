@@ -384,6 +384,22 @@ nav:
           - Chiusura della vendita: moduli/versioni/ortofrutta/chiusura-vendita.md
           - Estratti e schede: moduli/versioni/ortofrutta/estratti-e-schede.md
           - Ordini cumulativi e imballaggi: moduli/versioni/ortofrutta/ordini-e-imballaggi.md
+      # FacileTS non e' una voce del menu: e' il programma a tocco della versione Ortofrutta,
+      # con il suo eseguibile. Il ramo sta qui, accanto a Ortofrutta.
+      - FacileTS:
+          - moduli/facilets/index.md
+          - Avvio e file di configurazione: moduli/facilets/avvio.md
+          - Pagina iniziale: moduli/facilets/pagina-iniziale.md
+          - Gestione ordini: moduli/facilets/gestione-ordini.md
+          - Riga ordine: moduli/facilets/riga-ordine.md
+          - Nuovo ordine: moduli/facilets/nuovo-ordine.md
+          - Inserimento ordini: moduli/facilets/inserimento-ordini.md
+          - Ordini in lavorazione: moduli/facilets/ordini-in-lavorazione.md
+          - Input veloce: moduli/facilets/input-veloce.md
+          - Carico ordini: moduli/facilets/carico-ordini.md
+          - Pesatura: moduli/facilets/pesatura.md
+          - Impostazioni: moduli/facilets/impostazioni.md
+          - Ricerche, tastiera e ultimi prezzi: moduli/facilets/ricerche.md
   - Appendici:
       - Glossario: appendici/glossario.md
       - Messaggi di errore: appendici/messaggi-errore.md

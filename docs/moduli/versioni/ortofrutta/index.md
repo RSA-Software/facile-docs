@@ -63,4 +63,5 @@ paga il cliente, e **il prezzo fornitore**, che va al produttore: la differenza
 ## Vedi anche
 
 - [Carico Merci](../../magazzino/carico-merci.md) — dove nasce la partita
+- [FacileTS](../../facilets/index.md) — il programma a tocco per gli ordini e il carico della merce
 - [Versioni specifiche](../index.md)
