@@ -570,6 +570,13 @@ dell'ultima analisi della ditta e dell'anno, anche dopo l'aggiornamento.
       dalle bilance Dibal, la quantità degli articoli pesati in grammi poteva
       risultare mille volte più piccola. La bilancia manda il peso in grammi, e
       ora per questi articoli resta così.
+- **Ortofrutta: totali della partita creata da una
+  [richiesta offerta](../moduli/ordini/richieste-offerta.md).** **Solo Ortofrutta.**
+  Salvando la richiesta offerta, il [carico merci](../moduli/magazzino/carico-merci.md)
+  della partita veniva creato o aggiornato con i totali (imponibile, IVA, totale,
+  quantità e colli) vuoti oppure ancora quelli di prima: tornavano giusti solo
+  risalvando il carico. Ora i totali si calcolano sulle righe appena caricate,
+  come quando si salva il carico dalla sua maschera.
 
 ### Voci tolte
 
