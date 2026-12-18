@@ -295,6 +295,26 @@ funzionano anche sugli archivi PostgreSQL. Gli importi che **Analisi Cassa e
 Banche** ripropone (saldo accantonamenti e debito TFR) restano quelli
 dell'ultima analisi della ditta e dell'anno, anche dopo l'aggiornamento.
 
+**Ricerca articoli dai documenti: descrizione, fornitore ed elenchi lunghi.**
+Nella ricerca che si apre col comando **Articoli** di un
+[documento](../moduli/vendite/documento-di-vendita.md), e da carichi e
+promozioni, la **Descrizione** scritta senza caratteri jolly trova gli articoli
+che *cominciano* con quel testo: prima trovava solo quelli con la descrizione
+identica (`COCA` non trovava `COCA COLA`). Sugli archivi PostgreSQL la
+**Descrizione** trova invece le parole in qualunque punto delle due righe,
+ignorando punti, spazi e simboli (`rochas edt` trova
+`MADAME ROCHAS EDT 100 ML VAPO`), e lo stesso vale per la descrizione del
+**Fornitore**. **Solo Articoli con Esistenza Positiva** è molto più veloce sugli
+archivi grandi. Quando gli articoli che rispondono alla ricerca sono più di
+2.000, si vedono i primi 2.000 in ordine di descrizione e sotto l'elenco compare
+*Mostrati i primi 2.000 articoli: restringi la ricerca per vederli tutti.*
+
+**[Fornitori](../moduli/anagrafiche/anagrafica-fornitori.md): ricerca per
+parole.** Sugli archivi PostgreSQL la **Descrizione** dell'elenco dei fornitori
+trova le parole in qualunque punto della ragione sociale, ignorando punti,
+spazi e simboli: `comedil` trova `CO.M.EDIL SRL`, `rsa capizzi` trova
+`R.S.A. S.A.S. DI CAPIZZI`.
+
 ### Correzioni
 
 - **[Fattura con un prodotto fiscale preso da un carico dell'anno prima](../moduli/vendite/documento-di-vendita.md).**
