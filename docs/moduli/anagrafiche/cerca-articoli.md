@@ -65,6 +65,33 @@ articoli cancellati, chi vede i `CANCELLATI` vede solo quelli, chi vede
 L'elenco si apre già posizionato sull'articolo da cui parti — quello caricato
 nell'anagrafica, o quello scritto nel campo — e con la riga evidenziata.
 
+### Scorrere l'elenco
+
+L'elenco non legge tutto l'archivio: legge gli articoli vicini a quello che
+stai guardando e, mentre scorri con le frecce, ++page-down++ e ++page-up++ o con
+la rotella, aggiunge quelli che seguono o che precedono. Per questo si apre
+subito anche con centinaia di migliaia di articoli.
+
+La **barra di scorrimento** verticale dell'elenco dice a che punto
+dell'archivio sei, non delle righe lette. Sugli archivi grandi la posizione è
+approssimata:
+trascinando la barra a metà ti porti a metà circa dell'archivio, non su una
+riga precisa. Quando l'elenco è ristretto da una ricerca a non più di 10.000
+articoli, la posizione è esatta.
+
+| Per andare | Premi |
+|---|---|
+| al primo articolo dell'archivio | ++ctrl+home++ |
+| all'ultimo articolo dell'archivio | ++ctrl+end++ |
+
+I numeri a sinistra delle righe contano gli articoli letti, non la posizione
+nell'archivio.
+
+Lo stesso vale per **Cerca Clienti** e **Cerca Fornitori**. Se un elenco si
+comporta in modo strano, la casella **Ricerca Clienti, Articoli e Fornitori
+Classica** delle [Impostazioni Postazione](../utility/impostazioni-postazione.md)
+lo riporta a come funzionava prima.
+
 ### Colonne dell'elenco
 
 | Colonna | Contenuto |
@@ -105,7 +132,7 @@ parte quando esci dal campo, con ++enter++ o ++tab++.
 | **Cod. Fornitore** | | Gli articoli il cui codice presso il fornitore comincia con il testo scritto. | testo |
 | **Gruppo** | | Gli articoli il cui gruppo comincia con il testo scritto. ++f10++, ++space++ o doppio clic aprono la tabella dei gruppi, posizionata sul gruppo che comincia con il testo scritto. | testo |
 | **Codice** | | Porta l'elenco in ordine di codice e si posiziona sul codice scritto, o sul primo che lo segue. Non restringe l'elenco. | testo |
-| **Descrizione** | | Gli articoli la cui descrizione comincia con il testo scritto. Accetta i caratteri jolly: vedi sotto. | testo |
+| **Descrizione** | | Gli articoli la cui descrizione comincia con il testo scritto. Sugli archivi PostgreSQL trova invece le parole scritte in qualunque punto delle due righe della descrizione, in qualunque ordine e ignorando punti, spazi e simboli: vedi sotto. Accetta i caratteri jolly. | testo |
 | **Banco - PLU** | | **Solo Megastore.** Due caselle: il numero del bancone e il PLU. Si può compilarne una sola. | numeri |
 
 Nella versione **Taglie e Colori**, sugli archivi c-tree, un **Codice** fatto
@@ -116,16 +143,37 @@ di sole cifre e più corto di sei viene completato con gli zeri davanti:
 
 I campi non si sommano: quando cerchi con uno, gli altri si svuotano.
 
-Come si comporta la ricerca dipende dall'archivio dell'installazione:
+L'elenco **si restringe** agli articoli che soddisfano il criterio. Per
+tornare all'elenco completo, cancella il campo che hai usato ed esci dal campo:
+l'elenco torna in ordine di descrizione.
 
-- sugli archivi **PostgreSQL** l'elenco **si restringe** agli articoli che
-  soddisfano il criterio, ordinati per quel criterio. Per tornare all'elenco
-  completo, cancella il campo che hai usato ed esci dal campo;
-- sugli archivi **c-tree** l'elenco resta completo: viene **riordinato** per
-  quel criterio e si **posiziona** sul primo articolo che lo soddisfa. Fa
-  eccezione la **Descrizione**, che anche qui restringe l'elenco.
+Il **Codice** fa eccezione: porta l'elenco completo in ordine di codice e si
+posiziona, senza restringere.
 
-Il **Codice** fa eccezione in tutti e due i casi: si posiziona e basta.
+Con la casella **Ricerca Clienti, Articoli e Fornitori Classica** delle
+[Impostazioni Postazione](../utility/impostazioni-postazione.md) la ricerca
+torna come nelle versioni precedenti: sugli archivi c-tree l'elenco resta
+completo, viene riordinato per quel criterio e si posiziona sul primo articolo
+che lo soddisfa (tranne con la **Descrizione**, che restringe).
+
+### Le parole nella descrizione
+
+Sugli archivi PostgreSQL la **Descrizione** non cerca l'inizio del testo ma le
+**parole**: trova gli articoli che le contengono tutte, in qualunque punto delle
+due righe della descrizione e in qualunque ordine. Punti, spazi, trattini e
+simboli non contano, e le lettere accentate valgono quanto le maiuscole:
+
+| Scrivi | Trova, per esempio |
+|---|---|
+| `KERA CHROMA` | `KERA CHROMA ABSOLU BAIN 250 ML` |
+| `TERMIQUE KERA` | `KERA CHROMA ABSOLU TERMIQUE REGENERANT 150 ML` |
+| `DG LIGHT` | `D&G LIGHT BLUE D EDT 25 ML VAPO` |
+
+Le parole di una o due lettere si possono scrivere, ma da sole rendono la
+ricerca più lenta: aggiungi una parola più lunga.
+
+Sugli archivi c-tree la **Descrizione** senza caratteri jolly trova gli
+articoli la cui prima riga *comincia* con il testo scritto.
 
 ### I caratteri jolly nella descrizione
 
@@ -142,17 +190,17 @@ Quando usi un carattere jolly, il programma non aggiunge più nulla da sé:
 `*RAME` trova solo le descrizioni che *finiscono* per «RAME». Per cercare una
 parola in mezzo, metti l'asterisco da tutte e due le parti.
 
-Sugli archivi PostgreSQL la ricerca guarda **la prima riga** della
-descrizione; sugli archivi c-tree, con i caratteri jolly, guarda tutte e due
-le righe.
+Con i caratteri jolly la ricerca guarda tutte e due le righe della
+descrizione; sugli archivi PostgreSQL, anche qui, ignorando punti, spazi e
+simboli.
 
 ## Pulsanti e comandi
 
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - OK** | ++f2++, ++enter++ o doppio clic sulla riga | Sceglie l'articolo della riga evidenziata. Aperto da **Archivi ▸ Articoli ▸ Modifica** o dall'[anagrafica](anagrafica-articoli.md), carica l'articolo nell'anagrafica; aperto da un campo, riporta lì il codice. |
-| **F3 - Nuovo** | ++f3++ | Apre l'[anagrafica articoli](anagrafica-articoli.md) per inserire un articolo nuovo. Quando la chiudi, l'elenco si riposiziona sull'ultimo articolo inserito. Compare solo a chi ha il permesso **Archivi ▸ Articoli ▸ Inserimento**, e mai quando l'elenco mostra gli articoli cancellati. |
-| **F4 - Modifica** | ++f4++ | Apre la scheda dell'articolo evidenziato per modificarlo, senza chiudere l'elenco. Quando la chiudi, l'elenco si riposiziona sull'articolo e i campi di ricerca si svuotano. Sugli archivi PostgreSQL l'elenco resta in ordine di codice se lo era, altrimenti torna in ordine di descrizione. Compare solo a chi ha il permesso **Archivi ▸ Articoli ▸ Modifica**. |
+| **F3 - Nuovo** | ++f3++ | Apre l'[anagrafica articoli](anagrafica-articoli.md) per inserire un articolo nuovo. Quando la chiudi, l'elenco torna completo e si riposiziona sull'ultimo articolo inserito. Compare solo a chi ha il permesso **Archivi ▸ Articoli ▸ Inserimento**, e mai quando l'elenco mostra gli articoli cancellati. |
+| **F4 - Modifica** | ++f4++ | Apre la scheda dell'articolo evidenziato per modificarlo, senza chiudere l'elenco. Quando la chiudi, i campi di ricerca si svuotano e l'elenco torna completo, posizionato sull'articolo: resta in ordine di codice se lo era, altrimenti torna in ordine di descrizione. Compare solo a chi ha il permesso **Archivi ▸ Articoli ▸ Modifica**. |
 | **F5 - Vendite** | ++f5++ | Apre *Ultime Vendite Art.*: le ultime vendite dell'articolo evidenziato. Pulsante e tasto ci sono solo per chi ha il permesso **Vendite ▸ Vendita** o **Vendite ▸ Pos Touchscreen**. |
 | **F6 - Acquisti** | ++f6++ | Apre *Ultimi Acquisti Art.*: gli ultimi acquisti dell'articolo evidenziato. Pulsante e tasto ci sono solo per chi ha il permesso **Magazzino ▸ Nuovo Carico Merci** o **Modifica Carico Merci**; per gli utenti a cui i costi sono preclusi il comando non fa nulla. |
 | **F7 - Foto** | ++f7++ | Apre la *Gestione immagini articoli* dell'articolo evidenziato. |
@@ -179,7 +227,9 @@ Valgono inoltre in tutta la maschera:
 
 1. Apri l'elenco, per esempio da **Menu ▸ Archivi ▸ Articoli ▸ Modifica**.
 2. Fai clic in **Descrizione**.
-3. Scrivi la parola che ricordi fra due asterischi, per esempio `*MAGLIATO*`.
+3. Scrivi la parola che ricordi. Sugli archivi PostgreSQL basta la parola,
+   per esempio `MAGLIATO`; sugli archivi c-tree mettila fra due asterischi,
+   `*MAGLIATO*`.
 4. Premi ++enter++: l'elenco mostra solo gli articoli che contengono la
    parola.
 5. Evidenzia la riga che cerchi e premi **F2 - OK**.
@@ -232,8 +282,8 @@ Le note di un articolo sono un documento Word, uno per articolo.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
-| *Corrispondenza univoca non trovata !* | Solo sugli archivi c-tree. Nessun articolo ha esattamente il **Cod. Fornitore** scritto: l'elenco si è posizionato sul codice più vicino. | Controlla le righe vicine, oppure cerca con una parte del codice. |
-| *Corrispondenza Bancone/Plu non trovata !* | **Solo Megastore**, sugli archivi c-tree. Nessun articolo ha il bancone e il PLU scritti in **Banco - PLU**: l'elenco si è posizionato sul più vicino. | Controlla i due numeri. |
+| *Corrispondenza univoca non trovata !* | Solo sugli archivi c-tree, con la ricerca classica. Nessun articolo ha esattamente il **Cod. Fornitore** scritto: l'elenco si è posizionato sul codice più vicino. | Controlla le righe vicine, oppure cerca con una parte del codice. |
+| *Corrispondenza Bancone/Plu non trovata !* | **Solo Megastore**, sugli archivi c-tree, con la ricerca classica. Nessun articolo ha il bancone e il PLU scritti in **Banco - PLU**: l'elenco si è posizionato sul più vicino. | Controlla i due numeri. |
 | *Note non presenti! Le vuoi creare?* | Hai premuto ++f9++ su un articolo che non ha ancora il documento delle note. | Rispondi **Sì** per crearlo dal modello, **No** per lasciar perdere. |
 
 ## Note

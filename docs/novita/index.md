@@ -309,11 +309,24 @@ archivi grandi. Quando gli articoli che rispondono alla ricerca sono più di
 2.000, si vedono i primi 2.000 in ordine di descrizione e sotto l'elenco compare
 *Mostrati i primi 2.000 articoli: restringi la ricerca per vederli tutti.*
 
-**[Fornitori](../moduli/anagrafiche/anagrafica-fornitori.md): ricerca per
-parole.** Sugli archivi PostgreSQL la **Descrizione** dell'elenco dei fornitori
-trova le parole in qualunque punto della ragione sociale, ignorando punti,
-spazi e simboli: `comedil` trova `CO.M.EDIL SRL`, `rsa capizzi` trova
-`R.S.A. S.A.S. DI CAPIZZI`.
+**Cerca Clienti, [Cerca articoli](../moduli/anagrafiche/cerca-articoli.md#scorrere-lelenco)
+e Cerca Fornitori veloci anche sugli archivi grandi.** I tre elenchi non leggono
+più tutto l'archivio: leggono le righe vicine a quella che guardi e aggiungono
+le altre mentre scorri, così si aprono e si muovono subito anche con centinaia
+di migliaia di clienti o articoli, su c-tree come su PostgreSQL. La barra di
+scorrimento indica a che punto dell'archivio sei e, trascinata, porta a quel
+punto; ++ctrl+home++ e ++ctrl+end++ vanno
+al primo e all'ultimo record. Ogni campo di ricerca ora restringe l'elenco
+anche sugli archivi c-tree (il **Codice** si posiziona e basta), e dopo
+**F3 - Nuovo** o **F4 - Modifica** l'elenco torna completo sul record inserito o
+modificato. Sugli archivi PostgreSQL la **Descrizione** di clienti, articoli e
+fornitori trova le parole in qualunque punto e in qualunque ordine, ignorando
+punti, spazi e simboli: `comedil` trova `CO.M.EDIL SRL`, `rsa capizzi` trova
+`R.S.A. S.A.S. DI CAPIZZI`, `termique kera` trova
+`KERA CHROMA ABSOLU TERMIQUE REGENERANT`. La casella
+**Ricerca Clienti, Articoli e Fornitori Classica** delle
+[Impostazioni Postazione](../moduli/utility/impostazioni-postazione.md) riporta
+gli elenchi a come erano prima.
 
 **[Ditte](../moduli/anagrafiche/ditte.md#controlli-e-messaggi): avviso su «Prezzi Ivati».**
 Un archivio è tutto a prezzi ivati o tutto a prezzi netti: gli articoli nuovi
@@ -543,6 +556,10 @@ e le ricerche e le linguette nascoste leggono solo quando tornano a vista.
   il filtro **TUTTI** / **ATTIVI** / **CESSATI** non aggiornava l'elenco. Ora i
   saldi hanno i centesimi, i cessati sono sempre in rosso e il filtro si
   applica anche in ordine di codice, restando sul cliente evidenziato.
+- **[Cerca Fornitori](../moduli/anagrafiche/anagrafica-fornitori.md#ritrovare-e-modificare-un-fornitore): saldi senza centesimi.**
+  Quando l'elenco dei fornitori mostra **Dare**, **Avere** e **Saldo** (per
+  esempio cercando un fornitore dalla prima nota), gli importi comparivano
+  senza i centesimi. Ora li hanno, come in Cerca Clienti.
 - **[Cerca articoli](../moduli/anagrafiche/cerca-articoli.md#i-caratteri-jolly-nella-descrizione): il punto interrogativo sugli archivi c-tree.**
   Il carattere jolly `?` nella **Descrizione** non trovava nulla, perché veniva
   cercato come un punto interrogativo vero. Ora vale un carattere qualsiasi,

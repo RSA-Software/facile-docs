@@ -245,11 +245,17 @@ Valgono inoltre in tutta la maschera:
    maschera.
 4. Correggi i dati e premi **F2 - Salva**.
 
+Sugli archivi PostgreSQL la **Descrizione** trova le parole in qualunque punto
+della ragione sociale, in qualunque ordine e ignorando punti, spazi e simboli.
+L'elenco legge solo i fornitori vicini a quello che guardi, e la barra di
+scorrimento indica la posizione nell'archivio: vedi [Scorrere l'elenco](cerca-articoli.md#scorrere-lelenco),
+che vale anche qui.
+
 Dallo stesso elenco **F3 - Nuovo** apre la maschera vuota per inserire un
 fornitore nuovo, e **F4 - Modifica** apre il fornitore della riga senza
-chiudere l'elenco: quando chiudi la maschera, l'elenco si rimette su quel
-fornitore. Con l'anagrafica già aperta, **F5 - Cerca** riporta allo stesso
-elenco.
+chiudere l'elenco: quando chiudi la maschera, l'elenco torna completo, in
+ordine di descrizione, e si rimette su quel fornitore. Con l'anagrafica già
+aperta, **F5 - Cerca** riporta allo stesso elenco.
 
 ### Compilare i dati per la fattura elettronica
 

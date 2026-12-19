@@ -307,10 +307,21 @@ Valgono inoltre in tutta la maschera:
    maschera.
 4. Correggi i dati e premi **F2 - Salva**.
 
+Ogni campo restringe l'elenco ai clienti che cominciano con il testo scritto;
+il **Codice** invece porta l'elenco in ordine di codice e si posiziona. Sugli
+archivi PostgreSQL la **Descrizione** trova le parole in qualunque punto della
+ragione sociale, in qualunque ordine e ignorando punti, spazi e simboli:
+`comedil` trova `CO.M.EDIL SRL`, `rsa capizzi` trova
+`R.S.A. S.A.S. DI CAPIZZI`. Cancellando il campo l'elenco torna completo, in
+ordine di descrizione. L'elenco legge solo i clienti vicini a quello che
+guardi, e la barra di scorrimento indica la posizione nell'archivio: vedi
+[Scorrere l'elenco](cerca-articoli.md#scorrere-lelenco), che vale anche qui.
+
 Dallo stesso elenco **F3 - Nuovo** apre la maschera vuota per inserire un
 cliente nuovo, e **F4 - Modifica** apre il cliente della riga senza chiudere
-l'elenco: quando chiudi la maschera, l'elenco si rimette su quel cliente. Con
-l'anagrafica già aperta, **F5 - Cerca** riporta allo stesso elenco.
+l'elenco: quando chiudi la maschera, l'elenco torna completo, in ordine di
+descrizione, e si rimette su quel cliente. Con l'anagrafica già aperta,
+**F5 - Cerca** riporta allo stesso elenco.
 
 ### Compilare i dati per la fattura elettronica
 

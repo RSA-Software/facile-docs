@@ -98,6 +98,7 @@ Sono caselle da attivare o disattivare. Le principali:
 | **Stampa Prezzo Scontato su Etichette** | Sulle etichette compare il prezzo già scontato. |
 | **Utilizza Server SQL ove Possibile** | Fa passare dal server SQL le operazioni che lo consentono. |
 | **Abilita Modalità TouchScreen** | Interfaccia a sfioramento per la [vendita al banco](../vendite/vendita-al-banco.md). |
+| **Ricerca Clienti, Articoli e Fornitori Classica** | Gli elenchi **Cerca Clienti**, [Cerca articoli](../anagrafiche/cerca-articoli.md) e **Cerca Fornitori** tornano a funzionare come nelle versioni precedenti, senza la ricerca per parole. Spenta, che è l'impostazione normale, gli elenchi leggono solo le righe vicine a quella che stai guardando e restano veloci anche con centinaia di migliaia di clienti o articoli: vedi [Scorrere l'elenco](../anagrafiche/cerca-articoli.md#scorrere-lelenco). Va accesa solo se un elenco si comporta in modo strano, per confrontarlo con quello di prima. Vale per la postazione e per le maschere aperte dopo averla cambiata. |
 | **Cerca prima codice a barre e poi articolo** | Inverte l'ordine di ricerca. |
 | **Blocca Emissione …** | Undici caselle che impediscono di emettere, dalla vendita, un certo tipo di documento: **Fatture**, **Fatture Acc.**, **Fatture Ric. Fiscali**, **D.D.T.**, **Bolle**, **Buoni Consegna**, **Ricevute Fiscali**, **Ordini**, **Preventivi**, **Note Credito**, **Fatture Pro Forma**. |
 
