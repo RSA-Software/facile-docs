@@ -84,8 +84,12 @@ articoli, la posizione è esatta.
 | al primo articolo dell'archivio | ++ctrl+home++ |
 | all'ultimo articolo dell'archivio | ++ctrl+end++ |
 
-I numeri a sinistra delle righe contano gli articoli letti, non la posizione
-nell'archivio.
+Il numero a sinistra di ogni riga è la posizione dell'articolo nell'elenco.
+È esatto dall'inizio dell'archivio, alla fine e negli elenchi ristretti da una
+ricerca a non più di 10.000 articoli. Dopo un salto a metà dell'archivio è una
+stima e porta davanti una tilde, per esempio `~81.259`: scorrendo, le righe
+seguenti si numerano di seguito. Se l'elenco è ristretto a più di 10.000 righe
+la posizione non si conosce e il numero resta vuoto.
 
 Lo stesso vale per **Cerca Clienti** e **Cerca Fornitori**. Se un elenco si
 comporta in modo strano, la casella **Ricerca Clienti, Articoli e Fornitori

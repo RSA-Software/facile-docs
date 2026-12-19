@@ -317,7 +317,8 @@ di migliaia di clienti o articoli, su c-tree come su PostgreSQL. Su un archivio
 c-tree di 160.000 articoli, **Archivi ▸ Articoli ▸ Modifica** impiegava alcuni
 minuti prima di aprire l'elenco: ora si apre subito. La barra di
 scorrimento indica a che punto dell'archivio sei e, trascinata, porta a quel
-punto; ++ctrl+home++ e ++ctrl+end++ vanno
+punto; il numero di ogni riga è la sua posizione nell'elenco, stimata (con una
+tilde davanti) dopo un salto a metà di un archivio grande; ++ctrl+home++ e ++ctrl+end++ vanno
 al primo e all'ultimo record. Ogni campo di ricerca ora restringe l'elenco
 anche sugli archivi c-tree (il **Codice** si posiziona e basta), e dopo
 **F3 - Nuovo** o **F4 - Modifica** l'elenco torna completo sul record inserito o
