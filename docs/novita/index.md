@@ -313,7 +313,9 @@ archivi grandi. Quando gli articoli che rispondono alla ricerca sono più di
 e Cerca Fornitori veloci anche sugli archivi grandi.** I tre elenchi non leggono
 più tutto l'archivio: leggono le righe vicine a quella che guardi e aggiungono
 le altre mentre scorri, così si aprono e si muovono subito anche con centinaia
-di migliaia di clienti o articoli, su c-tree come su PostgreSQL. La barra di
+di migliaia di clienti o articoli, su c-tree come su PostgreSQL. Su un archivio
+c-tree di 160.000 articoli, **Archivi ▸ Articoli ▸ Modifica** impiegava alcuni
+minuti prima di aprire l'elenco: ora si apre subito. La barra di
 scorrimento indica a che punto dell'archivio sei e, trascinata, porta a quel
 punto; ++ctrl+home++ e ++ctrl+end++ vanno
 al primo e all'ultimo record. Ogni campo di ricerca ora restringe l'elenco
