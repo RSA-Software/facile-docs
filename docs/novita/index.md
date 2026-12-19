@@ -315,6 +315,22 @@ trova le parole in qualunque punto della ragione sociale, ignorando punti,
 spazi e simboli: `comedil` trova `CO.M.EDIL SRL`, `rsa capizzi` trova
 `R.S.A. S.A.S. DI CAPIZZI`.
 
+**[Ditte](../moduli/anagrafiche/ditte.md#controlli-e-messaggi): avviso su «Prezzi Ivati».**
+Un archivio è tutto a prezzi ivati o tutto a prezzi netti: gli articoli nuovi
+prendono l'impostazione della ditta. Cambiando **Prezzi Ivati** in una ditta
+che ha già articoli, ora il programma avvisa che i prezzi già registrati
+(articoli, listini e movimenti) non vengono convertiti e chiede conferma; la
+risposta preimpostata è **No**, che lascia il valore di prima. L'avviso c'è
+anche in Facile Next.
+
+**Elenchi e ricerche di Facile Next più leggeri.** Aprire un elenco o una
+maschera di ricerca mandava al server due o tre richieste uguali, e alcune
+ricerche chiuse (sottogruppi, carichi, fatture, DDT, preventivi, pro forma,
+prima nota) leggevano i dati anche senza essere aperte, a ogni apertura della
+scheda che le contiene. Gli elenchi rimasti aperti in un'altra linguetta
+rileggevano a ogni cambio della pagina. Ora ogni apertura fa una lettura sola,
+e le ricerche e le linguette nascoste leggono solo quando tornano a vista.
+
 ### Correzioni
 
 - **[Fattura con un prodotto fiscale preso da un carico dell'anno prima](../moduli/vendite/documento-di-vendita.md).**
@@ -597,6 +613,30 @@ spazi e simboli: `comedil` trova `CO.M.EDIL SRL`, `rsa capizzi` trova
   quantità e colli) vuoti oppure ancora quelli di prima: tornavano giusti solo
   risalvando il carico. Ora i totali si calcolano sulle righe appena caricate,
   come quando si salva il carico dalla sua maschera.
+- **[Carico Merci](../moduli/magazzino/carico-merci.md#note) in Facile Next con la ditta a prezzi ivati.**
+  Dopo **Salva** dei dati del documento la griglia mostrava le righe due volte e
+  i prezzi scorporati due volte (14,27 diventava 13,7212). I movimenti
+  registrati erano giusti, ma correggendo o eliminando una di quelle righe
+  potevano comparire «Il record è stato eliminato da un altro nodo della rete.»
+  o «Il record è stato modificato da un altro nodo della rete.», e una riga
+  corretta da lì veniva salvata con il prezzo sbagliato. Ora dopo il
+  salvataggio le righe si rileggono dall'archivio. Nella scheda della riga lo
+  sconto di testata è proposto già sulla prima riga nuova (prima partiva da 0%
+  e il totale a video non era quello salvato), il **Totale** sta dopo
+  **%Sconto 7** e la descrizione del deposito è più larga. Il centro di costo
+  della testata non prende più il posto di quello indicato sulla riga.
+- **Carico Merci in Facile Next: elenco e carico nuovo dopo un ricaricamento della pagina.**
+  Ricaricando la pagina, l'elenco dei carichi poteva restare vuoto («Nessun
+  dato da visualizzare») anche se i carichi c'erano: ora compaiono sempre. E
+  dopo il primo **Salva** di un carico nuovo, ricaricando la pagina si apriva
+  un altro carico vuoto invece di quello appena salvato: ora si riapre il
+  carico salvato. La correzione dell'elenco vale per tutti gli elenchi di
+  Facile Next che si aprono già filtrati.
+- **Totali del [Carico Merci](../moduli/magazzino/carico-merci.md#note) in Facile Next come in Facile.**
+  L'IVA di ogni aliquota è l'imponibile per l'aliquota, arrotondata al
+  centesimo. Con la ditta a prezzi ivati era la differenza fra ivato e
+  imponibile, e il totale del documento poteva differire di un centesimo da
+  quello di Facile.
 
 ### Voci tolte
 

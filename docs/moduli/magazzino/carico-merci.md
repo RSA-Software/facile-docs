@@ -157,6 +157,17 @@ costo si è mosso, con il prezzo che servirebbe per tenere il margine.
 
 ## Note
 
+!!! info "Ditta a prezzi ivati: nel carico i prezzi sono senza IVA"
+
+    Con **Prezzi Ivati** attivo nella [ditta](../anagrafiche/ditte.md), nel carico
+    prezzo, spese, sconto a valore, CONAI, RAEE, accise e contrassegni si
+    battono e si vedono **senza IVA**, come sulla fattura del fornitore.
+    Salvando, il programma li registra IVA inclusa nei movimenti di magazzino,
+    come tutti gli altri movimenti dell'archivio; riaprendo il carico tornano
+    senza IVA. Nel riepilogo IVA l'imponibile di ogni aliquota è lo scorporo
+    del totale ivato, e l'IVA è l'imponibile per l'aliquota. Vale anche in
+    Facile Next.
+
 !!! warning "Il carico riscrive l'ultimo prezzo di acquisto"
 
     Salvando il carico, l'ultimo prezzo di acquisto degli articoli caricati

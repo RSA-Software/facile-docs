@@ -186,7 +186,7 @@ Infine le scelte di comportamento:
 | Campo | Descrizione | Valori ammessi |
 |---|---|---|
 | **Sconti Carico** | Se il carico gestisce gli sconti. | `NO`, `SI` |
-| **Prezzi Ivati** | Se i prezzi degli articoli si intendono IVA inclusa. | `NO`, `SI` |
+| **Prezzi Ivati** | Se i prezzi degli articoli si intendono IVA inclusa. Vale per tutto l'archivio: gli articoli nuovi prendono questa impostazione, e se ci sono già articoli il cambio chiede conferma. | `NO`, `SI` |
 | **Scontrino Parlante Auto.** | Se lo scontrino parlante viene proposto da solo. | `NO`, `SI` |
 | **Conferma Dati** | Se il programma chiede conferma prima di salvare. | `NO`, `SI` |
 | **Controlla Scad.** | Se, indicando il cliente in una vendita, il programma mostra le [partite scadute non incassate](../vendite/vendita-al-banco.md#le-partite-scadute): `NO` mai; `BANCO` solo nella vendita al banco e al POS (è quello che prima si chiamava `SI`: chi aveva `SI` trova `BANCO`, e non cambia nulla); `BANCO+DOC.` anche quando si sceglie il cliente in un [documento di vendita](../vendite/documento-di-vendita.md#quando-si-indica-il-cliente) nuovo, dove la finestra è di sola consultazione. | `NO`, `BANCO`, `BANCO+DOC.` |
@@ -575,6 +575,7 @@ articoli classificati secondo un significato che non c'è più.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Nell'archivio ci sono già degli articoli. Cambiando «Prezzi Ivati» i prezzi già registrati (articoli, listini e movimenti) non vengono convertiti, e l'archivio avrebbe prezzi in due modalità diverse. Confermi la modifica?* | Hai cambiato **Prezzi Ivati** e nell'archivio ci sono già articoli: i loro prezzi restano nella modalità di prima. La risposta preimpostata è **No**. Lo stesso avviso c'è in Facile Next. | Rispondi **No** per lasciare il valore di prima. Per cambiare modalità a un archivio già avviato chiedi all'assistenza: articoli, listini e movimenti vanno convertiti insieme. |
 | *Una sola ditta e' presente in archivio!* | Si è chiesto il cambio ditta ma l'azienda gestita è una sola. | Non c'è nulla da fare: si sta già lavorando sull'unica azienda. |
 | *Regime Fiscale RF21 impostato su Ditta: il Sistema di Interscambio lo accetta solo dall'11/01/2027.<br><br>Prima di quella data la fattura verrebbe scartata.<br>Impossibile continuare.* | Generando o inviando una fattura elettronica prima dell'11/01/2027: il **Regime Fiscale** della ditta è `REGIME FORFETARIO DEL TERZO SETTORE`, che il Sistema di Interscambio non accetta ancora. Lo stesso messaggio, con *Fornitore* o *Cliente* al posto di *Ditta*, compare per le autofatture quando il regime è quello del fornitore o del cliente. | Fino al 10/01/2027 lascia il regime che la ditta (o il fornitore, o il cliente) usava prima; dall'11/01/2027 la fattura parte senza altri interventi. |
 | *Cambio ditta non permesso!* | Il cambio ditta è stato bloccato per questa installazione. | Se serve, chiedi all'assistenza di abilitarlo. |
