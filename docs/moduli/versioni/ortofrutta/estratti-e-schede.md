@@ -111,6 +111,12 @@ prima di stampare.
     corretto dei movimenti: senza, la stampa continua a mostrare i numeri
     vecchi senza dirlo.
 
+    Il ricalcolo scrive le rimanenze **tutte insieme, alla fine**: se lo
+    interrompi con **Annulla** non cambia niente, la stampa non parte e Facile
+    avvisa *Ricalcolo interrotto: le rimanenze non sono state aggiornate.* Lo
+    stesso se la scrittura non riesce: restano le rimanenze di prima, mai una
+    parte azzerata.
+
 ## Scheda Anomalie Articoli
 
 Non chiede niente: parte e stampa.
@@ -126,7 +132,12 @@ differenze meritino di comparire lo decide il modello di stampa.
     due persone, può dare elenchi diversi. Non è un errore, ma è bene saperlo
     prima di confrontare due fogli.
 
-## Vedi anche
+## Controlli e messaggi
+
+| Messaggio | Causa | Cosa fare |
+|---|---|---|
+| *Ricalcolo interrotto: le rimanenze non sono state aggiornate.* | Hai premuto **Annulla** durante il ricalcolo delle rimanenze. | Restano le rimanenze di prima e la stampa non parte: rilancia il ricalcolo. |
+
 
 - [Partite](partite.md)
 - [Chiusura della vendita](chiusura-vendita.md)

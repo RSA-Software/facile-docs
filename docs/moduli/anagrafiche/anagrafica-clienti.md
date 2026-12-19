@@ -83,7 +83,7 @@ Le schede sono queste:
 | **Banchi** | Le attrezzature consegnate al cliente. |
 | **Cond. Contr.** | Le condizioni contrattuali concordate. |
 | **Commesse** | Le commesse aperte per il cliente. |
-| **Margine Vendite** | **Solo Ortofrutta.** Il margine realizzato sulle vendite al cliente. |
+| **Margine Vendite** | **Solo Ortofrutta.** Il margine realizzato sulle vendite al cliente. Per la merce di una partita di conferimento il costo è il prezzo riconosciuto al produttore, meno la sua commissione. |
 | **Tickets**, **Attivita'**, **Prodotti** | **Solo CRM.** Le segnalazioni aperte, le attività svolte e i prodotti installati presso il cliente. |
 | **Note** | Una nota libera, di lunghezza non prefissata. |
 | **Allegati** | I file collegati al cliente. |

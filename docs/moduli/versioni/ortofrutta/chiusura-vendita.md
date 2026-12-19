@@ -46,15 +46,42 @@ data **non** viene registrata: la chiusura è da rifare.
 
 !!! warning "Le chiusure si fanno in fila, giorno per giorno"
 
-    Prima di partire Facile controlla che **fra l'ultima chiusura e il giorno
-    scelto non ci siano movimenti**. Se ce ne sono, si ferma:
+    Prima di partire Facile guarda **ogni giorno fra l'ultima chiusura e quello
+    scelto**, esclusi tutti e due: movimenti di magazzino, movimenti di prima
+    nota, scadenze e documenti. Se uno di quei giorni ne ha, si ferma:
 
     *Nei giorni trascorsi dall' ultima chiusura ci sono movimenti ! Devono
     essere eseguite le chiusure dei giorni precedenti.*
 
-    Non è un capriccio: le stampe di chiusura sono la storia della giornata, e
-    saltarne una lascerebbe un giorno senza quadratura. Si recuperano
-    chiudendo i giorni arretrati uno alla volta, in ordine.
+    Sugli archivi c-tree ogni anno ha il suo archivio: se l'ultima chiusura è
+    dell'anno prima, i movimenti dei giorni saltati di quell'anno non si vedono
+    da quello nuovo. A cavallo d'anno conviene chiudere l'ultimo giorno
+    dell'anno vecchio prima di passare al nuovo.
+
+    I giorni **senza movimenti** (la domenica, un giorno di chiusura del
+    magazzino) si possono saltare: non serve chiuderli uno per uno. Un giorno
+    con movimenti invece va chiuso prima, perché le stampe di chiusura sono la
+    storia della giornata e saltarlo lascerebbe quei movimenti fuori da ogni
+    bilancino. Si recuperano chiudendo i giorni arretrati uno alla volta, in
+    ordine.
+
+## Dopo la chiusura la cassa è ferma
+
+Chiuso un giorno, i **movimenti di cassa** di quel giorno e dei giorni prima
+non si toccano più: non se ne registrano di nuovi, e quelli che ci sono non si
+modificano, non si cancellano e non si spostano a un'altra data. Vale per
+qualunque movimento di prima nota con una riga sul conto della cassa, anche
+quando nasce o sparisce con un documento, e vale anche per le registrazioni
+fatte da Facile Next e dalle app. Il tentativo si ferma con:
+
+*Non è possibile movimentare la cassa dopo aver effettuato la chiusura.*
+
+Possono farlo solo gli utenti con la casella **Abilita Movimentazione Cassa
+dopo Chiusure** nella scheda [utenti](../../anagrafiche/utenti.md). I movimenti
+di banca e i documenti senza movimenti di cassa non sono bloccati.
+
+Per correggere un giorno già chiuso si annulla la chiusura (vedi sotto), si
+corregge e si richiude.
 
 !!! note "Lo sbilancio non blocca, ma avvisa"
 
@@ -89,7 +116,15 @@ chiusura alla volta, a ritroso.
     non corrispondono più. Conviene rifare la chiusura e buttare i fogli
     vecchi, per non ritrovarsi due versioni dello stesso giorno.
 
-## Vedi anche
+## Controlli e messaggi
+
+| Messaggio | Causa | Cosa fare |
+|---|---|---|
+| *Nei giorni trascorsi dall' ultima chiusura ci sono movimenti ! Devono essere eseguite le chiusure dei giorni precedenti.* | Fra l'ultima chiusura e il giorno scelto c'è un giorno con movimenti non ancora chiuso. | Chiudi prima quel giorno, poi gli altri in ordine: **F2 - OK** resta attivo, basta cambiare la data. |
+| *E' stato rilevato uno sbilancio ! Vuoi mostrare l' anteprima ed interrompere l' elaborazione ?* | Il bilancino del giorno non quadra. | **Sì** mostra l'anteprima e ferma la chiusura; **No** prosegue. |
+| *Operazioni di chiusura interrotte !* | Una delle stampe è stata interrotta. | La data non è registrata: rifai la chiusura. |
+| *Non è possibile movimentare la cassa dopo aver effettuato la chiusura.* | Si è provato a registrare, modificare, cancellare o spostare di data un movimento di cassa di un giorno già chiuso. | Annulla la chiusura, correggi e richiudi, oppure fallo fare a un utente abilitato. |
+
 
 - [Partite](partite.md)
 - [Esercizi, ditte e chiusure](../../utility/esercizi-e-chiusure.md)

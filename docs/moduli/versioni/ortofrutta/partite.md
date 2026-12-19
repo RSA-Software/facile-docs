@@ -57,6 +57,15 @@ grossista.
 Su una riga, ++enter++ o un doppio clic aprono il **dettaglio**: le singole
 vendite che compongono quel totale, con documento e cliente.
 
+Nel dettaglio, **F2 - Varia** cambia il **prezzo del fornitore** della vendita
+selezionata (solo per gli amministratori). Il prezzo nuovo si scrive insieme
+sul movimento e sulla riga del documento di vendita, così resta anche se il
+documento viene annullato e riemesso: l'emissione prende il prezzo del
+fornitore dalla riga. Se la riga del documento non si trova, Facile non
+cambia niente e avvisa *Non è stata trovata la riga del documento da cui nasce
+il movimento: il prezzo non è stato variato.*; se la scrittura non riesce, la
+finestra resta aperta con il prezzo di prima.
+
 ### I comandi
 
 | Pulsante | Tasto | Effetto |
@@ -185,7 +194,12 @@ e ricrea le partite, ciascuna con il ricordo di quella da cui viene.
 | *Anno File di Interscambio non Valido!* | L'anno del file non è quello precedente. | Vedi l'avviso qui sopra. |
 | *Formato Record Sconosciuto!* | Il file è danneggiato. | Rifare l'esportazione. |
 
-## Vedi anche
+## Controlli e messaggi
+
+| Messaggio | Causa | Cosa fare |
+|---|---|---|
+| *Non è stata trovata la riga del documento da cui nasce il movimento: il prezzo non è stato variato.* | Con **F2 - Varia** del dettaglio, la riga del documento di vendita collegata alla vendita non c'è più o è cambiata. | Controlla il documento di vendita; il prezzo non è stato toccato. |
+
 
 - [Chiusura della vendita](chiusura-vendita.md)
 - [Carico Merci](../../magazzino/carico-merci.md)

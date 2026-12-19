@@ -33,6 +33,15 @@ di quell'articolo: lì si dice quanto prendere da ciascuna partita disponibile.
 È il passaggio che lega l'ordine della catena alla merce dei produttori, e
 quindi che fa arrivare il ricavo alla partita giusta.
 
+Quando assegni la partita alle righe selezionate, ogni documento coinvolto
+viene annullato, aggiornato e riemesso **in un colpo solo**: o cambia tutto, o
+non cambia niente. Se un documento non si può aggiornare (per esempio perché è
+aperto in modifica altrove, o la partita nel frattempo è stata chiusa) Facile
+mostra il motivo, lascia quel documento emesso e intatto e passa agli altri.
+I documenti non ancora emessi non si toccano. Alla fine Facile elenca gli uni e
+gli altri (questi con l'indicazione «non emesso») con *Questi documenti non
+sono stati aggiornati e restano come erano:*.
+
 !!! tip "Prima si somma, poi si decide"
 
     L'utilità della maschera sta tutta in questo ordine: si guarda **il totale**
@@ -95,7 +104,14 @@ Produce la stampa **Movimentazione Imballaggi**.
     e si chiude subito. Il codice del reparto non conta — conta la descrizione,
     quindi una sigla diversa o un'abbreviazione non vengono riconosciute.
 
-## Vedi anche
+## Controlli e messaggi
+
+| Messaggio | Causa | Cosa fare |
+|---|---|---|
+| *La partita risulta essere chiusa!* | La partita scelta è chiusa (anche se si è chiusa mentre assegnavi). | Scegli una partita aperta. |
+| *La partita indicata non è presente in archivio!* | Il numero di partita non esiste. | Controlla il numero. |
+| *Questi documenti non sono stati aggiornati e restano come erano:* | Uno o più documenti non si sono potuti aggiornare; il motivo è comparso prima. | Risolvi il motivo (per esempio chiudi il documento aperto altrove) e riassegna la partita a quelle righe. |
+
 
 - [Partite](partite.md)
 - [Operatori](../../altre-tabelle/operatori.md)

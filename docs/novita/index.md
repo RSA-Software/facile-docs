@@ -633,6 +633,76 @@ e le ricerche e le linguette nascoste leggono solo quando tornano a vista.
   quantità e colli) vuoti oppure ancora quelli di prima: tornavano giusti solo
   risalvando il carico. Ora i totali si calcolano sulle righe appena caricate,
   come quando si salva il carico dalla sua maschera.
+- **Ortofrutta: [Valorizza](../moduli/magazzino/carico-merci.md) nel carico merci.**
+  **Solo Ortofrutta.** Dopo **Valorizza**, quantità e prezzi cambiati non
+  venivano salvati se la commissione del fornitore non cambiava. Ora le righe
+  valorizzate si salvano sempre.
+- **Ortofrutta: [assegnazione della partita](../moduli/versioni/ortofrutta/ordini-e-imballaggi.md#gestione-ordini-cumulativi)
+  agli ordini cumulativi.** **Solo Ortofrutta.** Se la riemissione di un
+  documento non riusciva (per esempio perché era aperto in modifica altrove) il
+  documento restava salvato, senza scarico di magazzino e senza vendita sulla
+  partita; con più righe dello stesso documento lo si annullava e riemetteva una
+  volta per riga. Ora ogni documento si annulla, si aggiorna e si riemette una
+  volta sola e tutto insieme: se qualcosa non va resta emesso e intatto, e alla
+  fine Facile elenca i documenti non aggiornati.
+- **Ortofrutta: [prezzo del fornitore](../moduli/versioni/ortofrutta/partite.md#la-griglia)
+  variato dal dettaglio della partita.** **Solo Ortofrutta.** Il prezzo cambiava
+  solo sul movimento: alla riemissione del documento il movimento rinasceva con
+  il prezzo di vendita e la variazione si perdeva senza avviso. Ora movimento e
+  riga cambiano insieme, e l'emissione del documento prende il prezzo del
+  fornitore dalla riga (anche quello scritto a mano nella riga del documento);
+  se la riga non si trova Facile lo dice e non cambia niente.
+- **Ortofrutta: [Chiusura vendita](../moduli/versioni/ortofrutta/chiusura-vendita.md)
+  sugli archivi c-tree.** **Solo Ortofrutta.** Stampando il bilancino e poi le
+  partite chiuse, ogni partita dava un errore e le stampe delle partite chiuse
+  non uscivano (le partite però si chiudevano); lo stesso nella
+  [Scheda Riepilogo Partita](../moduli/versioni/ortofrutta/partite.md) passando
+  da **F3 - Stampa** a **F4 - Confronto** senza uscire. Ora ogni stampa ha la sua
+  tabella di appoggio, separata anche fra le sessioni dello stesso terminal
+  server.
+- **Ortofrutta: giorni saltati nella
+  [Chiusura vendita](../moduli/versioni/ortofrutta/chiusura-vendita.md).**
+  **Solo Ortofrutta.** Il controllo dei giorni fra l'ultima chiusura e quella
+  nuova guardava solo il giorno da chiudere: un giorno saltato con movimenti
+  passava, e chiudendo dopo un giorno vuoto la chiusura veniva rifiutata. Ora si
+  controlla ogni giorno in mezzo, e i giorni senza movimenti si possono saltare.
+  Dopo il messaggio dei giorni con movimenti, inoltre, **F2 - OK** restava
+  disattivato e per riprovare con un'altra data bisognava uscire: ora resta
+  attivo.
+- **Ortofrutta: scheda Partite di
+  [Modifica Articoli](../moduli/anagrafiche/anagrafica-articoli.md#la-maschera).**
+  **Solo Ortofrutta.** La scheda rileggeva le partite dell'articolo a ogni
+  aggiornamento della maschera, anche senza cambiare articolo. Ora le rilegge
+  solo quando cambia l'articolo o il deposito.
+- **Ortofrutta: [cassa ferma dopo la chiusura](../moduli/versioni/ortofrutta/chiusura-vendita.md#dopo-la-chiusura-la-cassa-e-ferma).**
+  **Solo Ortofrutta.** Dopo la chiusura di un giorno si potevano ancora
+  cancellare i suoi movimenti di cassa, spostarli in un giorno aperto o
+  togliere loro la riga di cassa, e da Facile Next e dalle app anche
+  registrarne di nuovi. Ora tutte queste operazioni si fermano con *Non è
+  possibile movimentare la cassa dopo aver effettuato la chiusura.*, salvo per
+  gli utenti abilitati.
+- **Ortofrutta: [ricalcolo delle rimanenze](../moduli/versioni/ortofrutta/estratti-e-schede.md).**
+  **Solo Ortofrutta.** Un ricalcolo interrotto o fallito a metà lasciava a zero
+  le rimanenze delle partite non ancora riscritte, e la stampa usciva con gli
+  zeri. Ora le rimanenze si scrivono tutte insieme alla fine: se il ricalcolo
+  si interrompe restano quelle di prima.
+- **Ortofrutta: origine delle merci assegnata in automatico.** **Solo
+  Ortofrutta.** La procedura di servizio che assegna l'origine delle merci alle
+  righe dei documenti, sugli archivi c-tree, non segnava le righe come
+  modificate, e le sincronizzazioni non le vedevano. Ora sì.
+- **Ortofrutta: giacenza in quantità nella
+  [Stampa Riepilogo Partita](../moduli/versioni/ortofrutta/partite.md#stampa-riepilogo-partita).**
+  **Solo Ortofrutta.** La quantità rimasta della partita usciva vuota; nella
+  stampa delle partite chiuse della Chiusura vendita era la quantità caricata
+  più quella venduta invece che meno. Ora è la quantità caricata meno quella
+  venduta, anche sulle righe del formato dettagliato.
+- **Ortofrutta: costo dei conferimenti nella scheda
+  [Margine Vendite](../moduli/anagrafiche/anagrafica-clienti.md#la-maschera) del cliente.**
+  **Solo Ortofrutta.** Per la merce venduta da una partita di conferimento il
+  costo non era calcolato sul prezzo al netto della commissione del
+  produttore ma sul carico: il margine mostrato era sbagliato. Ora il
+  conferimento si riconosce dalla causale del carico e il costo è il prezzo
+  del fornitore meno la commissione.
 - **[Carico Merci](../moduli/magazzino/carico-merci.md#note) in Facile Next con la ditta a prezzi ivati.**
   Dopo **Salva** dei dati del documento la griglia mostrava le righe due volte e
   i prezzi scorporati due volte (14,27 diventava 13,7212). I movimenti
