@@ -73,11 +73,11 @@ Utenti* — ed è divisa in tre parti:
 
 | Campo | Obbl. | Descrizione | Valori ammessi |
 |---|:---:|---|---|
-| **Deposito** | | Il [deposito](../magazzino/depositi.md) su cui l'utente opera. A fianco è ricordato **(0 = TUTTI)**. | codice, `0` per tutti |
+| **Deposito** | | Il [deposito](../magazzino/depositi.md) su cui l'utente opera. Nei [documenti](../vendite/documento-di-vendita.md#la-riga-del-documento) è il deposito proposto sulle righe nuove, anche su quelle prese con **F7 - Dati** (lettori, palmari, fogli Excel, ricerca articoli); con `0` vale il deposito attivo della ditta. A fianco è ricordato **(0 = TUTTI)**. | codice, `0` per tutti |
 | **Sezione** | | La [sezione](../contabilita/sezioni.md) contabile dell'utente. A fianco **(0 = TUTTE)**. | codice, `0` per tutte |
 | **Logo** | | Quale logo far comparire sulle stampe che questo utente manda in stampa. A fianco **(0 = PREDEFINITO)**: con `0` vale il logo della ditta su cui si sta lavorando. | codice, `0` per il predefinito |
 | **Operatore** | | L'[operatore](../altre-tabelle/operatori.md) di cassa a cui l'utente corrisponde. | codice |
-| **Registro** | | Il registro proposto all'utente nei documenti. | `PREDEFINITO`, oppure uno dei registri della ditta |
+| **Registro** | | Il registro proposto all'utente nei documenti che apre dai menu delle vendite. Con `PREDEFINITO` vale il registro della ditta. | `PREDEFINITO`, oppure uno dei registri della ditta |
 | *(elenco senza etichetta, sotto Registro)* | | Quali record l'utente vede negli elenchi. | `ATTIVI`, `CANCELLATI`, `TUTTI` |
 
 ### Posta in uscita
@@ -138,7 +138,10 @@ che contiene; rimettendola a una voce si riaccende il ramo che la ospita.
    volte.
 3. Nell'albero del menu togli la spunta ai rami che non gli servono, lasciando
    solo **Magazzino** e le voci di **Archivi** che deve poter consultare.
-4. Se lavora su un magazzino solo, indica il **Deposito**.
+4. Se lavora su un magazzino solo, indica il **Deposito**: le righe dei suoi
+   documenti nasceranno su quel deposito. È il caso dell'utente di un punto
+   vendita staccato, come il mercato in
+   [Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md).
 5. Attiva **Disabilita Consultazione Prezzi Acquisto** se non deve vedere i
    costi.
 6. Premi **F2 - Salva**.

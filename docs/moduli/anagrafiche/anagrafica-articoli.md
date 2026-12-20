@@ -88,7 +88,7 @@ Le schede sono queste:
 | **Tassonomie** | Le classificazioni per il sito web. |
 | **Classificazione** | **Solo Megastore.** La classificazione dell'articolo secondo lo schema della distribuzione organizzata. |
 | **Listini Taglie**, **Taglie** | **Solo Taglie e Colori.** I prezzi e le giacenze per taglia e colore. |
-| **Partite** | **Solo Ortofrutta.** Le partite di merce aperte sull'articolo. |
+| **Partite** | **Solo Ortofrutta.** Le partite di merce aperte sull'articolo, una riga per partita anche quando è stata [trasferita in un altro deposito](../versioni/ortofrutta/trasferimenti-fra-depositi.md). |
 | **Note** | Le note descrittive dell'articolo, nella lingua selezionata. |
 | **Immagini** | Le immagini dell'articolo. |
 | **Allegati** | I file collegati all'articolo. |

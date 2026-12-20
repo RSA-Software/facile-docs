@@ -73,7 +73,7 @@ da riferire insieme al testo di un eventuale messaggio d'errore.
 | **Data Diversa** | | Una data da cui far decorrere le scadenze, diversa da quella del documento. | data |
 | **Banca** | | La [banca](../contabilita/banche.md) di appoggio. | codice |
 | **Agente** | | L'[agente](../anagrafiche/anagrafica-agenti.md) su cui matura la provvigione. Proposto dal cliente. | codice |
-| **Cau. Magazzino** | | La [causale di magazzino](../magazzino/causali-magazzino.md) con cui la merce viene movimentata. | codice |
+| **Cau. Magazzino** | | La [causale di magazzino](../magazzino/causali-magazzino.md) con cui la merce viene movimentata. Sui DDT intestati a un cliente la propone la destinazione, se ha una sua causale, altrimenti il cliente, altrimenti la ditta; cambiando la destinazione la causale si aggiorna: vedi [Destinazioni diverse](../anagrafiche/destinazioni-diverse.md#dare-a-una-destinazione-la-sua-causale-di-magazzino). | codice |
 | **Tipo Vendita** | | Il genere di vendita: decide quale delle quattro percentuali di provvigione si applica. Un DDT con `T` si emette solo se gli articoli hanno un fornitore in comune: vedi [Emettere un DDT trasfert](#emettere-un-ddt-trasfert). | `N` normale, `T` trasferta, `C` e `D` centro servizi |
 | **Cau. Contabile** | | La [causale](../contabilita/causali-contabili.md) con cui il documento sarà contabilizzato. | codice |
 | **Registro** | ● | Il registro IVA e il numeratore da usare. | voce dell'elenco |
@@ -180,7 +180,7 @@ Righe Ordine Cliente.* e così via.
 
 | Campo | Descrizione |
 |---|---|
-| **Deposito** | Il [deposito](../magazzino/depositi.md) da cui esce la merce. |
+| **Deposito** | Il [deposito](../magazzino/depositi.md) da cui esce la merce. Sulle righe nuove è proposto il **Deposito** dell'[utente](../anagrafiche/utenti.md), se ne ha uno, altrimenti quello della ditta; lo stesso vale per le righe prese con **F7 - Dati** e per la ricerca dell'articolo. |
 | **Articolo** | Il codice dell'[articolo](../anagrafiche/anagrafica-articoli.md). Accanto, la descrizione: proposta dall'articolo, si può correggere e allungare su più righe. |
 | **Ultime vendite** | Le ultime quattro vendite dell'articolo, con data e prezzo. Sugli ordini a fornitore il riquadro si chiama **Ultimi Acquisti**. |
 | **Pezzi x Conf.**, **Esistenza** | Quanti pezzi ha una confezione e quanti ce ne sono in magazzino. |
@@ -458,6 +458,29 @@ fornitore abituale del maggior numero di righe. Nella versione Taglie e Colori
 il secondo fornitore dell'articolo è il **Settore**, quindi conta solo il
 fornitore abituale. Il controllo vale per tutti i DDT trasfert, anche senza la
 gestione farmaceutica.
+
+### Emettere un DDT di trasferimento fra depositi
+
+Un DDT con una causale di magazzino a **Movimentazione Interna** e un
+deposito di arrivo sposta la merce da un deposito all'altro della ditta: non è
+una vendita e non va in fattura. La configurazione (causali, cliente con i
+dati della società, destinazioni, causale di trasporto) è in
+[Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md).
+
+1. Apri **Menu ▸ Vendite ▸ Doc. di Trasporto ▸ Inserimento** e indica il
+   cliente con i dati della società.
+2. In **Destinatario** scegli la destinazione di arrivo: **Cau. Magazzino**
+   prende la sua causale.
+3. Scrivi le righe con il **Deposito** da cui parte la merce e, nella
+   versione Ortofrutta, i **Colli**.
+4. Nel **Piede** indica una **Caus. Trasporto** con **Escludi da
+   Fatturazione Differita**.
+5. Premi **F7 - Stampa**: il DDT diventa emesso e la merce passa al deposito
+   di arrivo.
+
+Senza una causale di trasporto esclusa dalla fatturazione differita il DDT non
+si emette: vale per tutti i DDT con una causale a **Movimentazione Interna**,
+anche quelli di conto lavorazione.
 
 ### Cambiare il listino di un documento
 
@@ -912,6 +935,8 @@ Con **Controlla Scad.** a `BANCO+DOC.` nella [ditta](../anagrafiche/ditte.md#sch
 | *L'Articolo è già presente nell'ordine.<br><br>Vuoi inserirlo ugualmente?* | L'ordine a fornitore ha già una riga con quell'articolo. | Di solito conviene correggere la quantità della riga che c'è. |
 | *Non c'è giacenza sufficiente per il lotto indicato!<br><br>Vuoi continuare?* | Il lotto scelto non copre la quantità. | **Sì** prosegue lo stesso. |
 | *Questo DDT Trasfert non potrà essere emesso: gli articoli devono avere un fornitore in comune, abituale o alternativo.<br><br>…* | Su un DDT trasfert, la riga appena salvata — o il passaggio del **Tipo Vendita** a `T` — lascia gli articoli senza un fornitore in comune, oppure l'articolo non ha né fornitore abituale né alternativo. Il messaggio nomina l'articolo o elenca i fornitori presenti. Compare solo quando è questa operazione a creare il problema. | È un avviso: la riga resta. Per poter emettere il DDT togli o cambia la riga, oppure completa i fornitori dell'articolo in [anagrafica](../anagrafiche/anagrafica-articoli.md). |
+| *Il deposito della riga è lo stesso di arrivo del trasferimento.<br><br>Vuoi salvare la riga ugualmente?* | Su un DDT con una causale di trasferimento (a **Movimentazione Interna**, con un deposito di arrivo), il **Deposito** della riga è proprio quello di arrivo: la merce non si sposterebbe. | **No**, la risposta preimpostata, non salva la riga: metti il deposito da cui parte la merce. **Sì** la salva com'è. |
+| *Le righe di un trasferimento devono avere i colli: senza, la giacenza in colli della partita non si sposta.<br><br>Vuoi salvare la riga ugualmente?* | **Solo Ortofrutta.** Sullo stesso DDT di trasferimento, la riga ha i **Colli** a zero. | **No**, la risposta preimpostata, non salva la riga: scrivi i colli. **Sì** la salva com'è, e nei riepiloghi della partita per deposito i colli non si spostano. |
 | *Vuoi abilitare la gestione del lotto ?* | L'articolo non ha la gestione dei lotti e si sta indicando un lotto. | **Sì** la attiva sull'articolo. |
 | *Vuoi azzerare la quantità ?* | Si è chiesto di riprendere la quantità con ++f5++. | **Sì** la azzera prima. |
 | *Errore comunicazione con Bilancia Checkout!* / *Impossibile comunicare con la bilancia!* | Con **Maiusc+F3 - Acq. Peso** la bilancia non risponde. | Controllare cavo, accensione e impostazione della bilancia nella postazione. |
@@ -974,6 +999,7 @@ Credito PA» al posto di «Fatture PA».
 | *Per il documento risultano gia' incassi per … Euro.<br>Se continui con l' operazione e non ristampi il documento, devi correggere manualmente lo scadenzario.<br>Vuoi Continuare ?* | Si sta modificando un documento su cui sono già stati registrati incassi (o pagamenti, per l'autofattura). | Leggerlo bene: proseguendo **senza ristampare**, lo scadenzario resta con i vecchi importi e va sistemato a mano. |
 | *Confermi la stampa della fattura ?* | Conferma prima di stampare. | È il momento in cui il documento **diventa emesso**: magazzino, scadenze e provvigioni si muovono adesso. |
 | *Un DDT Trasfert si emette solo se gli articoli hanno un fornitore in comune, abituale o alternativo.<br><br>…* | Stampando un DDT con **Tipo Vendita** `T`, gli articoli non hanno un fornitore in comune, oppure uno non ha fornitori. Sotto, il messaggio nomina l'articolo o elenca i fornitori presenti. | Il DDT resta salvato e non viene emesso. Correggi le righe o i fornitori in anagrafica e ristampa: vedi [Emettere un DDT trasfert](documento-di-vendita.md#emettere-un-ddt-trasfert). |
+| *La causale di magazzino è un movimento interno: il DDT si emette solo con una causale di trasporto esclusa dalla fatturazione differita.* | Stampando un DDT la cui **Cau. Magazzino** è a **Movimentazione Interna** — un [trasferimento fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md), un conto lavorazione — mentre la **Caus. Trasporto** del piede manca o non ha **Escludi da Fatturazione Differita**. Senza questo controllo il DDT finirebbe nella fattura differita. | Il DDT resta salvato e non viene emesso. Apri il **Piede**, scegli una [causale di trasporto](../altre-tabelle/note-aspetto-trasporto.md) con **Escludi da Fatturazione Differita** e ristampa. |
 | *Vuoi Stampare il Documento?* | Proposta di stampa dopo il salvataggio. | **No** lascia il documento salvato ma non emesso. |
 | *Vuoi Contabilizzare il documento ?* | Proposta di [contabilizzazione](contabilizzazione-documenti.md). | **Sì** genera la registrazione di prima nota. |
 | *Il Record è stato modificato da un altro processo.* | Mentre il documento era aperto a video, qualcuno l'ha cambiato da un'altra postazione o da un'altra maschera. Esce anche quando il programma si accorge che stava per scrivere su un documento diverso da quello a video: in quel caso blocca la scrittura e ne lascia traccia nel registro degli errori. | Il documento viene riletto com'è in archivio e il comando — stampa, corpo, totali, piede — **non prosegue**. Controlla i dati a video e ripeti il comando. |
@@ -1017,7 +1043,7 @@ controlli sono altri.
 | *Non e' possibile accoppiare l'articolo della riga n. …<br>La riga sara' scartata e dovra' essere inserita manualmente!* | Il codice della riga non si aggancia a nessun articolo. | Come sopra. |
 | *Confermi l'Importazione del Movimento da GESA ?* / *Vuoi Importare i Prezzi di Vendita ?* | **Solo Taglie e Colori - Calzature**: hai scelto **F7 - Dati ▸ Movimento GESA**. | **Sì** alla prima importa il movimento; la seconda decide se prendere anche i prezzi di vendita. |
 | *Vuoi importare i dati da un foglio Excel ?* | Hai scelto **F7 - Dati ▸ Foglio Excel** oppure, **solo Ortofrutta**, **File Listino Prezzi Excel**. | **Sì** chiede il file. |
-| *Deposito principale non impostato o non valido !* | Hai scelto **F7 - Dati ▸ Foglio Excel**, **Articoli** oppure, **solo Ortofrutta**, **File Listino Prezzi Excel**, e la ditta non ha un deposito attivo valido. | Impostalo nella [ditta](../anagrafiche/ditte.md). |
+| *Deposito principale non impostato o non valido !* | Hai scelto **F7 - Dati ▸ Foglio Excel**, **Articoli** oppure, **solo Ortofrutta**, **File Listino Prezzi Excel**, e il deposito da usare non è valido: quello dell'[utente](../anagrafiche/utenti.md), se ne ha uno, altrimenti quello attivo della ditta. | Correggi il **Deposito** dell'utente, o impostalo nella [ditta](../anagrafiche/ditte.md). |
 | *Impossibile inizializzare il file excel!* | **F7 - Dati ▸ Foglio Excel**: il programma non riesce ad avviare la lettura del foglio. | Riprova; se si ripete, chiama l'assistenza. |
 | *Riga … - articolo '… …' non trovato* | **Solo Ortofrutta**, **File Listino Prezzi Excel**: il codice di quella riga del foglio non è in archivio. | La riga non entra: crea l'articolo, o aggiungila a mano. |
 | *Impossibile aprire il file …!<br><br>…* | **Solo Ortofrutta**, **File Listino Prezzi Excel**: il file non si apre; segue la spiegazione. | Chiudilo in Excel e riprova. |

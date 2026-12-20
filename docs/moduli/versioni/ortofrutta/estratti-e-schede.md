@@ -96,6 +96,14 @@ Nel riquadro **Partita in fase di controllo** si indicano una **Partita** e un
 **Fornitore** e la griglia mostra come sta quella partita, per verificarla
 prima di stampare.
 
+Le rimanenze contano le vendite di tutti i depositi. Per una partita
+[trasferita fra depositi](trasferimenti-fra-depositi.md) il ricalcolo scrive
+**una rimanenza per deposito**: quella del deposito del carico e una per ogni
+altro deposito che ha ancora merce, così la stampa dice quanta ne resta in
+sede e quanta al mercato; il carico e il venduto restano
+sulla riga del deposito in cui la partita è stata caricata. Le partite mai
+trasferite hanno una riga sola, come prima.
+
 !!! warning "Le rimanenze sono una fotografia salvata, non un calcolo al volo"
 
     Premendo ++f2++ Facile chiede prima:

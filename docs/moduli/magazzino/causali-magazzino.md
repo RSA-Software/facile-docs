@@ -84,8 +84,8 @@ In alto ci sono i campi di ricerca:
 | Descrizione | ● | Denominazione della causale, come compare nella scelta dei movimenti e nelle stampe. | Testo |
 | Relazione | | Con chi ha a che fare il movimento. Determina se il programma chiede un cliente, un fornitore o nessuno dei due. | CLIENTE, FORNITORE, NIENTE |
 | Tipo Movimento | | Verso del movimento. | CARICO, SCARICO |
-| Al Deposito | | Deposito su cui la causale agisce. Accanto compare la descrizione. Il codice deve esistere. | Codice dall'archivio depositi |
-| Causale | | Causale collegata, usata come contropartita nei movimenti fra depositi. Lasciandola a zero non c'è contropartita. | Codice di un'altra causale di magazzino |
+| Al Deposito | | Deposito su cui la causale agisce. Accanto compare la descrizione. Il codice deve esistere. Insieme a **Causale** è il deposito di **arrivo** di un trasferimento: il movimento esce dal deposito della riga e la contropartita entra qui. | Codice dall'archivio depositi |
+| Causale | | Causale collegata, usata come contropartita nei movimenti fra depositi: è la causale del movimento che entra nel deposito di **Al Deposito**. Lasciandola a zero non c'è contropartita. | Codice di un'altra causale di magazzino |
 | Centro di Costo | | Se il centro di costo va chiesto sul movimento. | INVISIBILE, FACOLTATIVO, OBBLIGATORIO |
 | Commessa | | Se la commessa va chiesta sul movimento. | INVISIBILE, FACOLTATIVO, OBBLIGATORIO |
 | Dettaglio | | Se il dettaglio va chiesto sul movimento. | INVISIBILE, FACOLTATIVO, OBBLIGATORIO |
@@ -149,7 +149,7 @@ I contatori sono questi:
 | Campo | Obbl. | Descrizione | Valori ammessi |
 |---|:---:|---|---|
 | Aggiorna Data Inventario | | Il movimento aggiorna la data d'inventario dell'articolo. | Casella |
-| Movimentazione Interna | | Tiene i movimenti di questa causale **fuori dal venduto** delle statistiche. | Casella |
+| Movimentazione Interna | | Dice che i movimenti di questa causale non sono vendite né acquisti ma spostamenti interni: restano **fuori dal venduto** delle statistiche; nella versione Ortofrutta le partite li riconoscono come **trasferimenti** fra depositi; un DDT con questa causale si emette solo con una causale di trasporto esclusa dalla fatturazione differita. **Obbligatoria** sulle causali di trasferimento e sulla loro causale collegata: vedi [Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md). | Casella |
 | Gestione Merce In Transito | | La merce movimentata resta in transito finché non arriva a destinazione. | Casella |
 | Escludi da Statistiche WEB | | I movimenti con questa causale non entrano nelle statistiche del sito. | Casella |
 
@@ -204,15 +204,23 @@ causale dall'archivio e abbandona le modifiche non salvate.
 
 ### Creare una coppia di causali per il trasferimento fra depositi
 
-1. Crea la causale di **scarico** dal deposito di partenza: **Tipo Movimento**
-   = *SCARICO*, **Relazione** = *NIENTE*, **--** su **Esistenza**, e spunta
-   **Movimentazione Interna**.
+1. Crea la causale di **carico**, con cui la merce entra nel deposito di
+   arrivo: **Tipo Movimento** = *CARICO*, **+** su **Esistenza**, **Causale**
+   a zero, e spunta **Movimentazione Interna**.
 2. Salvala e prendi nota del suo codice.
-3. Crea la causale di **carico** sul deposito di arrivo, con **+** su
-   **Esistenza** e la stessa spunta.
-4. Nel campo **Causale** di ciascuna delle due indica il codice dell'altra:
-   è così che il programma sa qual è la contropartita.
-5. Premi **F2 - Salva**.
+3. Crea la causale di **scarico**: **Tipo Movimento** = *SCARICO*, **--** su
+   **Esistenza**, **Al Deposito** = il deposito di **arrivo**, **Causale** =
+   il codice della causale di carico, e spunta **Movimentazione Interna**.
+4. Premi **F2 - Salva**.
+
+Il movimento con la causale di scarico esce dal deposito scritto sulla riga
+del documento o del movimento; la contropartita entra nel deposito di **Al
+Deposito** con la causale di carico. Per i due versi, per esempio dalla sede
+al mercato e ritorno, servono due causali di scarico, ciascuna con il suo
+deposito di arrivo, e la causale di carico può essere la stessa. La
+configurazione completa per i DDT, con le destinazioni e la causale di
+trasporto, è in
+[Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md).
 
 ### Chiedere la commessa su una causale
 
@@ -231,6 +239,9 @@ causale dall'archivio e abbandona le modifiche non salvate.
 | *In archivio è già presente un record con lo stesso codice.* | Il codice digitato è già di un'altra causale. | Cambia codice. |
 | *Confermi la Cancellazione....* | Conferma richiesta da **F6 - Elimina**. | Rispondi **Sì** per eliminare la causale. |
 | *Non è possibile eliminare il record poiché utilizzato in alcuni record del database.* | La causale è usata in movimenti, documenti, scontrini, o è indicata in un cliente o in un'altra causale. | Non è eliminabile: lasciala in archivio. |
+| *Non è possibile eliminare il record: è ancora usato in Destinazioni (…).* | La causale è la **Causale Magaz. DDT** di una [destinazione](../anagrafiche/destinazioni-diverse.md); fra parentesi c'è il codice della destinazione. | Togli la causale dalla destinazione, o mettine un'altra, e riprova; oppure lascia la causale in archivio. |
+| *La causale trasferisce la merce a un altro deposito ma non è un movimento interno: le partite non riconosceranno il trasferimento.<br><br>Vuoi salvarla lo stesso?* | Solo nella versione Ortofrutta. Salvando una causale con **Al Deposito** e **Causale** compilati, cioè un trasferimento, senza **Movimentazione Interna**. | Rispondi **No**, la risposta preimpostata: la causale non si salva; spunta **Movimentazione Interna** e salva di nuovo. **Sì** la salva com'è, e il trasferimento sarà letto come una vendita o un reso. |
+| *La causale collegata … - … non è un movimento interno.<br><br>Vuoi segnarla come movimento interno?* | Solo nella versione Ortofrutta. La causale appena salvata è un trasferimento a **Movimentazione Interna**, ma la sua causale collegata (codice e descrizione nel messaggio) no. | **Sì** spunta **Movimentazione Interna** anche sulla causale collegata. **No** la lascia com'è: l'arrivo della merce non si distingue da un reso del cliente e le partite non lo vedono. |
 | *Il record è stato modificato da un altro nodo della rete.* | Un altro utente ha salvato la stessa causale mentre la modificavi. | Premi **Ricarica**, verifica cosa è cambiato e rifai le tue modifiche. |
 | *Il record è stato cancellato da un altro nodo della rete.* | Un altro utente ha eliminato la causale mentre la modificavi. | La maschera si chiude: non c'è più nulla da salvare. |
 | *La causale ha delle impostazioni che si contraddicono: … Vuoi salvarla lo stesso ?* | Al salvataggio il programma ha trovato combinazioni che non tornano, ed elenca quali. | Leggi l'elenco e correggi, oppure rispondi **Sì** se la causale è voluta così. La risposta preimpostata è **No**. |
@@ -276,13 +287,17 @@ causale dall'archivio e abbandona le modifiche non salvate.
 
     La casella **Movimentazione Interna** non muove niente: dice alle
     **statistiche** che questi movimenti non sono vendite, e li tiene fuori
-    dal calcolo del venduto.
+    dal calcolo del venduto. Nella versione Ortofrutta dice anche alle
+    **partite** che il movimento è un trasferimento, e su un DDT fa scattare
+    il controllo della causale di trasporto all'emissione.
 
     Quindi:
 
     - un **trasferimento fra depositi** vuole tutte e due: la contropartita
       perché il movimento sia uno solo, la casella perché lo scarico dal
-      primo deposito non venga letto come una vendita;
+      primo deposito non venga letto come una vendita. La casella va anche
+      sulla causale collegata, perché il carico nel secondo deposito non
+      venga letto come un reso: al salvataggio Facile controlla tutte e due;
     - un **omaggio**, un **autoconsumo**, uno **scarto** vogliono la sola
       casella: muovono un deposito solo, ma non sono vendite;
     - una causale con la sola contropartita e senza casella è possibile, ma
@@ -321,3 +336,4 @@ causale dall'archivio e abbandona le modifiche non salvate.
 ## Vedi anche
 
 - [Anagrafica articoli](../anagrafiche/anagrafica-articoli.md)
+- [Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md)

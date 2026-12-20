@@ -51,11 +51,19 @@ paga il cliente, e **il prezzo fornitore**, che va al produttore: la differenza
     nuovo**, dove ricominciano con un numero nuovo che ricorda da quale partita
     vengono. Vedi [Partite](partite.md).
 
+!!! note "Una partita, più depositi"
+
+    La partita vale in tutti i depositi della ditta: trasferita dalla sede al
+    mercato con un DDT, tiene il suo numero e la sua etichetta, si vende in
+    tutti e due e si chiude quando è finita ovunque. Vedi
+    [Trasferire merce e partite fra depositi](trasferimenti-fra-depositi.md).
+
 ## Le pagine di questa sezione
 
 | Pagina | Cosa contiene |
 |---|---|
 | [Partite](partite.md) | Il riepilogo della singola partita e di tutte insieme, i fogli di intestazione e il passaggio delle partite aperte da un anno all'altro. |
+| [Trasferire merce e partite fra depositi](trasferimenti-fra-depositi.md) | Come si configura e si fa il DDT che porta la merce dalla sede al mercato e ritorno, con la partita che la segue. |
 | [Chiusura della vendita](chiusura-vendita.md) | La chiusura giornaliera e il suo annullamento. |
 | [Estratti e schede](estratti-e-schede.md) | Estratto vendita, estratto per fornitore, movimenti cliente, provvigioni, rimanenze e anomalie. |
 | [Ordini cumulativi e imballaggi](ordini-e-imballaggi.md) | Gli ordini delle catene, i fornitori preferiti per operatore e il giro degli imballaggi. |

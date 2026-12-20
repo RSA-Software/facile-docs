@@ -47,7 +47,7 @@ contenuto del passo.
 |---|---|---|
 | **1 Fornitore** | I fornitori a riquadri, con il logo o le iniziali: prima i **preferiti** dell'operatore, poi quelli con partite aperte, a pagine (**Pagina 1 di 4**, con le frecce). Sotto il nome, *Preferito* e il numero di partite aperte. | Tocca il fornitore. La ricerca restringe i riquadri a ogni lettera. |
 | **2 Partita** | Le partite aperte del fornitore nell'anno, dalla più recente, con numero e data. | Tocca la partita. |
-| **3 Articolo** | Gli articoli della partita, a riquadri, con i colli disponibili e la foto, se c'è. | Tocca l'articolo. |
+| **3 Articolo** | Gli articoli della partita, a riquadri, con i colli disponibili **nel deposito dell'operatore** e la foto, se c'è. Al mercato una partita caricata in sede ha colli solo se vi è arrivata con un [trasferimento](../versioni/ortofrutta/trasferimenti-fra-depositi.md). | Tocca l'articolo. |
 | **4 Cliente** | La ricerca dei clienti e il tasto **F3 - Con ordini in lavorazione**, che mostra i clienti con un ordine aperto, uno per ordine. Con **Chiedi il registro** c'è anche il tasto **Registro:** con la lettera. | Tocca il cliente, o l'ordine aperto. |
 | **5 Quantità e prezzo** | Un avviso con i colli ancora disponibili nella partita e il peso medio per collo; **Colli**, **Quantità** e **Prezzo** con il tastierino, **Ultimi prezzi**, l'origine e l'**Importo riga**. | Scrivi i valori e salva. |
 
@@ -58,7 +58,7 @@ contenuto del passo.
 | Campo | Obbl. | Descrizione | Valori ammessi |
 |---|:---:|---|---|
 | Ricerca (passi 1 e 4) |  | Al passo 1 restringe i fornitori a ogni lettera; al passo 4 cerca i clienti per nome o codice, da sola dal terzo carattere o con ++enter++. | testo |
-| **Registro** |  | Solo con **Chiedi il registro**: il tasto apre **Scegli il registro**, con tutti i registri. Si parte da quello degli ordini della ditta; scegliendo un ordine in lavorazione si prende il suo. | registri |
+| **Registro** |  | Solo con **Chiedi il registro**: il tasto apre **Scegli il registro**, con tutti i registri. Si parte da quello dell'utente, se ne ha uno, altrimenti da quello degli ordini della ditta; scegliendo un ordine in lavorazione si prende il suo. | registri |
 | **Colli** |  | I colli per il cliente. | intero |
 | **Quantità** | ● | La quantità, nell'unità di misura dell'articolo. | fino a 99.999,999, tre decimali |
 | **Prezzo** | ● | Il prezzo unitario. Può essere zero solo con **Accetta prezzi a zero** nelle [Impostazioni](impostazioni.md). | fino a quattro decimali |

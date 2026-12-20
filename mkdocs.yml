@@ -381,6 +381,7 @@ nav:
       - Ortofrutta:
           - moduli/versioni/ortofrutta/index.md
           - Partite: moduli/versioni/ortofrutta/partite.md
+          - Trasferire merce e partite fra depositi: moduli/versioni/ortofrutta/trasferimenti-fra-depositi.md
           - Chiusura della vendita: moduli/versioni/ortofrutta/chiusura-vendita.md
           - Estratti e schede: moduli/versioni/ortofrutta/estratti-e-schede.md
           - Ordini cumulativi e imballaggi: moduli/versioni/ortofrutta/ordini-e-imballaggi.md

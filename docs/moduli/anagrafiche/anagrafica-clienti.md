@@ -186,7 +186,7 @@ Il programma richiede sempre e comunque **Codice** e **Rag. Sociale 1/Cognome**.
 | Data Cessazione | | Data in cui il rapporto è cessato. | Data |
 | In Liquidazione | | Segnala che la società è in liquidazione. Viene trasmesso in fattura elettronica. | (vuoto), NO, SI |
 | Causale Cessazione | | Motivo della cessazione del rapporto. | Codice di tabella |
-| Causale Magaz. DDT | | Causale di magazzino usata nei DDT. | Codice dall'archivio causali di magazzino |
+| Causale Magaz. DDT | | Causale di magazzino usata nei DDT. Se la destinazione del DDT ha una sua **Causale Magaz. DDT**, vale quella della [destinazione](destinazioni-diverse.md#dare-a-una-destinazione-la-sua-causale-di-magazzino); vuota qui, vale la causale delle vendite della ditta. | Codice dall'archivio causali di magazzino |
 | Causale Contabile | | Causale proposta nelle registrazioni di prima nota. | Codice dall'archivio causali contabili |
 | Canale Vendita | | Canale commerciale a cui il cliente appartiene. | Codice dall'archivio canali |
 | Spese Stoccaggio, Spese Trasporto, Altre Spese | | Spese addebitate al cliente. Nella versione Ortofrutta i tre campi si chiamano **% Incid. Stoccaggio**, **% Incid. Trasporto** e **% Incid. Contratto** e si esprimono in percentuale, da 0 a 100. | Importi |

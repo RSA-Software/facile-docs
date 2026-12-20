@@ -43,7 +43,8 @@ Prima di usare questa maschera occorre:
 - In alto a destra l'**articolo scelto**, con codice, unità di misura e
   aliquota IVA, e il tasto **Ultimi prezzi**.
 - Al centro, **Partita**: le partite aperte dell'articolo, ciascuna con numero,
-  data, fornitore e colli ancora disponibili; in fondo la voce **\*\*\*
+  data, fornitore e colli ancora disponibili nel deposito dell'operatore,
+  comprese le partite arrivate lì con un trasferimento; in fondo la voce **\*\*\*
   NESSUNA PARTITA \*\*\***. Sotto, il tasto dell'origine.
 - A destra, **Colli, quantità e prezzo**, il **Totale riga** e il tastierino.
 

@@ -40,6 +40,20 @@ Sotto, la griglia mostra le partite interessate dalla chiusura.
    banca**, **saldi clienti**, **saldi fornitori** e **partite chiuse**.
 4. Registra la data come **ultima chiusura eseguita**.
 
+### Le partite su più depositi
+
+La chiusura è **una sola per la ditta**, anche quando la merce è divisa fra
+più depositi, per esempio la sede e il mercato. Nel conto di ogni partita
+entrano le vendite di **tutti i depositi**, e i
+[trasferimenti](trasferimenti-fra-depositi.md) fra un deposito e l'altro non
+contano. Una partita si chiude quando è esaurita **nel totale**, cioè quando
+non ne resta in nessun deposito.
+
+Può succedere che il totale sia a zero ma un deposito abbia venduto più di
+quanto gli è arrivato, e un altro abbia ancora merce. La partita si chiude lo
+stesso, ma alla fine Facile elenca queste partite: di solito manca un
+trasferimento, o una vendita è stata registrata sul deposito sbagliato.
+
 Alla fine dice *Operazioni di chiusura eseguite con successo !*. Se qualcosa si
 è fermato per strada, *Operazioni di chiusura interrotte !* — e in quel caso la
 data **non** viene registrata: la chiusura è da rifare.
@@ -123,8 +137,10 @@ chiusura alla volta, a ritroso.
 | *Nei giorni trascorsi dall' ultima chiusura ci sono movimenti ! Devono essere eseguite le chiusure dei giorni precedenti.* | Fra l'ultima chiusura e il giorno scelto c'è un giorno con movimenti non ancora chiuso. | Chiudi prima quel giorno, poi gli altri in ordine: **F2 - OK** resta attivo, basta cambiare la data. |
 | *E' stato rilevato uno sbilancio ! Vuoi mostrare l' anteprima ed interrompere l' elaborazione ?* | Il bilancino del giorno non quadra. | **Sì** mostra l'anteprima e ferma la chiusura; **No** prosegue. |
 | *Operazioni di chiusura interrotte !* | Una delle stampe è stata interrotta. | La data non è registrata: rifai la chiusura. |
+| *Partite chiuse con le giacenze per deposito che non tornano (un deposito ha venduto più di quanto gli è arrivato):<br><br>…<br><br>Controllare i trasferimenti fra depositi di queste partite.* | Alla fine della chiusura con **Partite Chiuse** spuntata: le partite elencate (al posto dei puntini, i loro numeri) si sono chiuse perché esaurite nel totale, ma in un deposito la giacenza è sotto zero. | Apri la [Scheda Riepilogo Partita](partite.md#la-partita-su-piu-depositi) di ogni partita elencata, deposito per deposito, e controlla i DDT di trasferimento: di solito ne manca uno, o una riga è sul deposito sbagliato. |
 | *Non è possibile movimentare la cassa dopo aver effettuato la chiusura.* | Si è provato a registrare, modificare, cancellare o spostare di data un movimento di cassa di un giorno già chiuso. | Annulla la chiusura, correggi e richiudi, oppure fallo fare a un utente abilitato. |
 
 
 - [Partite](partite.md)
+- [Trasferire merce e partite fra depositi](trasferimenti-fra-depositi.md)
 - [Esercizi, ditte e chiusure](../../utility/esercizi-e-chiusure.md)

@@ -216,7 +216,53 @@ pagine con «pagina n di m», zoom, ricerca del testo ed **Esci**. **Aggiorna**
 ora conserva le intestazioni della stampa (ditta, agente e gli altri testi
 che dipendono dalle scelte fatte), che prima sparivano dopo l'aggiornamento.
 
+**[Trasferire merce e partite fra depositi](../moduli/versioni/ortofrutta/trasferimenti-fra-depositi.md).**
+La merce si sposta da un deposito all'altro della ditta, per esempio fra la
+sede e il mercato, con un DDT intestato alla società stessa: la destinazione
+del DDT porta la causale di trasferimento, il DDT scarica il deposito di
+partenza e carica quello di arrivo, e non va in fattura. La pagina nuova
+spiega la configurazione come un elenco da spuntare: il deposito, le tre
+causali di magazzino con **Movimentazione Interna**, la causale di trasporto
+esclusa dalla fatturazione differita, il cliente con le due destinazioni e
+l'utente del mercato. **Solo Ortofrutta**, la partita segue la merce: tiene il
+numero e l'etichetta, si vende al mercato come in sede (la vendita al banco
+accetta la partita arrivata con il trasferimento), e la
+[Scheda Riepilogo Partita](../moduli/versioni/ortofrutta/partite.md#la-partita-su-piu-depositi)
+ha la tendina **Deposito**: con `TUTTI` la partita intera, con un deposito
+solo quella parte, con la colonna **Trasferiti**. Il dettaglio della partita
+segue la tendina, e i totali della partita contano le vendite di tutti i
+depositi. La [Chiusura Vendita](../moduli/versioni/ortofrutta/chiusura-vendita.md#le-partite-su-piu-depositi)
+conta le vendite di tutti i depositi, chiude la partita quando è finita
+ovunque e alla fine elenca le partite chiuse con un deposito in negativo. Nella
+scheda **Partite** dell'articolo una partita trasferita compare una volta sola,
+e **Valorizza** del carico merci conta le vendite di tutti i depositi.
+
+**[La causale di magazzino sulle destinazioni](../moduli/anagrafiche/destinazioni-diverse.md#dare-a-una-destinazione-la-sua-causale-di-magazzino).**
+Le destinazioni dei clienti hanno il campo **Causale Magaz. DDT**, con la
+ricerca su ++f10++. Sui DDT la causale di magazzino è quella della
+destinazione, se ne ha una, poi quella del cliente, poi quella delle vendite
+della ditta; cambiando la destinazione sul documento la causale si aggiorna.
+Vale nei documenti di vendita e nei DDT della vendita al banco. Una causale
+usata da una destinazione non si può cancellare: il messaggio dice quale
+destinazione la usa.
+
+**[Clienti e fornitori da Excel .xlsx](../moduli/utility/manutenzione-archivi.md#importare-clienti-o-fornitori-da-un-foglio-excel).**
+**Utility ▸ Importa** legge clienti e fornitori sia dai file `.xlsx` sia dai
+`.xls`. Ci sono colonne nuove: `NAZIONE` (il codice o la descrizione della
+nazione) per tutti e due, `COMMISSIONE`, `COMMISSIONE2` e `REGIME` per i
+fornitori. Le date (nascita e acquisizione dei clienti) si leggono anche
+scritte come testo giorno/mese/anno. Il manuale ha ora la tabella delle
+colonne di questi due archivi.
+
 ### Miglioramenti
+
+**[FacileTS lavora sul deposito e sul registro dell'utente](../moduli/facilets/avvio.md#il-file-di-configurazione).**
+FacileTS usa il **Deposito** e il **Registro** dell'utente di Facile con cui
+entra la postazione, come Facile; senza, quelli della ditta. Gli articoli e le
+partite mostrano i colli disponibili nel deposito dell'operatore, comprese le
+partite arrivate con un trasferimento, e le righe degli ordini nascono su quel
+deposito. Corretto anche il conteggio dei colli delle partite nella riga
+ordine, che contava come carico le causali che non muovono la giacenza.
 
 **[Clienti](../moduli/anagrafiche/anagrafica-clienti.md#ritrovare-e-modificare-un-cliente) e [Fornitori](../moduli/anagrafiche/anagrafica-fornitori.md#ritrovare-e-modificare-un-fornitore): Modifica parte dall'elenco.**
 Come per gli articoli, **Archivi ▸ Clienti ▸ Modifica** e **Archivi ▸
@@ -351,6 +397,39 @@ prima nota) leggevano i dati anche senza essere aperte, a ogni apertura della
 scheda che le contiene. Gli elenchi rimasti aperti in un'altra linguetta
 rileggevano a ogni cambio della pagina. Ora ogni apertura fa una lettura sola,
 e le ricerche e le linguette nascoste leggono solo quando tornano a vista.
+
+**[DDT con una causale interna: si emettono solo esclusi dalla fatturazione](../moduli/vendite/documento-di-vendita.md#quando-si-salva-si-stampa-o-si-invia).**
+Un DDT la cui causale di magazzino ha **Movimentazione Interna** non è una
+vendita: ora si emette solo se la **Caus. Trasporto** del piede ha **Escludi
+da Fatturazione Differita**; altrimenti resta salvato e il messaggio *La
+causale di magazzino è un movimento interno: il DDT si emette solo con una
+causale di trasporto esclusa dalla fatturazione differita.* dice cosa fare.
+Vale in tutte le versioni e **anche per i DDT di conto lavorazione già in
+uso**: chi li emette con una causale di trasporto qualunque deve prepararne
+una con **Escludi da Fatturazione Differita** (vedi
+[Note, aspetto e causali di trasporto](../moduli/altre-tabelle/note-aspetto-trasporto.md)).
+Sulle righe di un DDT di trasferimento Facile avvisa se il deposito della riga
+è quello di arrivo e, **solo Ortofrutta**, se mancano i colli.
+
+**[Causali di magazzino: avvisi sui trasferimenti](../moduli/magazzino/causali-magazzino.md#controlli-e-messaggi).**
+**Solo Ortofrutta.** Salvando una causale con deposito di arrivo e causale collegata senza
+**Movimentazione Interna**, Facile avvisa che le partite non riconosceranno il
+trasferimento e chiede se salvarla lo stesso (preimpostato **No**); se manca
+sulla causale collegata, propone di spuntarla. La pagina spiega ora che cosa
+fa la casella e corregge la procedura per creare le causali di trasferimento.
+
+**[Il deposito dell'utente vale per tutte le righe nuove dei documenti](../moduli/anagrafiche/utenti.md#come-lavora).**
+Il **Deposito** della scheda dell'utente era proposto solo sulle righe
+scritte a mano; le righe prese con **F7 - Dati** (lettori, palmari, fogli
+Excel, ricerca articoli, fattura XML), la ricerca dell'articolo nella riga e
+il DDT dagli ordini usavano il deposito della ditta. Ora usano tutte quello
+dell'utente, se ne ha uno. Chi ha già un deposito sull'utente vede cambiare il
+deposito proposto in questi casi.
+
+**[Schede Rimanenze per deposito](../moduli/versioni/ortofrutta/estratti-e-schede.md#schede-rimanenze).**
+**Solo Ortofrutta.** Le rimanenze contano le vendite di tutti i depositi, e
+per una partita trasferita il ricalcolo scrive una rimanenza per ogni deposito
+che ha ancora merce.
 
 ### Correzioni
 

@@ -79,7 +79,7 @@ In alto ci sono due campi di ricerca:
 |---|:---:|---|---|
 | **Codice** | ● | Identificativo della voce. In modifica non è modificabile. | numero |
 | **Descrizione** | ● | La frase che comparirà sul documento. Quello che scrivi diventa **maiuscolo**. | testo, fino a 512 caratteri nelle Note Particolari e a 30 nelle altre due |
-| **Escludi da Fatturazione Differita** | | Solo nelle causali di trasporto. I DDT emessi con questa causale non vengono raccolti dalla fatturazione differita, e sulle loro righe compare la colonna **Q.ta' Fatturata**: è la causale giusta per il **conto visione** e il **conto deposito**, dove si fattura solo la merce che il cliente trattiene. | casella |
+| **Escludi da Fatturazione Differita** | | Solo nelle causali di trasporto. I DDT emessi con questa causale non vengono raccolti dalla fatturazione differita, e sulle loro righe compare la colonna **Q.ta' Fatturata**: è la causale giusta per il **conto visione** e il **conto deposito**, dove si fattura solo la merce che il cliente trattiene. È anche **obbligatoria** sui DDT che non sono vendite: un DDT con una causale di magazzino a **Movimentazione Interna** (un trasferimento fra depositi, un conto lavorazione) si emette solo con una causale di trasporto che ha questa casella. | casella |
 
 !!! note "La casella delle Note Particolari è molto più capiente"
 
@@ -109,7 +109,8 @@ In alto ci sono due campi di ricerca:
    Inserimento**.
 2. Digita il **Codice** e la **Descrizione**, per esempio `CONTO VISIONE`.
 3. Se i DDT con questa causale non vanno fatturati per intero — conto visione,
-   conto deposito — spunta **Escludi da Fatturazione Differita**.
+   conto deposito — o non vanno fatturati affatto — trasferimenti fra
+   depositi, conto lavorazione — spunta **Escludi da Fatturazione Differita**.
 4. Premi **F2 - Salva**. La maschera si svuota per la voce successiva.
 
 ### Aggiungere un aspetto esteriore
@@ -155,6 +156,20 @@ In alto ci sono due campi di ricerca:
     inserisci fra le causali di trasporto non compare fra gli aspetti
     esteriori. Il titolo della finestra è l'unico modo per accorgersi su quale
     si sta scrivendo.
+
+!!! note "Il controllo all'emissione dei DDT interni"
+
+    Un DDT con una [causale di magazzino](../magazzino/causali-magazzino.md) a
+    **Movimentazione Interna** non è una vendita, e non deve finire nella
+    fattura differita. Per questo, quando lo stampi, Facile controlla la
+    **Caus. Trasporto** del piede: se manca o non ha **Escludi da Fatturazione
+    Differita**, il DDT resta salvato e non viene emesso, con il messaggio
+    *La causale di magazzino è un movimento interno: il DDT si emette solo con
+    una causale di trasporto esclusa dalla fatturazione differita.* Tieni
+    pronta una causale di trasporto per questi DDT, per esempio
+    `TRASFERIMENTO TRA SEDI` o `CONTO LAVORAZIONE`: vedi
+    [Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md)
+    e i [messaggi del documento di vendita](../vendite/documento-di-vendita.md#quando-si-salva-si-stampa-o-si-invia).
 
 !!! note "Le Note Particolari non si scelgono sul documento"
 

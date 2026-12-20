@@ -66,7 +66,8 @@ dice che cosa si sta registrando e se è un inserimento o una modifica:
 I campi cambiano con il caso:
 
 - per le **destinazioni** si vedono tutti i campi dell'indirizzo, i dati fiscali,
-  **Listino Trasfert** ed **Escludi dal Fatturato**;
+  **Listino Trasfert** ed **Escludi dal Fatturato**; per quelle dei **clienti**
+  in basso c'è anche **Causale Magaz. DDT**;
 - per i **luoghi di carico** spariscono **Cod. Fiscale / P.IVA**, **Listino
   Trasfert** ed **Escludi dal Fatturato**;
 - per il **titolare**, i **collaboratori** e i **delegati** spariscono
@@ -103,6 +104,7 @@ correggere, cancellare e stampare le destinazioni.
 | **Listino Trasfert** | | Listino applicato ai trasferimenti verso questa destinazione. Solo per le destinazioni. | Numero di listino |
 | **Escludi dal Fatturato** | | Esclude la destinazione dalle [stampe clienti](stampe-clienti.md) che filtrano su questo segno. Solo per le destinazioni. | Sì / No |
 | **Cod. Univoco Ufficio** | | Il codice IPA dell'ufficio, per le destinazioni della Pubblica Amministrazione. | Fino a 6 caratteri |
+| **Causale Magaz. DDT** | | La [causale di magazzino](../magazzino/causali-magazzino.md) dei documenti di trasporto verso questa destinazione: scegliendo la destinazione su un DDT, il documento prende questa causale al posto di quella del cliente. Serve, per esempio, a trasformare da solo in un [trasferimento fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md) il DDT verso il «Mercato» della stessa società. Vuota, vale la causale del cliente. Solo per le destinazioni dei **clienti**. Si sceglie con ++f10++; un codice che non esiste si azzera uscendo dal campo. | Codice di una causale di magazzino, accanto la descrizione |
 | **Tipo Destinatario**, **Cod. Ministeriale** | | Come la destinazione è identificata nelle comunicazioni al Ministero della Salute quando riceve medicinali: il tipo di destinatario e il suo codice ministeriale, come per il [cliente](anagrafica-clienti.md). Solo per le destinazioni dei clienti e dei fornitori, e solo con la [gestione farmaceutica](ditte.md#attivare-la-gestione-farmaceutica) attiva. | Gli stessi tipi del cliente, da F - FARMACIA a Z - ALTRO; codice fino a 11 caratteri |
 
 Solo per il **titolare**, nelle due righe in basso:
@@ -119,6 +121,7 @@ Solo per il **titolare**, nelle due righe in basso:
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra la destinazione. In inserimento la maschera si svuota per la successiva; in modifica resta sulla stessa. |
+| Elenco causali | ++f10++ | Su **Causale Magaz. DDT**, apre l'elenco delle causali di magazzino. |
 | Calcolatrice | ++f12++ | Apre la calcolatrice. |
 | Uscita | ++esc++ | Chiude la maschera senza salvare. |
 
@@ -144,6 +147,30 @@ Nell'elenco delle destinazioni:
    provincia e CAP si compilano da soli.
 5. Premi **F2 - Salva**: la destinazione compare nell'elenco della scheda e la
    maschera si svuota per la successiva.
+
+### Dare a una destinazione la sua causale di magazzino
+
+1. Apri il cliente, passa alla scheda *Destinazioni Diverse* e apri la
+   destinazione con **Modifica**.
+2. Porta il cursore su **Causale Magaz. DDT** e premi ++f10++.
+3. Scegli la causale dall'elenco: accanto al codice compare la descrizione.
+4. Premi **F2 - Salva**. Da ora i DDT nuovi verso questa destinazione
+   prendono questa causale.
+
+Sui documenti di trasporto intestati a un cliente la causale di magazzino si
+decide così, nell'ordine:
+
+1. la **Causale Magaz. DDT** della destinazione, se ne ha una;
+2. altrimenti la **Causale Magaz. DDT** dell'[anagrafica del
+   cliente](anagrafica-clienti.md#scheda-impostazioni);
+3. altrimenti la causale delle vendite della ditta.
+
+La scelta si rifà ogni volta che sul DDT si indica il cliente o si cambia la
+destinazione: togliendo la destinazione si torna alla causale del cliente o
+della ditta. Vale nel [documento di vendita](../vendite/documento-di-vendita.md)
+e nei DDT emessi dalla [vendita al banco](../vendite/vendita-al-banco.md) con
+**F4 - Documenti**. Sulle fatture, sugli ordini e sugli altri documenti la
+causale della destinazione non conta.
 
 ### Scegliere una destinazione dall'elenco
 
@@ -176,6 +203,7 @@ un segnale acustico e mette il cursore sul campo da compilare, senza messaggio.
 | *Codice Fiscale o Partita Iva non Valida !<br>Vuoi Continuare?* | Il contenuto di **Cod. Fiscale / P.IVA** di una destinazione non è né un codice fiscale né una partita IVA validi. | **No** torna sul campo per correggerlo (è la risposta proposta); **Sì** salva lo stesso. |
 | *Codice Fiscale non Valido !<br>Vuoi Continuare?* | Per il titolare, **Cod. Fiscale** non è un codice fiscale valido. | Come sopra. |
 | *Non hai l' Autorizzazioni sufficienti per completare l' operazione.* | Nella ditta è impostato un intervallo di codici clienti e il **Codice** scritto è fuori da quell'intervallo. | Usa un codice dentro l'intervallo: quello proposto lo è già. |
+| *Il codice della Causale di Magazzino richiesto non è valido o disponibile.* | Al salvataggio, la causale scritta in **Causale Magaz. DDT** non c'è più in archivio: per esempio un altro utente l'ha appena cancellata. | Scegline un'altra con ++f10++, o lascia il campo vuoto, e salva di nuovo. |
 | *Vuoi memorizzare le coordinate delle Destinazioni ?* | All'apertura, solo con Facile avviato in modalità di assistenza tecnica e con **Memorizza Coordinate** attivo nella [ditta](ditte.md). | **Sì** calcola le coordinate geografiche di tutte le destinazioni che non le hanno ancora; **No** apre la maschera e basta. È un'operazione per il tecnico. |
 
 ## Note
@@ -203,3 +231,4 @@ ha in più il pulsante **Dati Agenzia Dogane**, che apre i
 - [Anagrafica fornitori](anagrafica-fornitori.md)
 - [Ditte](ditte.md)
 - [Codici catastali comuni](codici-catastali-comuni.md)
+- [Trasferire merce e partite fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md)

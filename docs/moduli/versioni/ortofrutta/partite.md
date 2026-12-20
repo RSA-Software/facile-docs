@@ -27,6 +27,7 @@ andando una partita** e che cosa si deve al produttore.
 | Campo | Descrizione |
 |---|---|
 | **Fornitore** | Il produttore che ha conferito. Si sceglie col codice o con ++f10++. |
+| **Deposito** | `TUTTI`, la scelta proposta, mostra la partita intera, in tutti i depositi; scegliendo un deposito si vede solo quella parte della partita. Vedi [La partita su più depositi](#la-partita-su-piu-depositi). |
 | **Partita** | Il numero della partita, cioè il numero del documento di carico. |
 | **Movimenti** | `DEL GIORNO` mostra i movimenti della sola data indicata; `FINO AL GIORNO` tutto il venduto fino a quella data compresa. |
 | **Data** | La data a cui riferire il conteggio. |
@@ -47,7 +48,8 @@ Ogni riga è un articolo della partita, e racconta l'intero giro:
 | **Deposito**, **Codice**, **Descrizione**, **Misura** | Di quale articolo si tratta. |
 | **Colli** e **Q.tà caricata**, **Prezzo di carico** | Quanto è entrato e a che valore. |
 | **Imballaggio** | L'imballo con cui è arrivato. |
-| **Giacenza** | Quanto ne resta. |
+| **Giacenza** | Quanto ne resta: nella partita intera con `TUTTI`, nel deposito scelto altrimenti. |
+| **Trasferiti** | Solo con un deposito scelto in **Deposito**: i colli entrati in quel deposito con un trasferimento, meno quelli usciti. |
 | **Colli** e **Q.tà venduta**, **Prezzo di vendita**, **Totale** | Quanto è uscito e quanto ha reso. |
 | **Prezzo fornitore**, **Totale fornitore** | Quanto di quel ricavo spetta al produttore. |
 
@@ -55,7 +57,34 @@ La differenza fra **Totale** e **Totale fornitore** è quello che resta al
 grossista.
 
 Su una riga, ++enter++ o un doppio clic aprono il **dettaglio**: le singole
-vendite che compongono quel totale, con documento e cliente.
+vendite che compongono quel totale, con documento e cliente. Il dettaglio
+segue la scelta di **Deposito**: con `TUTTI` mostra i movimenti di tutti i
+depositi, trasferimenti compresi; con un deposito, solo i movimenti di quel
+deposito.
+
+### La partita su più depositi
+
+**Solo Ortofrutta.** Una partita trasferita da un deposito all'altro con un
+DDT, per esempio dalla sede al mercato, resta **una partita sola**: stesso
+numero, stessa etichetta, un solo conto al produttore. Come si configura il
+trasferimento è spiegato in
+[Trasferire merce e partite fra depositi](trasferimenti-fra-depositi.md).
+
+La tendina **Deposito** decide come guardarla:
+
+- con `TUTTI` si vede la partita intera: il carico, le vendite di **tutti** i
+  depositi e la giacenza totale. I trasferimenti non contano, perché la merce
+  che esce da un deposito entra nell'altro. È la vista da usare per il conto al
+  produttore;
+- con un deposito si vede quella parte della partita: il carico conta solo se
+  la partita è stata caricata in quel deposito, la colonna **Trasferiti** dice
+  quanti colli vi sono entrati meno quelli usciti, e venduto e giacenza sono
+  quelli di quel deposito.
+
+Il trasferimento non è mai una vendita: non compare nel venduto della partita,
+né con `TUTTI` né con un deposito. I movimenti delle causali di conto
+lavorazione, che sono anch'esse movimenti interni, con un deposito scelto
+compaiono fra i **Trasferiti**.
 
 Nel dettaglio, **F2 - Varia** cambia il **prezzo del fornitore** della vendita
 selezionata (solo per gli amministratori). Il prezzo nuovo si scrive insieme
@@ -87,7 +116,8 @@ finestra resta aperta con il prezzo di prima.
 
 ### I totali della partita (F2)
 
-È il conto della resa del conferimento.
+È il conto della resa del conferimento, sulla partita intera: le vendite di
+tutti i depositi, senza i trasferimenti.
 
 A sinistra le spese da trattenere:
 

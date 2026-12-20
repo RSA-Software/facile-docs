@@ -66,13 +66,13 @@ postazione.
 | `[LOGIN]` | `server` | — | Il nome del server FairCom c-tree. Con PostgreSQL non serve. |
 | `[LOGIN]` | `host` | — | Il computer su cui gira il database. |
 | `[LOGIN]` | `arc` | — | L'archivio. Con PostgreSQL va scritto **con le stesse maiuscole e minuscole** del database: `ORTOFRUT` e `ortofrut` sono due archivi diversi, e con il nome sbagliato PostgreSQL risponde che il database non esiste. |
-| `[LOGIN]` | `usr`, `pwd` | — | Utente e password di Facile. Se ci sono tutti e due (e, con c-tree, anche `server`), FacileTS entra senza mostrare la finestra di accesso. |
+| `[LOGIN]` | `usr`, `pwd` | — | Utente e password di Facile. Se ci sono tutti e due (e, con c-tree, anche `server`), FacileTS entra senza mostrare la finestra di accesso. Il **Deposito** e il **Registro** dell'[utente](../anagrafiche/utenti.md) sono quelli su cui lavora la postazione: per una postazione del mercato si indica un utente con il deposito del mercato (vedi [Trasferimenti fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md)). Senza, valgono quelli della ditta. |
 | `[LOGIN]` | `database` | — | Il tipo di database, vedi sotto. |
 | `[LOGIN]` | `port` | 6597 | La porta del motore SQL di FairCom. |
 | `[LOGIN]` | `pg_port` | 5432 | La porta di PostgreSQL. |
 | `[OPTIONS]` | `newtouch` | 0 | La funzione che si apre all'avvio, vedi sotto. |
 | `[OPTIONS]` | `left`, `top` | 0 | Come `-x` e `-y`: il punto in cui si apre la finestra, per scegliere il monitor. |
-| `[OPTIONS]` | `registro_vendite` | — | Il registro dei nuovi ordini creati da [Gestione ordini](gestione-ordini.md) quando **Chiedi il registro** è spento. Senza, il registro proposto dal programma. |
+| `[OPTIONS]` | `registro_vendite` | — | Il registro dei nuovi ordini creati da [Gestione ordini](gestione-ordini.md) quando **Chiedi il registro** è spento e l'utente non ha un registro suo. Senza, il registro proposto dal programma. |
 | `[PRINTER]` | `eti_pallet` | — | La stampante delle etichette dei pallet, con il nome che ha in Windows. Senza, la [pesatura](pesatura.md) non stampa le etichette. |
 | `[PRINTER]` | `eti_colli` | — | La stampante delle etichette dei colli, come sopra. |
 | `[WEIGTH]` | `com_port` | 1 | La porta seriale della bilancia: `3` vuol dire COM3. La sezione si scrive proprio così, `WEIGTH`. |

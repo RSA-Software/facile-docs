@@ -137,6 +137,55 @@ non hanno maschera: chiedono conferma e lavorano mostrando l'avanzamento.
 2. Alla domanda rispondi **Sì**: la procedura prima toglie l'anno dallo storico
    e poi lo rimette, quindi si può rilanciare senza creare doppioni.
 
+### Importare clienti o fornitori da un foglio Excel
+
+1. Prepara il foglio: nella **prima riga** le intestazioni delle colonne,
+   scritte come nella tabella qui sotto (maiuscole o minuscole non contano),
+   dalla seconda riga in giù un cliente o un fornitore per riga. Si legge solo
+   il **primo foglio** del file; l'ordine delle colonne è libero e quelle che
+   non servono si possono omettere.
+2. Lancia **Importa** e rispondi **Sì** a *Vuoi importare i clienti da un
+   foglio EXCEL ?* (o a *Vuoi importare i Fornitori da un foglio Excel ?*),
+   **No** agli altri archivi.
+3. Scegli il file: va bene sia `.xlsx` sia `.xls`.
+4. Rispondi **Sì** a *Vuoi procedere con l' importazione dei Clienti ?* (o
+   *dei Fornitori*). Alla fine le anagrafiche sono in archivio.
+
+Una riga con un **CODICE** che esiste già **aggiorna** quel cliente o quel
+fornitore; un codice nuovo lo crea. Le righe senza **DESCRIZIONE** (per i
+clienti, anche senza **DESCRIZIONE2**) si saltano.
+
+| Colonna | Archivio | Contenuto |
+|---|---|---|
+| `CODICE` | tutti e due | Il codice. Se la colonna manca, il programma chiede se assegnare i codici da sé. |
+| `DESCRIZIONE`, `DESCRIZIONE2` | tutti e due | La ragione sociale, su due righe. `DESCRIZIONE` è obbligatoria. |
+| `INDIRIZZO`, `CAP`, `CITTA`, `PROV` | tutti e due | L'indirizzo. |
+| `NAZIONE` | tutti e due | La nazione: il codice dell'archivio nazioni oppure la descrizione, come `ITALIA`. Se non si trova, il campo resta com'era. |
+| `PIVA`, `CODFIS` | tutti e due | Partita IVA e codice fiscale. |
+| `LISTINO`, `SCONTO` | tutti e due | Il listino e lo sconto. |
+| `PAGAMENTO` | tutti e due | La descrizione del pagamento: si prende il pagamento che comincia così, e se non c'è viene creato, a rimessa diretta. |
+| `CODPAG` | tutti e due | Il codice di un pagamento che esiste già; vince su `PAGAMENTO`. |
+| `BANCA`, `CODBAN`, `IBAN` | tutti e due | La banca d'appoggio: per descrizione (creata se non c'è), per codice, o per IBAN. |
+| `RIFERIMENTO` | tutti e due | La persona o l'ufficio da contattare. |
+| `TEL1`, `TEL2`, `TEL3`, `CELL`, `FAX`, `MAIL`, `PEC`, `WEB` | tutti e due | Telefoni, email, posta certificata e sito. |
+| `NOTE` | tutti e due | Le note dell'anagrafica. |
+| `CODECO` | tutti e due | La categoria economica, per codice; se non esiste viene creata. |
+| `CODAGE` | clienti | Il codice dell'agente, se esiste. |
+| `SDI` | clienti | Il codice destinatario per la fattura elettronica. |
+| `FIDO` | clienti | Il **Max. Fido** della scheda *Totali*. |
+| `FIDELITY` | clienti | Il numero della tessera fedeltà. |
+| `SESSO`, `DATANAS` | clienti | Per le persone fisiche: `M` o `U` per maschio, `F` o `D` per femmina, e la data di nascita. |
+| `ACQUISIZIONE` | clienti | La data di acquisizione del cliente. |
+| `AGE_DESCRIZIONE`, `AGE_INDIRIZZO`, `AGE_CAP`, `AGE_CITTA`, `AGE_PROV`, `AGE_TEL1`, `AGE_CELL`, `AGE_NOTE` | fornitori | I dati dell'agente del fornitore. |
+| `COMMISSIONE`, `COMMISSIONE2` | fornitori | Le percentuali di **%Provvig. 1** e **%Provvig. 2** dell'[anagrafica fornitori](../anagrafiche/anagrafica-fornitori.md); il decimale si può scrivere con la virgola o con il punto. |
+| `REGIME` | fornitori | Il **Regime Fiscale**, con il numero del codice della fattura elettronica: `1` per RF01 ordinario, `19` per RF19 forfetario. |
+
+Le date si possono scrivere come date di Excel oppure come testo, nella forma
+giorno/mese/anno (`25/12/1980`); con qualsiasi separatore e con l'anno anche a
+due cifre. Una data scritta mese/giorno/anno viene riconosciuta quando il
+giorno supera 12 (`12/25/1980`); se è ambigua (`03/04/1980`) vale giorno/mese.
+Una data non valida viene lasciata vuota.
+
 ## Controlli e messaggi
 
 | Messaggio | Causa | Cosa fare |
@@ -159,8 +208,13 @@ A questi si aggiungono i messaggi dei singoli ricalcoli:
 | *Vuoi effettuare il ricalcolo per deposito ?<br><br>Consigliata per archivi di grandi dimensioni.* | Il **Ricalcolo Movimenti di Magazzino** su più depositi. | **Sì** lavora un deposito per volta, più lento ma più leggero; **No** li fa tutti insieme. |
 | *Ricalcolo Magazzino Concluso Regolarmente.* | Il ricalcolo del magazzino è finito. | Nessuna azione. |
 | *Vuoi importare i clienti da un foglio EXCEL ?* e le domande analoghe | **Importa**: una domanda per ciascun archivio. | **Sì** apre la scelta del file, **No** passa all'archivio seguente. |
-| *Formato file non compatibile!* | Il foglio Excel scelto non ha le colonne attese. | Controlla il tracciato con l'assistenza. |
-| *Impossibile Creare la tabella* | Non si riesce a leggere il foglio. | Verifica che il file non sia aperto in Excel. |
+| *Formato file non compatibile!* | Il foglio Excel scelto non ha le colonne attese. Non compare per clienti e fornitori. | Controlla il tracciato con l'assistenza. |
+| *Impossibile Creare la tabella* | Non si riesce a leggere il foglio. Non compare per clienti e fornitori. | Verifica che il file non sia aperto in Excel. |
+| *Impossibile aprire il file excel!<br><br>…* | **Importa**, clienti o fornitori: il file scelto non si legge. Sotto il messaggio c'è il motivo. | Se il file è aperto in Excel chiudilo, se è stato spostato sceglilo di nuovo, poi riprova. |
+| *Impossibile inizializzare il file excel!* | **Importa**, clienti o fornitori: il programma non riesce ad avviare la lettura del foglio. | Riprova; se si ripete, chiama l'assistenza. |
+| *Colonna CODICE non trovata nel documento !<br><br>Vuoi proseguire con l' attribuzione automatica ?* | **Importa**, clienti o fornitori: la prima riga del foglio non ha la colonna `CODICE`. | **Sì** importa e assegna i codici da sé; **No**, la risposta preimpostata, non importa niente. |
+| *Colonna DESCRIZIONE non trovata nel documento !* | **Importa**, clienti o fornitori: la prima riga del foglio non ha la colonna `DESCRIZIONE`. | Aggiungi la colonna, o correggi l'intestazione, e rilancia. |
+| *Vuoi procedere con l' importazione dei Clienti ?* / *Vuoi procedere con l' importazione dei Fornitori ?* | Il foglio è stato letto e le colonne indispensabili ci sono. | **Sì** importa. |
 | *Impossibile caricare le DLL di Imagekit!* | **Importa Foto** non trova i componenti per leggere le immagini. | Chiama l'assistenza: manca un pezzo dell'installazione. |
 
 ## Note
@@ -252,12 +306,14 @@ A questi si aggiungono i messaggi dei singoli ricalcoli:
     listino, banchi, note degli articoli e ubicazioni.
 
     A ogni domanda si risponde **No** per saltare quell'archivio, oppure **Sì**
-    e si sceglie il file `.xls`. È una sequenza lunga: per caricare un solo
+    e si sceglie il file `.xls`; per clienti e fornitori va bene anche
+    `.xlsx`. È una sequenza lunga: per caricare un solo
     archivio bisogna rispondere No a tutti gli altri.
 
     **Ogni foglio deve avere il tracciato che il programma si aspetta**, ed è
-    diverso per ciascun archivio: prima di usarla, fatti dare i tracciati
-    dall'assistenza.
+    diverso per ciascun archivio. Quello di clienti e fornitori è qui sopra,
+    in [Importare clienti o fornitori da un foglio Excel](#importare-clienti-o-fornitori-da-un-foglio-excel);
+    per gli altri archivi fatti dare i tracciati dall'assistenza.
 
 ## Vedi anche
 
