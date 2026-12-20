@@ -696,6 +696,12 @@ e le ricerche e le linguette nascoste leggono solo quando tornano a vista.
   stampa delle partite chiuse della Chiusura vendita era la quantità caricata
   più quella venduta invece che meno. Ora è la quantità caricata meno quella
   venduta, anche sulle righe del formato dettagliato.
+- **Ortofrutta: data della partita nel
+  [Riepilogo Partite](../moduli/versioni/ortofrutta/partite.md#riepilogo-partite).**
+  **Solo Ortofrutta.** Nei formati `STANDARD` e `STANDARD - PARTITE APERTE` la
+  colonna **Data** accanto al numero della partita mostrava la data di uno dei
+  suoi movimenti, non sempre l'ultimo. Ora è la data della partita, la stessa su
+  cui lavorano i campi **Dal** e **Al**.
 - **Ortofrutta: costo dei conferimenti nella scheda
   [Margine Vendite](../moduli/anagrafiche/anagrafica-clienti.md#la-maschera) del cliente.**
   **Solo Ortofrutta.** Per la merce venduta da una partita di conferimento il
@@ -727,6 +733,28 @@ e le ricerche e le linguette nascoste leggono solo quando tornano a vista.
   centesimo. Con la ditta a prezzi ivati era la differenza fra ivato e
   imponibile, e il totale del documento poteva differire di un centesimo da
   quello di Facile.
+- **[Anagrafica articoli](../moduli/anagrafiche/anagrafica-articoli.md#la-maschera): la finestra si allarga e le schede la seguono.**
+  La maschera di modifica degli articoli aveva la misura fissa e, anche quando
+  la finestra cambiava misura, le schede e le loro griglie restavano grandi
+  come all'apertura, con un'area vuota a destra e in basso. Ora la finestra si
+  allarga trascinandone il bordo o con il pulsante **Ingrandisci**, e le schede
+  la seguono con le griglie che contengono. La finestra non si stringe sotto
+  la misura con cui si apre. In tutte le schede le colonne delle griglie
+  restano della loro larghezza, anche all'apertura: si allarga la griglia, non
+  le colonne. Dove le colonne non entrano, in basso c'è la barra di
+  scorrimento orizzontale; dove alcune colonne sono nascoste, per esempio i
+  prezzi per tipo di vendita nei **Listini**, a destra può restare uno spazio
+  vuoto. Anche nella scheda **Taglie** (**solo Taglie e Colori**) le colonne
+  non si allargano più per riempire la griglia.
+- **[Anagrafica articoli](../moduli/anagrafiche/anagrafica-articoli.md#schede-di-consultazione): scheda Progressivi vuota.**
+  Se fra i movimenti dell'anno di lavoro ce n'erano con la data di un anno
+  diverso, per esempio quelli di fine dicembre dell'anno prima, aprendo la
+  scheda **Progressivi** compariva un messaggio d'errore senza testo e la
+  griglia restava senza quantità. Ora quei movimenti si saltano, come prima del
+  passaggio degli archivi in SQL: la griglia ha una riga per ogni giorno
+  dell'anno e mostra le quantità dei movimenti datati nell'anno. Anche le date
+  proposte in **Data Iniziale** e **Data Finale** restano dentro l'anno di
+  lavoro.
 
 ### Voci tolte
 

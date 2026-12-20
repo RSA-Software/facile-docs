@@ -60,6 +60,11 @@ La maschera è divisa in tre parti:
   l'indicazione **SOTTOSC.**;
 - al centro le **schede**, che occupano il resto della finestra.
 
+La finestra si allarga trascinandone il bordo o con il pulsante
+**Ingrandisci**, e le schede la seguono con le griglie che contengono; non si
+stringe sotto la misura con cui si apre. Le colonne delle griglie restano
+della loro larghezza: se non entrano, la griglia si scorre in orizzontale.
+
 Le schede sono queste:
 
 | Scheda | Contenuto |
@@ -193,8 +198,8 @@ Le schede *Contatori* e *Statistici* hanno in alto il campo **Sezione**, che
 permette di vedere i dati di una sola sezione anziché di tutte.
 
 La scheda *Taglie* mostra le giacenze del deposito indicato in testata e solo
-le taglie del gruppo dell'articolo. Se le colonne stanno nella griglia si
-allargano fino a riempirla; se sono troppe mantengono la loro larghezza e la
+le taglie del gruppo dell'articolo. Le colonne hanno sempre la stessa
+larghezza: se sono poche a destra resta dello spazio libero, se sono troppe la
 griglia si scorre in orizzontale. Passando a un altro articolo con
 **F3 - Prec.** o **F4 - Succ.** la griglia si ricompone allo stesso modo.
 
