@@ -138,6 +138,11 @@ da scaricare. Cosa cambia per chi già lo usava:
   **A**, **B** e **C**.
 - **Ultimi prezzi** è un tasto, nella riga ordine e nell'Inserimento ordini;
   prima era un doppio clic nascosto. La colonna si chiama **Prezzo**.
+- **La ricerca dell'origine ha righe alte, comode col tocco**, alte quanto i
+  tasti, e barre di scorrimento larghe, nella
+  [riga ordine](../moduli/facilets/riga-ordine.md), nell'Inserimento ordini e
+  nella pesatura; prima, nella riga ordine e nell'Inserimento, erano quelle
+  piccole di Facile.
 - **Pesatura:** origine e imballo mancanti sono in rosso e un messaggio dice
   cosa manca, al posto del solo segnale acustico; i tasti **Pallet** e
   **Colli** stampano le etichette della pesata scelta o di tutte; uscendo con

@@ -54,7 +54,7 @@ Prima di usare questa maschera occorre:
 | Ricerca dell'articolo |  | Una parte della descrizione o il codice. La ricerca parte da sola dal terzo carattere, con ++enter++ o con **OK** della [tastiera a schermo](ricerche.md#la-tastiera-a-schermo). | testo |
 | **Articolo** | ● | Si sceglie toccandolo nell'elenco. | — |
 | **Partita** |  | La partita da cui esce la merce. Finché non ne tocchi una resta scelta **\*\*\* NESSUNA PARTITA \*\*\***. Le partite sono dalla più recente. | partite aperte dell'articolo |
-| **Origine** |  | Il paese d'origine della merce. Se l'articolo ne ha una nelle sue classificazioni, è già proposta; il tasto **Origine: tocca per sceglierla** apre la tabella delle origini. | tabella delle origini |
+| **Origine** |  | Il paese d'origine della merce. Se l'articolo ne ha una nelle sue classificazioni, è già proposta; il tasto **Origine: tocca per sceglierla** apre la tabella delle origini, con le righe alte, comode col tocco. | tabella delle origini |
 | **Colli** |  | Il numero di colli. | intero |
 | **Quantità** | ● | La quantità, nell'unità di misura dell'articolo, indicata fra parentesi accanto all'etichetta. | fino a 99.999,999, tre decimali |
 | **Prezzo** | ● | Il prezzo unitario. **Ultimi prezzi** propone quelli già praticati per l'articolo. | fino a quattro decimali |

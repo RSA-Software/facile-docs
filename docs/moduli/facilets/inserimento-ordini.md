@@ -62,7 +62,7 @@ contenuto del passo.
 | **Colli** |  | I colli per il cliente. | intero |
 | **Quantità** | ● | La quantità, nell'unità di misura dell'articolo. | fino a 99.999,999, tre decimali |
 | **Prezzo** | ● | Il prezzo unitario. Può essere zero solo con **Accetta prezzi a zero** nelle [Impostazioni](impostazioni.md). | fino a quattro decimali |
-| **Origine** |  | Proposta dall'articolo; il tasto apre la tabella delle origini. | tabella delle origini |
+| **Origine** |  | Proposta dall'articolo; il tasto apre la tabella delle origini, con le righe alte, comode col tocco. | tabella delle origini |
 
 ## Pulsanti e comandi
 

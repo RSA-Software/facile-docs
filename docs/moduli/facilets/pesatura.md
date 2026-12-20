@@ -60,7 +60,7 @@ quantità e colli e quanto è già stato ricevuto.
 
 | Campo | Obbl. | Descrizione | Valori ammessi |
 |---|:---:|---|---|
-| **Origine** | ● | Il paese d'origine della merce. Proposta dall'articolo, se ne ha una; il tasto **Origine: tocca per sceglierla** apre la tabella delle origini. | tabella delle origini |
+| **Origine** | ● | Il paese d'origine della merce. Proposta dall'articolo, se ne ha una; il tasto **Origine: tocca per sceglierla** apre la tabella delle origini, con le righe alte, comode col tocco. | tabella delle origini |
 | **Imballo** | ● (per il carico) | L'imballo dei colli. Il tasto apre **Scegli l'imballo**, con la **Tara collo** di ciascuno, che passa in **Tara imballo**. La tara è in kg anche se il peso dell'imballo è scritto nell'articolo in grammi, ettogrammi, quintali o tonnellate. | imballi dell'articolo |
 | **Peso lordo (kg)** | ● | Il peso letto dalla bilancia o battuto sul tastierino. | fino a 99.999,999 |
 | **Colli** |  | I colli del pallet. **−** e **+** tolgono e aggiungono un collo. | intero |
