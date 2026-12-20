@@ -444,6 +444,10 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Scheda Provvigioni Periodo](../moduli/versioni/ortofrutta/estratti-e-schede.md#scheda-provvigioni-periodo).**
+**Solo Ortofrutta.** La stampa si interrompeva con «Errore CrystalReport» e non
+produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
+
 - **[Fattura con un prodotto fiscale preso da un carico dell'anno prima](../moduli/vendite/documento-di-vendita.md).**
   **Solo Fiscali.** Con gli archivi in SQL una fattura che scaricava i fogli da un
   carico fiscale di un anno precedente non si emetteva: il carico si cercava con
