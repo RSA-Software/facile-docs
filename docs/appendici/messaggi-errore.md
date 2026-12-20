@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-20 — **1562 messaggi**.
+Aggiornato al 2026-12-20 — **1563 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -944,6 +944,7 @@ Aggiornato al 2026-12-20 — **1562 messaggi**.
 | *La causale contabile deve essere in relazione con i fornitori!* | [Anagrafica fornitori](../moduli/anagrafiche/anagrafica-fornitori.md) | La causale indicata è impostata sui clienti. | Scegli una causale collegata ai fornitori. |
 | *La causale deve essere di Scarico !* | [Documenti accompagnatori semplificati](../moduli/vendite/documenti-accompagnatori-semplificati.md) | La causale indicata non è di scarico. | Il DAS accompagna merce in uscita: serve una causale di scarico. |
 | *La Causale deve essere di Scarico e in Relazione con Clienti.* | [Casse](../moduli/casse-bilance/casse.md) | La causale c'è ma è impostata male. | Correggila da [Causali Magazzino](../moduli/magazzino/causali-magazzino.md). |
+| *La Causale deve essere di Scarico e in Relazione con Clienti.* | [Destinazioni diverse](../moduli/anagrafiche/destinazioni-diverse.md) | In **Causale Magaz. DDT** è stata scritta o scelta una causale che non scarica il magazzino o non è in relazione con i clienti: un DDT non la potrebbe usare. | Il campo si svuota: scegli con ++f10++ una causale di scarico per i clienti, come le causali di trasferimento. |
 | *La Causale deve essere di tipo CARICO!* | [Esercizi, ditte e chiusure contabili](../moduli/utility/esercizi-e-chiusure.md) | La causale indicata non è di carico. | Correggi la [causale di magazzino](../moduli/magazzino/causali-magazzino.md). |
 | *La Causale deve essere in relazione con Fornitori!* | [Esercizi, ditte e chiusure contabili](../moduli/utility/esercizi-e-chiusure.md) | La causale non è collegata ai fornitori. | Correggi la causale. |
 | *La causale di magazzino è un movimento interno: il DDT si emette solo con una causale di trasporto esclusa dalla fatturazione differita.* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | Stampando un DDT la cui **Cau. Magazzino** è a **Movimentazione Interna** — un [trasferimento fra depositi](../moduli/versioni/ortofrutta/trasferimenti-fra-depositi.md), un conto lavorazione — mentre la **Caus. Trasporto** del piede manca o non ha **Escludi da Fatturazione Differita**. Senza questo controllo il DDT finirebbe nella fattura differita. | Il DDT resta salvato e non viene emesso. Apri il **Piede**, scegli una [causale di trasporto](../moduli/altre-tabelle/note-aspetto-trasporto.md) con **Escludi da Fatturazione Differita** e ristampa. |

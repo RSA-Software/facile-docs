@@ -215,6 +215,13 @@ delle maschere che li mostrano:
     Anche i loro DDT, da questa versione, si emettono solo con una causale di
     trasporto esclusa dalla fatturazione differita.
 
+!!! note "Le stampe"
+
+    I trasferimenti non sono vendite: non compaiono nell'[Estratto Vendita](estratti-e-schede.md#estratto-vendita)
+    e non maturano provvigione nella [Scheda Provvigioni Periodo](estratti-e-schede.md#scheda-provvigioni-periodo).
+    Estratti vendite, Schede Rimanenze e Utile da conferimento si possono
+    stampare per un deposito solo con il campo **Deposito**.
+
 ## Vedi anche
 
 - [Partite](partite.md)

@@ -162,6 +162,7 @@ Guarda **più partite insieme** invece di una sola.
 |---|---|
 | **Dal**, **Al** | Il periodo dei conferimenti. |
 | **Da Partita**, **A Partita** | L'intervallo dei numeri. |
+| **Deposito** | `TUTTI`, oppure un deposito solo. Vale per i due formati **Utile da conferimento**, che allora contano le vendite di quel deposito e ripartiscono le spese in proporzione; gli altri formati riguardano sempre la partita intera. |
 | **Fornitori** | Uno o più produttori; il pulsante **…** apre l'elenco da cui spuntarli. |
 | **Formato** | Quale stampa produrre (vedi sotto). |
 

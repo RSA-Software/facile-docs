@@ -68,6 +68,8 @@ In alto ci sono due campi di ricerca:
 | Abbreviativo | | Sigla breve stampata sui documenti, per esempio *Kg.* | Fino a 4 caratteri |
 | Coef. Moltip. | | Per quanto va moltiplicata la quantità scritta sul documento. Lasciandolo a **1** la quantità vale così com'è. | Numero |
 | Riporta Colli | | Scrivendo la quantità su una riga di documento, mette **i colli uguali alla quantità**. | Casella |
+| Kg per Unità | | **Solo nella versione Ortofrutta.** Quanti kg vale un'unità di questa misura: `1` per i kg, `100` per il quintale, `1000` per la tonnellata, `0` per ciò che non è peso (pezzi, pedane, imballi). Non cambia nulla nei documenti: lo usano i report per il totale dei kg netti. | Numero |
+| Conta nei Pezzi | | **Solo nella versione Ortofrutta.** La quantità di questa misura conta nel totale dei pezzi dei report. Non va spuntata per pedane e imballi. I due campi ci sono anche nelle unità di misura di FacileNext, sempre solo per la versione Ortofrutta. | Casella |
 
 ## Pulsanti e comandi
 
@@ -173,6 +175,17 @@ dall'archivio e abbandona le modifiche non salvate.
     la quantità per i pezzi per confezione dell'articolo, e **questa
     casella non viene nemmeno guardata**. Riporta Colli funziona solo
     quando quel calcolo automatico è spento.
+
+!!! info "Totale kg e totale pezzi sui documenti (Ortofrutta)"
+
+    Con **Kg per Unità** e **Conta nei Pezzi** il report di stampa del documento
+    può riportare in fondo i kg netti della sola merce e i pezzi, senza pedane
+    e imballi. Il report deve avere collegata la tabella delle unità di misura
+    tramite l'unità della riga; il totale dei kg è la somma, riga per riga, di
+    quantità meno tara moltiplicata per **Kg per Unità**, quello dei pezzi la
+    somma delle quantità delle righe con **Conta nei Pezzi**. Perché i totali
+    tornino, pedane e imballi devono avere un'unità propria (per esempio
+    NUMERO) con **Kg per Unità** a `0` e senza **Conta nei Pezzi**.
 
 ## Vedi anche
 

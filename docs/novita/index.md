@@ -256,6 +256,17 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**[Stampe delle partite per deposito](../moduli/versioni/ortofrutta/estratti-e-schede.md).**
+**Solo Ortofrutta.** Estratto Vendita, Estratto Vendita Fornitore, Schede
+Rimanenze e Utile da conferimento hanno il campo **Deposito**; i trasferimenti
+fra depositi non compaiono più fra le vendite dell'Estratto Vendita e non
+maturano provvigione nella Scheda Provvigioni Periodo.
+
+**[Unità di misura: kg e pezzi per i report](../moduli/magazzino/unita-di-misura.md#campi).**
+**Solo Ortofrutta.** Due campi nuovi, **Kg per Unità** e **Conta nei Pezzi**,
+permettono ai report dei documenti di riportare il totale dei kg netti e dei
+pezzi della sola merce, senza pedane e imballi.
+
 **[FacileTS lavora sul deposito e sul registro dell'utente](../moduli/facilets/avvio.md#il-file-di-configurazione).**
 FacileTS usa il **Deposito** e il **Registro** dell'utente di Facile con cui
 entra la postazione, come Facile; senza, quelli della ditta. Gli articoli e le
