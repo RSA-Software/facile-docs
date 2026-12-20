@@ -444,6 +444,14 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Stampe Ortofrutta su PostgreSQL](../moduli/versioni/ortofrutta/estratti-e-schede.md).**
+**Solo Ortofrutta.** Con l'archivio su PostgreSQL Estratto Vendita, Estratto
+Vendita Fornitore, Scheda Provvigioni Periodo, Movimentazione Imballaggi e le
+note della Scheda Riepilogo Partita potevano mescolare partite e movimenti di
+anni diversi con lo stesso numero: ora prendono solo l'anno di lavoro. Le
+Schede Rimanenze stampavano anche le rimanenze calcolate in un altro anno alla
+stessa data, e il ricalcolo le azzerava: ora restano separate per anno.
+
 **[Scheda Provvigioni Periodo](../moduli/versioni/ortofrutta/estratti-e-schede.md#scheda-provvigioni-periodo).**
 **Solo Ortofrutta.** La stampa si interrompeva con «Errore CrystalReport» e non
 produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
