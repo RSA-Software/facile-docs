@@ -252,6 +252,17 @@ fattura ricevuta e porta:
 - **tipo** documento, **divisa**, **imponibile**, **IVA** e **totale**;
 - l'**anno** di competenza e se il file è già stato **caricato**.
 
+!!! note "Quando una fattura risulta già in prima nota"
+
+    Il programma cerca una registrazione sul registro acquisti, o sul registro
+    acquisti CEE, con lo stesso
+    **fornitore**, lo stesso **numero** di documento e la **data del documento**
+    nello stesso anno della fattura. Conta l'anno della fattura, non quello in
+    cui è stata registrata: una fattura di dicembre registrata a gennaio viene
+    riconosciuta, e non viene scambiata con la fattura dello stesso numero che
+    il fornitore emette l'anno dopo. Il numero deve essere scritto in prima
+    nota come nella fattura.
+
 !!! note "Le due date non coincidono quasi mai"
 
     La **data del documento** è quella che il fornitore ha messo in fattura; la

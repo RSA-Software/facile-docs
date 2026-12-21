@@ -256,6 +256,14 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**Facile Tabacchi su PostgreSQL: l'archivio nuovo parte già pronto.**
+**Solo Tabacchi.** Creando un archivio nuovo su PostgreSQL, Facile Tabacchi
+lo riempie con le stesse tabelle dell'archivio di partenza su FairCom:
+articoli dei tabacchi con codici a barre e listini, il fornitore, le
+causali, il piano dei conti e la ditta con **Abilita tabacchi** già acceso.
+Prima su PostgreSQL l'archivio nuovo partiva con le sole tabelle di base
+dello standard.
+
 **[Stampe delle partite per deposito](../moduli/versioni/ortofrutta/estratti-e-schede.md).**
 **Solo Ortofrutta.** Estratto Vendita, Estratto Vendita Fornitore, Schede
 Rimanenze e Utile da conferimento hanno il campo **Deposito**; i trasferimenti
@@ -443,6 +451,19 @@ per una partita trasferita il ricalcolo scrive una rimanenza per ogni deposito
 che ha ancora merce.
 
 ### Correzioni
+
+**[Fatture elettroniche: già contabilizzata con lo stesso numero di un altro anno](../moduli/contabilita/fatture-elettroniche-passive.md).**
+Una fattura risultava già in prima nota quando lo stesso fornitore ne aveva
+una con lo stesso numero dell'anno prima, registrata nell'anno nuovo (per
+esempio una fattura del 31 dicembre registrata a gennaio): la riga compariva
+come contabilizzata e apriva il movimento dell'altra fattura. Per la stessa
+ragione la fattura di dicembre registrata a gennaio non risultava
+contabilizzata. Ora il confronto è sull'anno della data del documento. Vale
+anche per le fatture elettroniche attive e per l'avviso «E' gia' stato
+registrato un documento con lo stesso numero» di **F4 - Contab.** Inoltre
+le fatture registrate sul registro acquisti CEE (o, per le attive, sul
+registro fatture emesse CEE) non risultavano mai contabilizzate: ora sono
+riconosciute.
 
 **[Stampe Ortofrutta su PostgreSQL](../moduli/versioni/ortofrutta/estratti-e-schede.md).**
 **Solo Ortofrutta.** Con l'archivio su PostgreSQL Estratto Vendita, Estratto
