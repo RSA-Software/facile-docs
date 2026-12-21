@@ -248,8 +248,9 @@ A questi si aggiungono i messaggi dei singoli ricalcoli:
 
     Il programma fa lo stesso lavoro da sé, ma solo dove serve, quando gli
     archivi vengono aggiornati a una versione nuova, quando crea una tabella
-    nuova, alla creazione di un [nuovo esercizio](esercizi-e-chiusure.md) e al
-    primo accesso a un altro archivio.
+    nuova e al primo accesso a un altro archivio. Alla creazione di un
+    [nuovo esercizio](esercizi-e-chiusure.md) lo fa invece su **tutte** le
+    tabelle dell'anno nuovo, senza chiedere niente.
 
     I file `FDATI001.DB`, `F2025001.DB` e simili che si trovano nella cartella
     del programma servivano al vecchio collegamento ODBC senza SQL, che non si

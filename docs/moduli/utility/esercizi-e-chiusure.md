@@ -184,6 +184,14 @@ Riapertura Conti** tolgono le scritture e si può rifare.
     fatture emesse sul vecchio anno dopo il passaggio: oltre quel numero i
     nomi tornerebbero a coincidere.
 
+!!! info "Il catalogo dati dell'anno nuovo si rifà da sé"
+
+    Sugli archivi non SQL, appena creati gli archivi dell'anno **Nuovo
+    Esercizio** rifà il [catalogo dati](manutenzione-archivi.md) di tutte le
+    tabelle, senza fare domande: non serve lanciare **Aggiorna Catalogo Dati**
+    dopo il passaggio d'anno. Su una linea lenta verso il server può volerci
+    parecchio: lascia finire.
+
 !!! note "Lavorare su un anno passato è di sola consultazione"
 
     Con **Scegli Esercizio** si può tornare indietro, ma buona parte delle

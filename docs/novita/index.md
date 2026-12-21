@@ -456,6 +456,13 @@ stessa data, e il ricalcolo le azzerava: ora restano separate per anno.
 **Solo Ortofrutta.** La stampa si interrompeva con «Errore CrystalReport» e non
 produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
 
+- **[Nuovo Esercizio: catalogo dati dell'anno nuovo sempre completo](../moduli/utility/esercizi-e-chiusure.md#note).**
+  Sugli archivi non SQL, a fine creazione dell'anno compariva la domanda di
+  **Aggiorna Catalogo Dati** («Vuoi ricostruire il catalogo dati di tutte le
+  tabelle?»), con **No** preimpostato: così si aggiornavano solo le tabelle
+  cambiate, e con **Annulla** nessuna. Ora la domanda non compare e il catalogo
+  dell'anno nuovo si rifà su tutte le tabelle. Vale anche per Hotel.
+
 - **[Fattura con un prodotto fiscale preso da un carico dell'anno prima](../moduli/vendite/documento-di-vendita.md).**
   **Solo Fiscali.** Con gli archivi in SQL una fattura che scaricava i fogli da un
   carico fiscale di un anno precedente non si emetteva: il carico si cercava con
