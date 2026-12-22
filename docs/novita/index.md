@@ -926,6 +926,14 @@ Una password con una lettera accentata (per esempio `è` o `ù`) scritta nella
 scheda della ditta non veniva salvata e il campo restava vuoto, senza nessun
 messaggio. Ora si salva come le altre.
 
+**[Password degli utenti con lettere accentate](../moduli/anagrafiche/utenti.md).**
+Con gli archivi su PostgreSQL, un utente con una lettera accentata nella
+password (per esempio `CITTÀ`) entrava in Facile ma non nei programmi web, e in
+alcuni casi non entrava più dopo una modifica alla sua scheda. Ora la stessa
+password vale dappertutto. Chi ne ha già una accentata continua a entrare in
+Facile come prima; se il programma web la rifiuta, basta riscriverla in
+**Password** e **Conf. Password** e salvare.
+
 ### Voci tolte
 
 **Tastiera virtuale.** In **[Impostazioni postazione](../moduli/utility/impostazioni-postazione.md)**
