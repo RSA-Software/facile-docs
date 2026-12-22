@@ -264,6 +264,11 @@ causali, il piano dei conti e la ditta con **Abilita tabacchi** già acceso.
 Prima su PostgreSQL l'archivio nuovo partiva con le sole tabelle di base
 dello standard.
 
+**Facile Food Hotel su PostgreSQL: l'archivio nuovo parte già pronto.**
+**Solo Food Hotel.** Creando un archivio nuovo su PostgreSQL si trovano già
+camere, tipologie, trattamenti, addebiti, stagionalità e un listino di
+esempio, da adattare al proprio albergo.
+
 **[Stampe delle partite per deposito](../moduli/versioni/ortofrutta/estratti-e-schede.md).**
 **Solo Ortofrutta.** Estratto Vendita, Estratto Vendita Fornitore, Schede
 Rimanenze e Utile da conferimento hanno il campo **Deposito**; i trasferimenti
