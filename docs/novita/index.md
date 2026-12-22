@@ -650,6 +650,18 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
 - **Esportazione delle fatture con data di inizio.** L'esportazione si fermava
   con un errore SQL. Ora estrae le fatture modificate nel periodo.
 
+- **[Ditte](../moduli/anagrafiche/ditte.md#note): ditta nuova senza tabelle su PostgreSQL.**
+  Entrando in una ditta appena inserita le sue tabelle non venivano create, e
+  comparivano errori finché non si completava la copia delle impostazioni. Ora
+  si creano al primo ingresso.
+- **[Ditte](../moduli/anagrafiche/ditte.md#pulsanti-e-comandi): F3 - Prec. e F4 - Succ.**
+  Con più esercizi in archivio i due comandi potevano aprire la stessa ditta in
+  un anno precedente, e **F2 - Salva** modificava quello. Ora passano da una
+  ditta all'altra, sempre sull'ultimo anno; un altro anno si apre da
+  **F5 - Cerca**.
+- **[Ditte](../moduli/anagrafiche/ditte.md#controlli-e-messaggi): lunghezza del codice articolo da contatore.**
+  Il controllo contava due volte il suffisso e mai il prefisso: poteva accettare
+  un codice troppo lungo o rifiutarne uno giusto.
 - **Accesso a un archivio PostgreSQL senza la ditta 1.** Se nell'archivio la
   prima ditta non era la numero 1, l'accesso si fermava con *Il record
   richiesto non è presente in archivio.* e la finestra di accesso si

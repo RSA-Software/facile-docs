@@ -484,10 +484,10 @@ Opzionale-1** … **-5**, più **Modulo Preconto** e **% Maggioraz. Servizio**.
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra le impostazioni. |
-| **F3 - Prec.** | ++f3++ | Passa alla ditta precedente. |
-| **F4 - Succ.** | ++f4++ | Passa alla ditta successiva. |
-| **F5 - Cerca** | ++f5++ | Apre l'elenco delle ditte, con **Codice**, **Descrizione** e **Anno**. |
-| **F6 - Elimina** | ++f6++ | Cancella la ditta, previa conferma. |
+| **F3 - Prec.** | ++f3++ | Passa alla ditta precedente, sempre sul suo ultimo anno. |
+| **F4 - Succ.** | ++f4++ | Passa alla ditta successiva, sempre sul suo ultimo anno. |
+| **F5 - Cerca** | ++f5++ | Apre l'elenco delle ditte, con **Codice**, **Descrizione** e **Anno**. È l'unico modo di aprire le impostazioni di un anno precedente. |
+| **F6 - Elimina** | ++f6++ | Cancella la ditta, previa conferma. È riservato all'assistenza: di norma è spento, e lo è sempre sulla ditta in cui si sta lavorando. |
 | **Ricarica** | | Rilegge la ditta dall'archivio, abbandonando le modifiche non salvate. |
 | **F7 - Impo. Prot.** | ++f7++ | Apre le **Impostazioni Protette**. Compare **solo agli amministratori** e chiede una password. |
 | **F8 - Intestaz. Doc.** | ++f8++ | Apre **Intestazione per Fatturazione**. Compare **solo agli amministratori**. |
@@ -582,6 +582,7 @@ articoli classificati secondo un significato che non c'è più.
 | *Attenzione!<br>La variazione di queste impostazioni può provocare il blocco del funzionamento del programma.<br>Eseguire l'operazione solo dopo aver contattato l'assistenza al numero 0941/563653.* | Si stanno aprendo le **Impostazioni Protette**. | Chiama prima l'assistenza, come dice il messaggio. |
 | *Sei Sicuro di voler continuare?* | Conferma richiesta da **F2 - Salva** nelle **Impostazioni Protette**. La risposta preimpostata è **No**. | Rispondi **Sì** per registrare. La finestra resta aperta: chiudila con **Esci**. |
 | *Il numero delle cifre non può essere pari a 0!* | Nel formato seriale da contatore manca il numero di cifre. | Compila **Cifre**. |
+| *La lunghezza del prefisso + le cifre + la lunghezza del suffisso non può superare … caratteri!* | Nel formato seriale da contatore il codice che ne risulterebbe è più lungo del codice articolo. | Accorcia **Prefisso** o **Suffisso**, o riduci **Cifre**. |
 | *Il codice finale non può avere valore pari a 0!* | Manca il codice finale del contatore. | Compila **Cod. Finale**. |
 | *Il codice finale non può avere valore inferiore o pari al valore iniziale!* | L'intervallo del contatore è a rovescio. | Metti **Cod. Finale** maggiore di **Cod. Iniziale**. |
 | *Indicare la data di inizio di applicazione del regime Iva per Cassa. …* | È stata attivata l'IVA per cassa senza indicare la decorrenza. | Indica la data. |
@@ -666,6 +667,14 @@ articoli classificati secondo un significato che non c'è più.
     **copiati** nella ditta nuova, quelli non spuntati restano vuoti. Alla
     fine compare *La procedura di impostazione della Ditta è stata conclusa
     regolarmente!*.
+
+    **Sugli archivi PostgreSQL** le caselle sono spente: dalla ditta
+    esistente si copiano solo le **impostazioni**, non gli archivi. Le
+    tabelle della ditta nuova si creano al primo ingresso, prima che la
+    finestra si apra: può volerci qualche decina di secondi.
+
+    Per non copiare niente premi **Esci**, oppure ++esc++: la ditta resta
+    com'è stata inserita ed è subito utilizzabile.
 
     La finestra si presenta **una volta sola**: è legata al fatto che la
     ditta sia appena nata. Dopo, per portare altri archivi, bisogna

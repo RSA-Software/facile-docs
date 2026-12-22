@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-22 — **1586 messaggi**.
+Aggiornato al 2026-12-22 — **1587 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -998,6 +998,7 @@ Aggiornato al 2026-12-22 — **1586 messaggi**.
 | *La licenza è revocata. Contatta RSA Software.* | [Licenza](../moduli/utility/gestione-licenza.md) | La licenza è revocata. | Contatta R.S.A. |
 | *La licenza è scaduta. Contatta RSA Software.* | [Licenza](../moduli/utility/gestione-licenza.md) | La licenza è scaduta. | Contatta R.S.A. |
 | *La licenza è scaduta il 30/11/2026: il programma funziona in modalità dimostrativa finché non la rinnovi.* | [Licenza](../moduli/utility/gestione-licenza.md) | La licenza è scaduta: lo dice all'avvio, o mentre lavori quando il programma si collega al server licenze. La data cambia con la licenza; quando la scadenza è stata fissata dopo l'ultimo collegamento, il messaggio è senza data: *La licenza è scaduta: il programma funziona in modalità dimostrativa finché non la rinnovi.* | Il programma continua in prova; contatta R.S.A. per il rinnovo. |
+| *La lunghezza del prefisso + le cifre + la lunghezza del suffisso non può superare … caratteri!* | [Ditte](../moduli/anagrafiche/ditte.md) | Nel formato seriale da contatore il codice che ne risulterebbe è più lungo del codice articolo. | Accorcia **Prefisso** o **Suffisso**, o riduci **Cifre**. |
 | *La lunghezza massima del mittente è di 16 caratteri* / *…di 11 caratteri* | [Ditte](../moduli/anagrafiche/ditte.md) | Il mittente SMS è troppo lungo: 16 se numerico, 11 se alfanumerico. | Accorcialo. |
 | *(la maschera non si apre)* | [Stampe e manutenzione di casse e bilance](../moduli/casse-bilance/stampe-casse-bilance.md) | L'archivio articoli è vuoto. | **Stampa Articoli Gestione Bilance** e **Stampa Articoli con Flag Variazioni Attivo** si chiudono in silenzio se non c'è nessun articolo. |
 | *La matricola impostata differisce dalla matricola letta sul registratore telematico!<br><br>Si prega di verificare per una corretta registrazione degli scontrini sul gestionale.<br><br>Vuoi continuare?* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Nel **Pos Touchscreen**, alla scelta dell'operatore: la matricola scritta nelle [impostazioni della postazione](../moduli/utility/impostazioni-postazione.md) non è quella che il registratore ha dato. Con le casse DTR, anche seriali, Facile ora la legge: vedi [Le casse DTR](../moduli/casse-bilance/registratori/index.md#le-casse-dtr). | Correggi la matricola nelle impostazioni della postazione. La risposta proposta è **No**. |
