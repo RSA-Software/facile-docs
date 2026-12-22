@@ -654,6 +654,10 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
   Entrando in una ditta appena inserita le sue tabelle non venivano create, e
   comparivano errori finché non si completava la copia delle impostazioni. Ora
   si creano al primo ingresso.
+- **[Ditte](../moduli/anagrafiche/ditte.md#note): copia delle impostazioni in una ditta nuova.**
+  La copia riportava nella ditta nuova anche dati dell'altra: CAP, provincia,
+  PEC, capitale sociale, REA, legale rappresentante, caselle email, accessi ai
+  servizi e progressivi. Ora questi restano quelli della ditta nuova.
 - **[Ditte](../moduli/anagrafiche/ditte.md#pulsanti-e-comandi): F3 - Prec. e F4 - Succ.**
   Con più esercizi in archivio i due comandi potevano aprire la stessa ditta in
   un anno precedente, e **F2 - Salva** modificava quello. Ora passano da una

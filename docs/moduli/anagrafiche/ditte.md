@@ -673,6 +673,14 @@ articoli classificati secondo un significato che non c'è più.
     tabelle della ditta nuova si creano al primo ingresso, prima che la
     finestra si apra: può volerci qualche decina di secondi.
 
+    I dati propri della ditta nuova **non vengono toccati**: anagrafe, CAP,
+    provincia, PEC, partita IVA, capitale sociale e REA, regime fiscale,
+    legale rappresentante, domicilio fiscale, codice destinatario, codici
+    della rivendita e della struttura ricettiva, progressivi. Restano da
+    compilare anche le **caselle email e PEC**, gli **SMS**, l'**FTP**, il
+    **negozio online** e la password del servizio di **fatturazione
+    elettronica**: vanno impostati per ogni ditta.
+
     Per non copiare niente premi **Esci**, oppure ++esc++: la ditta resta
     com'è stata inserita ed è subito utilizzabile.
 
