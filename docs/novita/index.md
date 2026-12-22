@@ -921,6 +921,11 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
   proposte in **Data Iniziale** e **Data Finale** restano dentro l'anno di
   lavoro.
 
+**[Password delle caselle di posta con lettere accentate](../moduli/anagrafiche/ditte.md).**
+Una password con una lettera accentata (per esempio `è` o `ù`) scritta nella
+scheda della ditta non veniva salvata e il campo restava vuoto, senza nessun
+messaggio. Ora si salva come le altre.
+
 ### Voci tolte
 
 **Tastiera virtuale.** In **[Impostazioni postazione](../moduli/utility/impostazioni-postazione.md)**
