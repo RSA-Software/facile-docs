@@ -22,6 +22,15 @@ In preparazione.
 
 ### Nuove funzioni
 
+**[Aggiornamenti automatici](../introduzione/aggiornamenti.md).**
+Facile scarica da solo le versioni nuove e le propone all'avvio: con un **Sì**
+si chiude, si aggiorna e si riapre, senza bisogno dei diritti di
+amministratore. Il server prende l'ultima versione, con il contratto di
+manutenzione attivo; gli altri computer si allineano a quella del server. Con
+**Menu ▸ ? ▸ Controlla aggiornamenti…** si controlla subito; con **Sospendi
+aggiornamenti…** un amministratore li ferma sul server per 1, 3 o 6 mesi. Il
+passaggio alla 2027 B01.00 si fa ancora a mano.
+
 **[Il tema dell'interfaccia](../introduzione/interfaccia.md#il-tema).**
 Da **Menu ▸ File ▸ Tema** si sceglie l'aspetto di Facile fra nove temi: il
 **Classico**, uguale a quello delle versioni precedenti, e otto temi moderni

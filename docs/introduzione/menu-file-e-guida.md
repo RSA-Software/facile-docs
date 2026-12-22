@@ -145,6 +145,8 @@ più, e si paga in più.
 | Voce | Che cosa fa |
 |---|---|
 | **Argomenti della Guida** | Apre questo manuale alla copertina. |
+| **Controlla aggiornamenti…** | Guarda se è uscita una versione nuova e la installa: vedi [Aggiornamenti](aggiornamenti.md). |
+| **Sospendi aggiornamenti…** | Ferma gli aggiornamenti per 1, 3 o 6 mesi. Solo sul server e per un amministratore: vedi [Sospendere gli aggiornamenti](aggiornamenti.md#sospendere-gli-aggiornamenti). |
 | **Informazioni su Facile…** | Mostra la versione del programma e i riferimenti di R.S.A. |
 
 La finestra **Informazioni** riporta in alto la versione nella forma `FACILE

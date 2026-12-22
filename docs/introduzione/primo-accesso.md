@@ -201,7 +201,8 @@ dopo la **B** e, dopo il punto, la **build**.
 Per lavorare insieme sugli stessi archivi contano **l'anno e il numero dopo la
 B**. La build no: in rete possono convivere computer con build diverse della
 stessa versione — una 2026 B09.01 e una 2026 B09.03, per esempio — senza che
-nessuno debba aggiornare. Quando invece cambiano l'anno o il numero dopo la B,
+nessuno sia costretto ad aggiornare: ai computer rimasti indietro Facile
+propone la build del server, e si può rimandare. Quando invece cambiano l'anno o il numero dopo la B,
 gli archivi vanno adeguati e tutti i computer devono passare alla versione
 nuova.
 
@@ -209,7 +210,7 @@ nuova.
 |---|---|
 | Stesso anno e stesso numero dopo la B | Si entra senza domande, qualunque sia la build. |
 | Il programma è più nuovo degli archivi | Gli archivi si aggiornano all'avvio. Con gli archivi SQL l'aggiornamento parte da solo, con una finestra di avanzamento; con gli altri archivi Facile chiede prima conferma, perché durante l'aggiornamento **nessun altro computer** deve avere il programma aperto. |
-| Gli archivi sono più nuovi del programma | Facile propone di installare l'aggiornamento. Senza installarlo si entra solo con la password di servizio dell'[assistenza R.S.A.](../moduli/utility/assistenza.md), che non è una password impostabile dal programma. |
+| Gli archivi sono più nuovi del programma | Facile propone di installare l'[aggiornamento](aggiornamenti.md), nella stessa versione del server. Senza installarlo si entra solo con la password di servizio dell'[assistenza R.S.A.](../moduli/utility/assistenza.md), che non è una password impostabile dal programma. |
 
 !!! warning "Con gli archivi SQL l'aggiornamento non aspetta all'infinito"
 
@@ -257,7 +258,7 @@ degli archivi e del programma in uso.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
-| *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B10.00<br>Il software in uso e' la Versione 2026 B09.01<br>E' necessario aggiornare il programma.<br>Vuoi installare l'aggiornamento?* | Gli archivi sono stati aggiornati da una versione più recente, con un anno o un numero dopo la B più alto. | **Sì** installa l'aggiornamento, se è già stato scaricato sul computer. **No** apre la finestra **Service Password**, con la password dell'assistenza R.S.A.: senza, all'avvio e in **Seleziona Archivio** il programma si chiude, nel cambio ditta o d'anno resti dove eri. |
+| *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B10.00<br>Il software in uso e' la Versione 2026 B09.01<br>E' necessario aggiornare il programma.<br>Vuoi installare l'aggiornamento?* | Gli archivi sono stati aggiornati da una versione più recente, con un anno o un numero dopo la B più alto. | **Sì** scarica e installa la versione del server (vedi [Aggiornamenti](aggiornamenti.md)); sui computer con la vecchia installazione dice di farlo a mano. **No** apre la finestra **Service Password**, con la password dell'assistenza R.S.A.: senza, all'avvio e in **Seleziona Archivio** il programma si chiude, nel cambio ditta o d'anno resti dove eri. |
 | *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B09.01<br>Il software in uso e' la Versione 2026 B10.00<br>Prima di Continuare con l'esecuzione assicurarsi che nessun altro utente abbia il software avviato.<br>Collegati in questo momento:<br> - ADMIN su MARIO (376 file aperti)<br>Vuoi Aggiornare gli Archivi?* | Il programma è più nuovo degli archivi, che non sono SQL. L'elenco dei collegati compare solo se altri computer stanno usando gli archivi. Le tabelle che tengono aperte vengono saltate e riprese al prossimo avvio. | Fai chiudere il programma sugli altri computer, poi rispondi **Sì**. **No** non tocca niente: all'avvio e in **Seleziona Archivio** chiude il programma, nel cambio ditta o d'anno resti dove eri. |
 | *Aggiornamento degli archivi non completato: una tabella e' in uso su un altro computer.<br>Chiudere il programma sugli altri computer e riavviarlo: l'aggiornamento riprende da dove si e' fermato.* | Con gli archivi SQL l'aggiornamento non ha potuto modificare una tabella aperta su un altro computer. Il programma si chiude e gli archivi restano da aggiornare. | Chiudi Facile sugli altri computer e riavvialo. |
 | *La tabella e' stata aggiornata da una versione piu' recente del programma (record da 900 byte, questo programma ne gestisce 850).<br>La tabella non e' stata toccata. E' necessario aggiornare il programma.* | Il messaggio si apre con il percorso della tabella. Una tabella ha una struttura più recente di quella che il programma conosce: di solito si è entrati con la password di servizio su archivi più nuovi. | Installa l'aggiornamento del programma. La tabella non viene modificata. |
