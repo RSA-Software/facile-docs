@@ -303,7 +303,9 @@ grigi.
 ## I messaggi che si incontrano ovunque
 
 Queste risposte non appartengono a una maschera in particolare: le dà il
-programma per conto di tutte.
+programma per conto di tutte. Le finestre in cui compaiono, e il pulsante per
+mandare un errore a R.S.A., sono spiegati in
+[Avvisi ed errori](finestra-errori.md).
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|

@@ -31,6 +31,14 @@ manutenzione attivo; gli altri computer si allineano a quella del server. Con
 aggiornamenti…** un amministratore li ferma sul server per 1, 3 o 6 mesi. Il
 passaggio alla 2027 B01.00 si fa ancora a mano.
 
+**[Avvisi ed errori: finestra nuova e invio a R.S.A.](../introduzione/finestra-errori.md)**
+Gli avvisi compaiono in una finestra con la fascia ambra, gli errori in una con
+la fascia rossa, che dice in italiano che cosa è successo e tiene chiusi i
+dettagli tecnici. Con **Invia a RSA** l'errore arriva all'assistenza insieme a
+ditta, versione, punto del programma e query, e alla spiegazione di che cosa
+stavi facendo; **Vedi cosa viene inviato** mostra prima il testo completo.
+Niente parte senza premere il pulsante.
+
 **[Il tema dell'interfaccia](../introduzione/interfaccia.md#il-tema).**
 Da **Menu ▸ File ▸ Tema** si sceglie l'aspetto di Facile fra nove temi: il
 **Classico**, che riprende l'aspetto delle versioni precedenti, compresi lo

@@ -12,4 +12,5 @@ programma fino a sapersi muovere tra i moduli.
 - [L'interfaccia di Facile](interfaccia.md)
 - [I menu File e ?](menu-file-e-guida.md)
 - [Aggiornamenti](aggiornamenti.md)
+- [Avvisi ed errori](finestra-errori.md)
 - [Convenzioni del manuale](convenzioni.md)
