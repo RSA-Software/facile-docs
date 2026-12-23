@@ -33,9 +33,9 @@ passaggio alla 2027 B01.00 si fa ancora a mano.
 
 **[Il tema dell'interfaccia](../introduzione/interfaccia.md#il-tema).**
 Da **Menu ▸ File ▸ Tema** si sceglie l'aspetto di Facile fra nove temi: il
-**Classico**, uguale a quello delle versioni precedenti, e otto temi moderni
-nello stile di Office 2019, Office 2024, Windows 11 e Visual Studio. Il
-predefinito è **Office 2024 a colori**. Il tema colora anche le griglie
+**Classico**, che riprende l'aspetto delle versioni precedenti, compresi lo
+sfondo azzurro sfumato delle maschere e il blu scuro dell'area di lavoro, e otto temi moderni nello stile di Office 2019, Office 2024, Windows 11 e Visual Studio. Il
+predefinito è il **Classico**. Il tema colora anche le griglie
 (intestazioni, righe alternate, selezione, barre di scorrimento e fogli). Il
 cambio è immediato, anche nelle maschere aperte, e ogni utente ritrova il suo
 tema al prossimo accesso.

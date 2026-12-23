@@ -120,9 +120,9 @@ uso c'è un pallino.
 
 | Tema | Aspetto |
 |---|---|
-| **Classico** | Quello delle versioni precedenti, nei toni dell'azzurro. |
+| **Classico** | Quello delle versioni precedenti, nei toni dell'azzurro: lo sfondo delle maschere e delle schede sfuma dall'alto, più chiaro, verso il basso, e la pagina iniziale ha il fondo blu scuro. È il tema predefinito. |
 | **Office 2019 bianco**, **Office 2019 a colori** | Nello stile di Microsoft Office 2019. |
-| **Office 2024 bianco**, **Office 2024 a colori** | Nello stile di Microsoft Office 2024. **Office 2024 a colori** è il tema predefinito. |
+| **Office 2024 bianco**, **Office 2024 a colori** | Nello stile di Microsoft Office 2024. |
 | **Office 2024 scuro** | Barre e maschere grigio scuro. |
 | **Windows 11** | Nello stile delle finestre di Windows 11. |
 | **Visual Studio 2022 blu**, **Visual Studio 2026 chiaro** | Nello stile dell'ambiente di sviluppo Microsoft Visual Studio. |
