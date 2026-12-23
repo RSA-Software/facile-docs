@@ -195,8 +195,8 @@ Una data non valida viene lasciata vuota.
 | *La procedura permette la rimozioni dei dati dell' anno dallo storico dei movimenti.<br>Per essere eseguita puo' essere necessario parecchio tempo.<br>Vuoi Continuare ?* | Hai avviato la rimozione dallo storico. | **Sì** procede. |
 | *Impossibile Caricare RAPI.DLL !<br>Controllare presenza installazione ActiveSync.* | Manca ActiveSync per parlare con il palmare. | Installalo sulla postazione. |
 | *Vuoi ricostruire il catalogo dati di tutte le tabelle?<br><br>Sì: si rifanno tutte le tabelle, anche quelle già a posto. Serve a riparare il catalogo e su una linea lenta può richiedere ore.<br><br>No: si aggiornano solo le tabelle cambiate o che mancano dal catalogo SQL.* | Hai lanciato **Aggiorna Catalogo Dati**. | **No**, la risposta preimpostata, aggiorna solo le tabelle che ne hanno bisogno: è la scelta normale. **Sì** rifà tutto, e serve quando le stampe o i programmi collegati vedono campi o tabelle sbagliati anche dopo un aggiornamento normale. **Annulla** non fa niente. |
-| *Altri computer stanno usando gli archivi:<br> - ADMIN su MARIO (376 file aperti)<br>Le tabelle che hanno aperte non potranno essere aggiornate adesso: lo saranno al prossimo avvio del programma.<br>Vuoi continuare?* | Hai lanciato **Aggiorna Catalogo Dati** con altri computer collegati. Utente, computer e numero di file sono d'esempio. | Fai uscire gli altri utenti e rispondi **Sì**, oppure rispondi **Sì** subito e lascia che le tabelle in uso vengano riprese al prossimo avvio. La risposta preimpostata è **No**. |
-| *Aggiornamento degli archivi non completato: 12 tabelle sono aperte su altri computer e non sono state aggiornate:<br> - monteleo\dit00001\misure<br> - ...<br>Verranno aggiornate al prossimo avvio del programma.<br>Collegati in questo momento:<br> - ADMIN su MARIO (376 file aperti)* | Alcune tabelle erano aperte su altri computer e non si sono potute aggiornare. Compare anche dopo un aggiornamento degli archivi all'avvio. | Nessuna azione: il programma le riprende al prossimo avvio. Per farlo subito, fai uscire gli altri utenti e rilancia **Aggiorna Catalogo Dati**. |
+| *Altri computer stanno usando gli archivi:<br> - ADMIN su MARIO (376 file aperti)<br>Se continui, le tabelle che hanno aperte verranno bloccate per il tempo dell'aggiornamento: chi sta lavorando può ricevere errori e perdere quello che sta salvando.<br>Vuoi continuare?* | Hai lanciato **Aggiorna Catalogo Dati** con altri computer collegati. Utente, computer e numero di file sono d'esempio. | Fai uscire gli altri utenti e rispondi **Sì**, oppure rispondi **Sì** subito: le tabelle in uso vengono bloccate per il tempo che serve e aggiornate lo stesso. La risposta preimpostata è **No**. |
+| *Aggiornamento degli archivi non completato: 12 tabelle sono aperte su altri computer e non sono state aggiornate:<br> - monteleo\dit00001\misure<br> - ...<br>Verranno aggiornate al prossimo avvio del programma.<br>Collegati in questo momento:<br> - ADMIN su MARIO (376 file aperti)* | Alcune tabelle erano aperte su altri computer e non si sono potute né liberare né bloccare. Compare anche dopo un aggiornamento degli archivi all'avvio. | Nessuna azione: il programma le riprende al prossimo avvio. Per farlo subito, fai uscire gli altri utenti e rilancia **Aggiorna Catalogo Dati**. |
 
 A questi si aggiungono i messaggi dei singoli ricalcoli:
 
@@ -262,14 +262,18 @@ A questi si aggiungono i messaggi dei singoli ricalcoli:
 !!! note "Con altri computer collegati"
 
     Per aggiornare il catalogo di una tabella il programma deve averla tutta
-    per sé. Se altri computer stanno usando gli archivi, Facile li elenca prima
-    di cominciare (utente, computer e numero di file aperti) e chiede se
-    continuare.
+    per sé. Se altri computer stanno usando questo archivio, Facile li elenca
+    prima di cominciare (utente, computer e numero di file aperti) e chiede se
+    continuare. Chi lavora su un altro archivio dello stesso server non compare.
 
-    Se continui, le tabelle aperte sugli altri computer **vengono saltate**:
-    alla fine un solo messaggio dice quali sono, e il programma le riprende
-    da sé al prossimo avvio, finché non riesce ad aggiornarle tutte. Per farlo
-    subito, fai uscire gli altri utenti e rilancia la voce.
+    Se continui, le tabelle che non si liberano entro qualche secondo **vengono
+    bloccate** per il tempo che serve ad aggiornarle: chi le sta usando può
+    ricevere un errore e perdere quello che sta salvando. Se puoi, fai uscire
+    prima gli altri utenti.
+
+    Se una tabella non si può bloccare viene saltata: alla fine un solo
+    messaggio dice quali sono, e il programma le riprende da sé al prossimo
+    avvio, senza bloccare nessuno, finché non riesce ad aggiornarle tutte.
 
 !!! info "Come «Importa Foto» trova le fotografie"
 

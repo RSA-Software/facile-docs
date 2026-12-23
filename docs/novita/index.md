@@ -279,6 +279,20 @@ vanno chiusi e chi li ha aperti, e riprende da solo appena sono chiusi. Poi
 ferma i servizi di Facile, mostrando l'attesa, e alla fine li riavvia, anche se
 annulli.
 
+**[Aggiornamento degli archivi: arriva in fondo anche con altri computer collegati](../introduzione/primo-accesso.md#se-altri-computer-restano-collegati).**
+**Solo archivi non SQL.** Bastava un utente rimasto collegato, una richiesta da
+Facile Next o un lavoro automatico perché alcune tabelle restassero da
+aggiornare. Ora, quando confermi l'aggiornamento o lanci **Aggiorna Catalogo
+Dati**, le tabelle occupate vengono bloccate per il tempo che serve e aggiornate
+lo stesso. Chi è collegato può ricevere un errore e perdere ciò che sta salvando:
+Facile lo dice prima di cominciare. I nuovi tentativi automatici all'avvio non
+bloccano nessuno.
+
+**[Messaggi chiari durante l'aggiornamento degli archivi](../introduzione/finestra-errori.md#se-un-altro-computer-sta-aggiornando-gli-archivi).**
+Chi sta lavorando mentre un altro computer aggiorna gli archivi non vede più un
+errore tecnico: Facile e Facile Next spiegano che cosa succede e se l'ultima
+operazione va controllata o ripetuta.
+
 **Facile Tabacchi su PostgreSQL: l'archivio nuovo parte già pronto.**
 **Solo Tabacchi.** Creando un archivio nuovo su PostgreSQL, Facile Tabacchi
 lo riempie con le stesse tabelle dell'archivio di partenza su FairCom:
@@ -479,6 +493,11 @@ per una partita trasferita il ricalcolo scrive una rimanenza per ogni deposito
 che ha ancora merce.
 
 ### Correzioni
+
+**[Computer collegati: solo quelli di questo archivio](../moduli/utility/manutenzione-archivi.md).**
+**Solo archivi non SQL.** Prima di aggiornare gli archivi Facile elencava anche
+chi lavorava su un altro archivio dello stesso server. Ora compare solo chi sta
+usando l'archivio da aggiornare, con il numero dei file aperti in quello.
 
 **[Ordini clienti: barra dei comandi sopra i campi](../moduli/vendite/ordini-clienti.md).**
 Sugli schermi con la scala di Windows al 100% e con la gestione dei lotti

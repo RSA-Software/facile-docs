@@ -56,10 +56,26 @@ computer.
 In Hotel e in FacileCRM la finestra è la stessa, senza **Invia a RSA**: usa
 **Copia**.
 
+## Se un altro computer sta aggiornando gli archivi
+
+Con gli archivi non SQL, l'aggiornamento può togliere per qualche istante le
+tabelle a chi le sta usando (vedi
+[Se altri computer restano collegati](primo-accesso.md#se-altri-computer-restano-collegati)).
+Chi è collegato riceve allora uno dei messaggi *Un altro computer sta aggiornando
+gli archivi*, *Il salvataggio è stato annullato* o *Una tabella non è presente nel
+catalogo dati* della tabella [Controlli e messaggi](#controlli-e-messaggi): non è
+un guasto, basta aspettare la fine dell'aggiornamento e **controllare l'ultima
+operazione**.
+
 ## Controlli e messaggi
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Un altro computer sta aggiornando gli archivi (Err. 798).<br>Il programma verrà chiuso. Attendi la fine dell'aggiornamento, riavvialo e controlla l'ultima operazione: potrebbe non essere stata registrata.* | La tabella che il programma stava usando è bloccata da un aggiornamento degli archivi. Il numero può essere anche 799 o 590. | Aspetta che l'aggiornamento finisca, riavvia Facile e controlla l'ultima operazione. |
+| *Il salvataggio è stato annullato (Err. 71).<br>Di solito succede quando un altro computer sta aggiornando gli archivi.<br>Il programma verrà chiuso. Attendi la fine dell'aggiornamento, riavvialo e ripeti l'ultima operazione: non è stata registrata.* | L'aggiornamento degli archivi ha interrotto un salvataggio a metà. | Riavvia Facile a fine aggiornamento e ripeti l'operazione. |
+| *Un altro computer sta aggiornando gli archivi e i dati richiesti non sono disponibili.<br>L'operazione non è stata completata: attendi qualche minuto e ripetila.* | Come sopra, durante una ricerca, una stampa o una lettura. Compare anche in Facile Next. | Attendi e ripeti l'operazione: il programma resta aperto. |
+| *Una tabella non è presente nel catalogo dati dell'archivio.<br>Se un altro computer sta aggiornando gli archivi, attendi qualche minuto e ripeti l'operazione. Se il messaggio resta, esegui «Aggiorna Catalogo Dati» dal menu Utility.* | La tabella manca dal catalogo: per un istante, mentre viene aggiornata, oppure perché non è mai stata aggiunta. | Attendi e riprova; se il messaggio resta, lancia [Aggiorna Catalogo Dati](../moduli/utility/manutenzione-archivi.md). |
+| *Una tabella non è presente nel catalogo dati dell'archivio. Se è in corso l'aggiornamento degli archivi, attendi qualche minuto e ripeti l'operazione. Se il messaggio resta, esegui «Aggiorna Catalogo Dati» da Facile, menu Utility.* | Lo stesso caso, in Facile Next. | Come sopra; **Aggiorna Catalogo Dati** si lancia dal programma Facile. |
 | *Invio in corso...* | La segnalazione sta partendo. | Aspetta qualche secondo. Puoi anche chiudere la finestra. |
 | *Segnalazione n. 1250 inviata a RSA.* | L'errore è arrivato all'assistenza. | Niente. Tieni il numero se devi chiamare. |
 | *Invio non riuscito. Controlla la connessione a Internet oppure usa «Copia».* | Il server di R.S.A. non ha risposto o ha rifiutato la segnalazione. | Controlla la connessione e premi di nuovo **Invia a RSA**, oppure premi **Copia** e manda il testo per email. |

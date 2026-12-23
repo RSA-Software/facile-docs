@@ -220,6 +220,26 @@ nuova.
     altri computer e riaprirlo: l'aggiornamento riprende da dove si era
     fermato, senza rifare il lavoro già fatto.
 
+### Se altri computer restano collegati
+
+Con gli archivi **non SQL**, quando rispondi **Sì** alla domanda *Vuoi
+Aggiornare gli Archivi?* l'aggiornamento non si ferma se qualcuno è ancora
+collegato, se arriva una richiesta da Facile Next o se parte un lavoro
+automatico. Facile aspetta qualche secondo che la tabella si liberi; se non si
+libera, la **blocca** per il tempo che serve ad aggiornarla e poi la restituisce.
+
+Nel frattempo chi sta usando quella tabella può ricevere un errore, e **quello
+che stava salvando può andare perso**. Per questo conviene comunque far uscire
+tutti prima. I messaggi che vede chi è collegato sono spiegati in
+[Avvisi ed errori](finestra-errori.md#se-un-altro-computer-sta-aggiornando-gli-archivi).
+
+Se una tabella non si può bloccare, viene saltata: un messaggio finale dice
+quale, e il programma la riprende da sé al prossimo avvio. Questi nuovi
+tentativi, che partono senza chiedere niente, **non bloccano nessuno**.
+
+Se due computer aggiornano gli stessi archivi insieme, il secondo aspetta che il
+primo abbia finito con la tabella, fino a due minuti, e poi prosegue.
+
 ## Avviare Facile in un modo particolare
 
 Chi installa può creare collegamenti che avviano Facile già indirizzato, senza
@@ -259,7 +279,7 @@ degli archivi e del programma in uso.
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B10.00<br>Il software in uso e' la Versione 2026 B09.01<br>E' necessario aggiornare il programma.<br>Vuoi installare l'aggiornamento?* | Gli archivi sono stati aggiornati da una versione più recente, con un anno o un numero dopo la B più alto. | **Sì** scarica e installa la versione del server (vedi [Aggiornamenti](aggiornamenti.md)); sui computer con la vecchia installazione dice di farlo a mano. **No** apre la finestra **Service Password**, con la password dell'assistenza R.S.A.: senza, all'avvio e in **Seleziona Archivio** il programma si chiude, nel cambio ditta o d'anno resti dove eri. |
-| *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B09.01<br>Il software in uso e' la Versione 2026 B10.00<br>Prima di Continuare con l'esecuzione assicurarsi che nessun altro utente abbia il software avviato.<br>Collegati in questo momento:<br> - ADMIN su MARIO (376 file aperti)<br>Vuoi Aggiornare gli Archivi?* | Il programma è più nuovo degli archivi, che non sono SQL. L'elenco dei collegati compare solo se altri computer stanno usando gli archivi. Le tabelle che tengono aperte vengono saltate e riprese al prossimo avvio. | Fai chiudere il programma sugli altri computer, poi rispondi **Sì**. **No** non tocca niente: all'avvio e in **Seleziona Archivio** chiude il programma, nel cambio ditta o d'anno resti dove eri. |
+| *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B09.01<br>Il software in uso e' la Versione 2026 B10.00<br>Prima di Continuare con l'esecuzione assicurarsi che nessun altro utente abbia il software avviato.<br>Collegati in questo momento:<br> - ADMIN su MARIO (376 file aperti)<br>Se continui, le tabelle che hanno aperte verranno bloccate per il tempo dell'aggiornamento: chi sta lavorando può ricevere errori e perdere quello che sta salvando.<br>Vuoi Aggiornare gli Archivi?* | Il programma è più nuovo degli archivi, che non sono SQL. L'elenco dei collegati, con l'avviso che lo segue, compare solo se altri computer stanno usando **questo** archivio: chi lavora su un altro archivio dello stesso server non viene elencato. | Fai chiudere il programma sugli altri computer, poi rispondi **Sì**. Se qualcuno resta collegato l'aggiornamento va avanti lo stesso: vedi [Se altri computer restano collegati](#se-altri-computer-restano-collegati). **No** non tocca niente: all'avvio e in **Seleziona Archivio** chiude il programma, nel cambio ditta o d'anno resti dove eri. |
 | *Aggiornamento degli archivi non completato: una tabella e' in uso su un altro computer.<br>Chiudere il programma sugli altri computer e riavviarlo: l'aggiornamento riprende da dove si e' fermato.* | Con gli archivi SQL l'aggiornamento non ha potuto modificare una tabella aperta su un altro computer. Il programma si chiude e gli archivi restano da aggiornare. | Chiudi Facile sugli altri computer e riavvialo. |
 | *La tabella e' stata aggiornata da una versione piu' recente del programma (record da 900 byte, questo programma ne gestisce 850).<br>La tabella non e' stata toccata. E' necessario aggiornare il programma.* | Il messaggio si apre con il percorso della tabella. Una tabella ha una struttura più recente di quella che il programma conosce: di solito si è entrati con la password di servizio su archivi più nuovi. | Installa l'aggiornamento del programma. La tabella non viene modificata. |
 | *Il campo "ute_crm_prom_freq" è stato aggiunto in questa versione del programma, ma il database non è ancora aggiornato.<br>Chiudi il programma e accedi di nuovo spuntando «Crea/Aggiorna Database».* | Archivi PostgreSQL: il programma usa un campo nuovo che il database non ha ancora, perché dopo l'installazione nessuno ha fatto l'accesso con **Crea/Aggiorna Database**. Il nome del campo è d'esempio. Può comparire all'accesso o in una maschera; dopo **OK**, all'accesso, il programma si chiude. | Rientra spuntando **Crea/Aggiorna Database** (si apre con **Cambia**): il database si aggiorna e il programma parte. |
