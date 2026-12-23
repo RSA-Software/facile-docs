@@ -466,6 +466,13 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Ordini clienti: barra dei comandi sopra i campi](../moduli/vendite/ordini-clienti.md).**
+Sugli schermi con la scala di Windows al 100% e con la gestione dei lotti
+attiva, in **Modifica Ordine Cliente** la barra dei comandi andava su tre righe
+e copriva l'**Intestatario**. Ora i campi scendono e la maschera si allunga
+quanto serve. Vale anche per le altre maschere di dimensione fissa senza
+griglia, quando i comandi non stanno nello spazio previsto.
+
 **[Fatture e altri documenti: doppio clic su Stampa](../moduli/vendite/documento-di-vendita.md).**
 Con due clic ravvicinati su **F7 - Stampa** la stampa partiva due volte e alla
 fine compariva l'errore *DBMS API client not set*. Ora, finché la stampa è in
