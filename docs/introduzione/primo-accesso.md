@@ -238,7 +238,9 @@ quale, e il programma la riprende da sé al prossimo avvio. Questi nuovi
 tentativi, che partono senza chiedere niente, **non bloccano nessuno**.
 
 Se due computer aggiornano gli stessi archivi insieme, il secondo aspetta che il
-primo abbia finito con la tabella, fino a due minuti, e poi prosegue.
+primo abbia finito con la tabella e poi prosegue. Se dopo due minuti la tabella è
+ancora bloccata, il programma si chiude con il messaggio *Un altro computer sta
+aggiornando gli archivi*: basta riavviarlo quando l'altro ha finito.
 
 ## Avviare Facile in un modo particolare
 
