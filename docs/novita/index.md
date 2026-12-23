@@ -498,6 +498,8 @@ che ha ancora merce.
 **Solo archivi non SQL.** Prima di aggiornare gli archivi Facile elencava anche
 chi lavorava su un altro archivio dello stesso server. Ora compare solo chi sta
 usando l'archivio da aggiornare, con il numero dei file aperti in quello.
+All'avvio del programma, poi, l'elenco non compariva affatto nella domanda *Vuoi
+Aggiornare gli Archivi?*: ora c'è, con l'avviso per chi è collegato.
 
 **[Ordini clienti: barra dei comandi sopra i campi](../moduli/vendite/ordini-clienti.md).**
 Sugli schermi con la scala di Windows al 100% e con la gestione dei lotti
