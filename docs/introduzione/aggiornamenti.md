@@ -60,6 +60,26 @@ scarica dal sito, quindi serve il collegamento a internet.
 Se su quel computer Facile è ancora aperto, per esempio in un'altra sessione di
 Windows, la finestra dice da chi: fallo chiudere e premi **Riprova**.
 
+## Installare a mano
+
+Con il programma di installazione lanciato a mano, dopo **Installa** il
+programma controlla che cosa è in uso su quel computer:
+
+1. Se Facile o un altro programma che ne usa i file è aperto, anche da un altro
+   utente di Windows, una finestra dice quale e, se si può sapere, da chi.
+   Chiudilo: l'installazione riprende da sola.
+2. I servizi di Facile accesi vengono fermati: il servizio web, usato da
+   FacileNext e dalle app, e quello di sincronizzazione. Una finestra mostra da
+   quanto si aspetta.
+3. Alla fine i servizi fermati ripartono da soli, anche se annulli.
+
+Se hai chiuso tutto, di solito non serve riavviare il computer.
+
+!!! note "Sul server"
+
+    Finché dura l'installazione FacileNext e le app non funzionano: scegli un
+    momento in cui non le usa nessuno.
+
 ## Controllare subito
 
 **Menu ▸ ? ▸ Controlla aggiornamenti…** fa il controllo quando vuoi tu, senza
@@ -119,5 +139,8 @@ I numeri di versione nei messaggi sono d'esempio.
 | *La versione 2027 B01.01 è stata ritirata.<br>Se il problema si ripete, chiamare l'assistenza.* | R.S.A. ha tolto quella versione dopo che era stata scaricata. | **Riapri Facile**: verrà proposta la versione successiva. |
 | *Facile è aggiornato alla 2027 B01.01.<br>Prima di usarlo riavviare il PC: alcuni file si sostituiscono al riavvio.* | Durante l'aggiornamento un altro programma teneva occupati dei file di Facile. | Riavvia il computer appena puoi, poi apri Facile. |
 | *Facile è aggiornato alla 2027 B01.01.<br>Il servizio web di Facile invece non è stato aggiornato: lo scaricamento non è riuscito. FacileNext e le app usano ancora la versione di prima: chiamare l'assistenza.* | Il servizio usato da FacileNext e dalle app è rimasto alla versione di prima. | Non usare FacileNext e le app finché l'assistenza non ha installato il pacchetto del servizio web. Rilanciare il programma di installazione di Facile non basta. |
+| *Per continuare, chiudere:<br>• Facile, aperto da MARIO<br>L'installazione riprende da sola appena sono chiusi.<br>Con «Continua comunque» alla fine potrebbe servire il riavvio del PC.* | Installazione a mano: su quel computer ci sono programmi che usano i file da sostituire. | Chiudili, senza premere niente. **Continua comunque** installa lo stesso; **Annulla** rinuncia e lascia la versione di prima. |
+| *Sto fermando il servizio web di Facile...<br>Sta finendo i lavori in corso: può servire qualche minuto.* | Installazione a mano: il servizio chiude i lavori in corso prima di fermarsi. | Aspetta. Dopo un minuto compare **Annulla**, che rinuncia all'installazione; il servizio riparte da solo. |
+| *L'installazione è finita, ma questi servizi non sono ripartiti:<br>FacileServiceManager<br>Correggere il problema (per esempio la configurazione in cfg\config.json) e avviarli da Servizi di Windows.* | Un servizio che era acceso non è ripartito. | Chiama l'assistenza: fino ad allora non funziona ciò che usa quel servizio. |
 | *L'aggiornamento non è ancora finito.* | Sono passati venti minuti. | **Continua ad aspettare**, oppure **Chiudi**: l'installazione prosegue lo stesso. |
 | *L'aggiornamento si è interrotto.<br>Se il problema si ripete, chiamare l'assistenza.* | L'installazione si è fermata prima della fine. | **Riapri Facile** e riprova più tardi. |

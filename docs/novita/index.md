@@ -273,6 +273,12 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**[Installazione: quasi mai il riavvio del computer](../introduzione/aggiornamenti.md#installare-a-mano).**
+Prima di sostituire i file il programma di installazione dice quali programmi
+vanno chiusi e chi li ha aperti, e riprende da solo appena sono chiusi. Poi
+ferma i servizi di Facile, mostrando l'attesa, e alla fine li riavvia, anche se
+annulli.
+
 **Facile Tabacchi su PostgreSQL: l'archivio nuovo parte già pronto.**
 **Solo Tabacchi.** Creando un archivio nuovo su PostgreSQL, Facile Tabacchi
 lo riempie con le stesse tabelle dell'archivio di partenza su FairCom:
