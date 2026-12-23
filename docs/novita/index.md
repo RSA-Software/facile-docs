@@ -905,6 +905,9 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
   un altro carico vuoto invece di quello appena salvato: ora si riapre il
   carico salvato. La correzione dell'elenco vale per tutti gli elenchi di
   Facile Next che si aprono già filtrati.
+- **[Sottoconti](../moduli/contabilita/sottoconti.md) in Facile Next: eliminazione.**
+  **Elimina** dava sempre un errore di rete e il sottoconto restava in
+  archivio. Ora il sottoconto si elimina, se non è usato altrove.
 - **Totali del [Carico Merci](../moduli/magazzino/carico-merci.md#note) in Facile Next come in Facile.**
   L'IVA di ogni aliquota è l'imponibile per l'aliquota, arrotondata al
   centesimo. Con la ditta a prezzi ivati era la differenza fra ivato e
