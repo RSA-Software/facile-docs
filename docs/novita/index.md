@@ -466,6 +466,11 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Fatture e altri documenti: doppio clic su Stampa](../moduli/vendite/documento-di-vendita.md).**
+Con due clic ravvicinati su **F7 - Stampa** la stampa partiva due volte e alla
+fine compariva l'errore *DBMS API client not set*. Ora, finché la stampa è in
+preparazione, la maschera ignora gli altri comandi.
+
 **[Fatture elettroniche: già contabilizzata con lo stesso numero di un altro anno](../moduli/contabilita/fatture-elettroniche-passive.md).**
 Una fattura risultava già in prima nota quando lo stesso fornitore ne aveva
 una con lo stesso numero dell'anno prima, registrata nell'anno nuovo (per
