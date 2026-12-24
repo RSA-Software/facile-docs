@@ -43,7 +43,8 @@ Niente parte senza premere il pulsante.
 Da **Menu ▸ File ▸ Tema** si sceglie l'aspetto di Facile fra nove temi: il
 **Classico**, che riprende l'aspetto delle versioni precedenti, compresi lo
 sfondo azzurro sfumato delle maschere e il blu scuro dell'area di lavoro, e otto temi moderni nello stile di Office 2019, Office 2024, Windows 11 e Visual Studio. Il
-predefinito è il **Classico**. Il tema colora anche le griglie
+predefinito è il **Classico**. Il tema colora anche i messaggi, la finestra di
+avanzamento e le griglie
 (intestazioni, righe alternate, selezione, barre di scorrimento e fogli). Il
 cambio è immediato, anche nelle maschere aperte, e ogni utente ritrova il suo
 tema al prossimo accesso.

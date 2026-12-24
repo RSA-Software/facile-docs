@@ -133,6 +133,10 @@ clienti del banco. Le celle restano chiare anche con **Office 2024 scuro**,
 come le caselle delle maschere. Nel **Classico** le griglie hanno i colori di
 sempre.
 
+Anche i messaggi, come le richieste di conferma e gli avvisi, e la finestra di
+avanzamento delle operazioni lunghe hanno lo sfondo del tema. I pulsanti dei
+messaggi restano quelli di Windows.
+
 Il tema cambia subito, anche nelle maschere già aperte, nelle loro griglie e
 nelle linguette delle schede. Le linguette che una maschera distingue con un
 colore proprio, come **Ordini** o **Scadenze** nei clienti, lo conservano con
