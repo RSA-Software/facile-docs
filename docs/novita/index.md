@@ -279,6 +279,17 @@ vanno chiusi e chi li ha aperti, e riprende da solo appena sono chiusi. Poi
 ferma i servizi di Facile, mostrando l'attesa, e alla fine li riavvia, anche se
 annulli.
 
+**[Installazione: schermate nuove](../introduzione/aggiornamenti.md#installare-a-mano).**
+Il programma di installazione ha i colori e il logo della finestra di accesso e
+testi più semplici. La prima schermata dice se Facile viene installato o
+aggiornato, e da quale versione a quale; durante l'installazione si legge quale
+componente o file è in corso; l'ultima riporta la versione installata
+e, con **Apri Facile**, apre subito il programma.
+
+**[Logo di Facile più leggibile](../introduzione/primo-accesso.md#la-finestra-di-accesso).**
+Nella finestra di accesso e nella pagina iniziale il logo è blu: quello di prima
+sfumava verso il bianco e sul fondo chiaro si vedeva poco.
+
 **[Aggiornamento degli archivi: arriva in fondo anche con altri computer collegati](../introduzione/primo-accesso.md#se-altri-computer-restano-collegati).**
 **Solo archivi non SQL.** Bastava un utente rimasto collegato, una richiesta da
 Facile Next o un lavoro automatico perché alcune tabelle restassero da
