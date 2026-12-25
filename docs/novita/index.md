@@ -980,6 +980,11 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
 - **Profilo utente in Facile Next: email annullata.**
   Un indirizzo scritto in **Cambia Email** e poi annullato veniva registrato
   con il **Salva** successivo dei dati personali. Ora l'annullamento vale.
+- **Invio massivo delle fatture in Facile Next: niente doppi invii.**
+  Se una fattura selezionata risulta già trasmessa, anche da un altro
+  computer e con l'elenco non aggiornato, l'invio si ferma e lo segnala,
+  distinguendo la fattura già consegnata da quella in attesa di esito.
+  **Salta** passa alla successiva, **Invia comunque** la trasmette di nuovo.
 - **Rate e trimestre in Facile Next.**
   In **Dettaglio Scadenze** della prima nota si potevano salvare rate con una
   somma diversa dal totale. Ora compare *Il Totale delle scadenze non
