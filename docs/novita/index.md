@@ -985,6 +985,17 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
   computer e con l'elenco non aggiornato, l'invio si ferma e lo segnala,
   distinguendo la fattura già consegnata da quella in attesa di esito.
   **Salta** passa alla successiva, **Invia comunque** la trasmette di nuovo.
+- **Accesso a Facile Next e a Facile CRM web: si capisce perché non si entra.**
+  Se all'indirizzo aperto non risponde nessun servizio, il pulsante **Accedi**
+  spariva senza spiegazioni. Ora un avviso dice che cosa controllare e
+  **Riprova** ripete il collegamento.
+- **Registro delle fatture emesse CEE: titolo corretto.**
+  Il titolo stampato è ora *Registro Fatture Emesse CEE*, in Facile e in
+  Facile Next.
+- **Spiegazioni di Facile Next più chiare.**
+  Nelle stampe contabili, nelle stampe dello scadenziario, nelle note e nella
+  scheda utente i testi dicono che cosa fa il comando, senza rimandare al
+  programma per Windows.
 - **Rate e trimestre in Facile Next.**
   In **Dettaglio Scadenze** della prima nota si potevano salvare rate con una
   somma diversa dal totale. Ora compare *Il Totale delle scadenze non
