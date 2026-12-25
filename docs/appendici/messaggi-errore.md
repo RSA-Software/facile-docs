@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-23 — **1600 messaggi**.
+Aggiornato al 2026-12-25 — **1601 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -430,6 +430,7 @@ Aggiornato al 2026-12-23 — **1600 messaggi**.
 | *Devi selezionare un solo ordine!* | [Ordini in lavorazione e in ricezione](../moduli/ordini/ordini-in-lavorazione-e-ricezione.md) | Il comando lavora su una riga sola e ne hai spuntate più d'una. | Lascia la spunta su una sola riga. |
 | *Disattivare questa postazione? La licenza potrà essere usata su un altro PC. Il programma si chiuderà.* | [Licenza](../moduli/utility/gestione-licenza.md) | Conferma della disattivazione. | Rispondi **Sì** per liberare la postazione. |
 | *Distinta di produzione non caricata per l'articolo indicato.* | [Produzione](../moduli/magazzino/produzione.md) | Il carico da produzione è stato chiesto per un articolo senza distinta. | Scrivi prima la distinta. |
+| *Documento con incassi* — *Per il documento risultano già incassi per … Euro. Se continui con l' operazione devi correggere manualmente lo scadenzario. Vuoi eliminare comunque il documento?* | [Gestione documenti](../moduli/vendite/gestione-documenti.md) | In Facile Next, **Elimina** su un documento emesso o contabilizzato che ha già incassi. Per le autofatture il messaggio dice *pagamenti*. | **Annulla** lascia il documento; **Elimina comunque** lo cancella, e le scadenze vanno poi corrette a mano. |
 | *Documento non modificabile !* | [Gestione ordini (Ordini touch)](../moduli/facilets/gestione-ordini.md) | **Aggiungi**, **Modifica** o **Elimina** su un ordine che nel frattempo non è più salvato né emesso, per esempio perché è stato evaso. L'elenco degli ordini si aggiorna e l'ordine sparisce. | Nessuna: l'ordine non si cambia più da qui. |
 | *Documento non modificabile !* | [Ordini in lavorazione](../moduli/facilets/ordini-in-lavorazione.md) | **F2 - Modifica riga** o **Elimina riga** su un ordine che nel frattempo non è più salvato né emesso, per esempio perché è stato evaso. Compare anche toccando **F2 - Salva riga** nella riga aperta, se l'ordine è cambiato mentre la correggevi. | Nessuna: l'ordine non si cambia più da qui. |
 | *Documento non modificabile !* | [Ordini in lavorazione e in ricezione](../moduli/ordini/ordini-in-lavorazione-e-ricezione.md) | Il documento generato è già chiuso. | Non si corregge da qui. |

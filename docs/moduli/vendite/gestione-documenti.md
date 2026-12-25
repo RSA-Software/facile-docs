@@ -123,6 +123,7 @@ La griglia ha queste colonne:
 | *(nessun messaggio, solo un segnale acustico)* | Un campo del filtro non è valido. | Guarda dove si è posizionato il cursore: è il campo da correggere. |
 | *Autenticazione Fallita!* | Con **F4** il programma accede al servizio delle fatture elettroniche prima di aprire il portale, e il servizio ha rifiutato l'accesso. | Riprova; se si ripete, contatta l'assistenza. |
 | *Mancata risposta dal server!* | Con **F4** il servizio delle fatture elettroniche non ha risposto. | Controlla la connessione a Internet e riprova. |
+| *Documento con incassi* — *Per il documento risultano già incassi per … Euro. Se continui con l' operazione devi correggere manualmente lo scadenzario. Vuoi eliminare comunque il documento?* | In Facile Next, **Elimina** su un documento emesso o contabilizzato che ha già incassi. Per le autofatture il messaggio dice *pagamenti*. | **Annulla** lascia il documento; **Elimina comunque** lo cancella, e le scadenze vanno poi corrette a mano. |
 | *POST -> Response status code = …* | Con **F4** il servizio ha risposto con un errore; il numero è il codice dell'errore. | Riprova; se si ripete, comunica il numero all'assistenza. |
 
 ## Note
@@ -132,6 +133,12 @@ La griglia ha queste colonne:
     Poiché la finestra è la stessa per tutti i tipi di documento, l'unico modo
     per accorgersi di aver aperto la gestione sbagliata è leggere il titolo in
     alto.
+
+!!! note "Eliminare un documento con incassi in Facile Next"
+
+    Dopo la normale conferma, se il documento ha già incassi compare una
+    seconda domanda con l'importo. Scegli **Elimina comunque** solo se poi
+    correggi a mano le [scadenze](../scadenze/gestione-scadenze.md).
 
 !!! note "I valori della colonna Stato"
 

@@ -961,6 +961,25 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
 - **[Sottoconti](../moduli/contabilita/sottoconti.md) in Facile Next: eliminazione.**
   **Elimina** dava sempre un errore di rete e il sottoconto restava in
   archivio. Ora il sottoconto si elimina, se non è usato altrove.
+- **Eliminare un [documento con incassi](../moduli/vendite/gestione-documenti.md#note) in Facile Next.**
+  Dagli elenchi di fatture, ricevute e degli altri documenti, **Elimina**
+  cancellava anche un documento già incassato senza dirlo. Ora compare una
+  seconda domanda con l'importo degli incassi, e il documento si elimina solo
+  con **Elimina comunque**.
+- **Liquidazione IVA in Facile Next: conferma prima di eliminare.**
+  **Elimina** cancellava subito la liquidazione salvata, con i valori scritti a
+  mano. Ora chiede conferma.
+- **Conferme mostrate anche dopo un errore in Facile Next.**
+  Se il salvataggio non riusciva, dopo l'errore compariva lo stesso il
+  messaggio di riuscita. Succedeva nella liquidazione IVA, nella rinumerazione
+  dei protocolli, nell'annullamento della ventilazione, nell'eliminazione del
+  PDF delle fatture elettroniche attive e passive, nella scheda del fornitore e
+  nelle finestre dei cointestatari e dei corrispettivi della prima nota. Ora la
+  conferma compare solo se l'operazione è riuscita, e in quelle due finestre le
+  righe non salvate restano a video.
+- **Profilo utente in Facile Next: email annullata.**
+  Un indirizzo scritto in **Cambia Email** e poi annullato veniva registrato
+  con il **Salva** successivo dei dati personali. Ora l'annullamento vale.
 - **Totali del [Carico Merci](../moduli/magazzino/carico-merci.md#note) in Facile Next come in Facile.**
   L'IVA di ogni aliquota è l'imponibile per l'aliquota, arrotondata al
   centesimo. Con la ditta a prezzi ivati era la differenza fra ivato e
