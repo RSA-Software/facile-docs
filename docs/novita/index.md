@@ -506,6 +506,16 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Maturato dell'agente: una quota per ogni incasso](../moduli/anagrafiche/anagrafica-agenti.md#far-maturare-la-provvigione-solo-sullincassato).**
+Nelle schede *Mat.* dell'agente un documento a più rate maturava la provvigione
+intera a ogni rata incassata, e con **Calcola maturato al saldo** risultava
+saldato già alla prima. Ora ogni incasso matura la sua quota (90,00 su tre rate
+uguali sono 30,00 a rata), e al saldo la provvigione matura solo quando sono
+pagate tutte le scadenze. Con il saldo, poi, si leggono anche le provvigioni dei
+documenti diversi dalle fatture, e un incasso o uno scontrino del primo giorno
+del mese non compare più anche nel mese prima. Le schede si ricalcolano a ogni
+apertura: riaprendo un periodo già liquidato le cifre possono essere più basse.
+
 **[Computer collegati: solo quelli di questo archivio](../moduli/utility/manutenzione-archivi.md).**
 **Solo archivi non SQL.** Prima di aggiornare gli archivi Facile elencava anche
 chi lavorava su un altro archivio dello stesso server. Ora compare solo chi sta

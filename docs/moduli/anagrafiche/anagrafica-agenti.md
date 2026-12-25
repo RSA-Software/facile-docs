@@ -114,7 +114,7 @@ all'elenco, questo si aggiorna.
 | Escludi da ricezione ordini | | Impedisce all'agente di ricevere ordini sul palmare. | Casella |
 | Password | | Password dell'agente per l'accesso da palmare. Si digita in chiaro ma resta nascosta. | Fino a 20 caratteri |
 | Email | | Indirizzo di posta dell'agente. | Fino a 45 caratteri, in minuscolo |
-| Calcola maturato al saldo | | La provvigione matura quando la fattura è incassata per intero, non quando è emessa. | Casella |
+| Calcola maturato al saldo | | La provvigione matura tutta insieme, quando sono pagate tutte le scadenze del documento. Senza la spunta matura una quota a ogni incasso. | Casella |
 | Note | | Annotazione libera. | Fino a 100 caratteri |
 | Capo Area | | Capo area a cui l'agente risponde. Accanto compare la descrizione. | Codice dall'archivio capi area |
 | Zona | | Zona di competenza dell'agente. Accanto compare la descrizione. | Codice dall'archivio zone |
@@ -219,8 +219,13 @@ vuoto la voce **Modifica** non apre nulla e non dà alcun messaggio.
 1. Carica l'agente e resta sulla scheda *Generale*.
 2. Spunta **Calcola maturato al saldo**.
 3. Premi **F2 - Salva**.
-4. Da quel momento la scheda *Mat. Anno* considera provvigione maturata solo
-   quella delle fatture incassate.
+4. Da quel momento le schede *Mat.* mostrano solo i documenti con **tutte** le
+   scadenze pagate, nel mese dell'ultimo incasso.
+
+Senza la spunta ogni incasso matura la sua quota, in proporzione al totale
+delle scadenze del documento, pagate e da pagare: 90,00 di provvigione su tre
+rate uguali maturano 30,00 a ogni rata. Se la divisione non è esatta i centesimi
+si compensano fra una rata e l'altra, e la somma dà la provvigione intera.
 
 ## Controlli e messaggi
 
