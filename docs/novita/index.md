@@ -952,6 +952,12 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
   un altro carico vuoto invece di quello appena salvato: ora si riapre il
   carico salvato. La correzione dell'elenco vale per tutti gli elenchi di
   Facile Next che si aprono già filtrati.
+- **[Mesi esclusi](../moduli/contabilita/tipi-di-pagamento.md) nelle scadenze di Facile Next.**
+  Con più di un mese escluso nel tipo di pagamento, le scadenze proposte in
+  prima nota e quelle nate da uno scontrino tenevano conto solo del primo: ora
+  di tutti e tre. In prima nota, poi, ogni scadenza era proposta un periodo
+  dopo il dovuto (a 30 giorni, un mese più tardi): ora le date sono quelle del
+  pagamento. Le scadenze già registrate non cambiano: conviene ricontrollarle.
 - **[Sottoconti](../moduli/contabilita/sottoconti.md) in Facile Next: eliminazione.**
   **Elimina** dava sempre un errore di rete e il sottoconto restava in
   archivio. Ora il sottoconto si elimina, se non è usato altrove.
