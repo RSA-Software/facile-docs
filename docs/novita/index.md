@@ -980,6 +980,12 @@ produceva nulla: ora si stampa di nuovo, con le note di credito delle partite.
 - **Profilo utente in Facile Next: email annullata.**
   Un indirizzo scritto in **Cambia Email** e poi annullato veniva registrato
   con il **Salva** successivo dei dati personali. Ora l'annullamento vale.
+- **Rate e trimestre in Facile Next.**
+  In **Dettaglio Scadenze** della prima nota si potevano salvare rate con una
+  somma diversa dal totale. Ora compare *Il Totale delle scadenze non
+  corrisponde al Totale previsto.* e la finestra resta aperta. Per le ditte
+  con IVA trimestrale le stampe contabili propongono il trimestre giusto: ad
+  aprile, luglio, agosto e da ottobre a dicembre era quello precedente.
 - **Totali del [Carico Merci](../moduli/magazzino/carico-merci.md#note) in Facile Next come in Facile.**
   L'IVA di ogni aliquota è l'imponibile per l'aliquota, arrotondata al
   centesimo. Con la ditta a prezzi ivati era la differenza fra ivato e
