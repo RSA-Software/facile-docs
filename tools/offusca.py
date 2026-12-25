@@ -16,8 +16,10 @@ Due reti, in cascata:
    fiscali e numeri di telefono per forma. Richiede Tesseract, quindi e'
    facoltativa: si attiva con --ocr.
 
-L'offuscamento e' sfocatura **piu'** pixelatura: la sola sfocatura gaussiana
-e' in parte invertibile, la riduzione a blocchi no.
+I dati vengono **cancellati**, non sfocati: al loro posto resta il colore di
+fondo con una barra grigia di lunghezza fissa. Fino al 25/12/2026 si usava
+sfocatura piu' pixelatura, ma con blocchi cosi' piccoli le lettere si
+intuivano ancora e il testo si poteva in parte ricostruire.
 """
 
 import fnmatch
@@ -27,7 +29,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image
 
 MARGINE = 2  # qualche pixel oltre il bordo del controllo, per sicurezza
 
@@ -523,6 +525,40 @@ def _ha_inchiostro(zona: Image.Image, soglia: int = 25) -> bool:
     return (massimo - minimo) >= soglia
 
 
+def _copri(zona: Image.Image) -> Image.Image:
+    """Sostituisce la zona con il solo sfondo, piu' una barra grigia.
+
+    Ogni riga di pixel diventa di un solo colore, quello del fondo: delle
+    lettere non resta niente da ricostruire. La barra dice al lettore che li'
+    c'e' un dato coperto e ha lunghezza fissa, per non rivelare quanto era
+    lungo il testo.
+    """
+    import numpy as np
+
+    a = np.asarray(zona.convert("RGB")).astype(int)
+    alt, larg = a.shape[:2]
+    # il fondo della riga e' il colore piu' frequente nella zona: il testo ne
+    # occupa sempre la parte minore
+    n = np.empty_like(a)
+    for y in range(alt):
+        colori, quanti = np.unique(a[y], axis=0, return_counts=True)
+        n[y] = colori[quanti.argmax()]
+    # dove il testo e' piu' largo del vuoto la riga prenderebbe il SUO colore, e
+    # lascerebbe una traccia: si confronta con le righe vicine e si scarta
+    margine = MARGINE + 2                       # il bordo del campo resta
+    colonna = n[:, 0].copy()
+    for y in range(margine, alt - margine):
+        vicine = colonna[max(margine, y - 6):min(alt - margine, y + 7)]
+        n[y] = np.median(vicine, axis=0).astype(int)
+    if alt <= 60:
+        # negli elenchi (zone alte) niente barra: le righe si contano gia'
+        meta, spess = alt // 2, max(1, alt // 10)
+        fine = min(int(larg * 0.6), 150)
+        if fine > 12:
+            n[meta - spess:meta + spess, 8:fine] = (n[meta, 0] * 0.78).astype(int)
+    return Image.fromarray(n.astype("uint8"))
+
+
 def applica(immagine: Image.Image, regioni: list, salta_vuoti: bool = True) -> Image.Image:
     fuori = immagine.copy()
     L, A = fuori.size
@@ -534,13 +570,5 @@ def applica(immagine: Image.Image, regioni: list, salta_vuoti: bool = True) -> I
         zona = fuori.crop((x0, y0, x1, y1))
         if salta_vuoti and not _ha_inchiostro(zona):
             continue
-        # il lato del blocco va rapportato all'altezza del testo, non a quella
-        # della zona: su una colonna alta 140 pixel un blocco da 35 spappola
-        # tutto in una macchia unica e la schermata diventa illeggibile
-        lato = max(3, min(10, (y1 - y0) // 4))
-        zona = zona.resize(
-            (max(1, (x1 - x0) // lato), max(1, (y1 - y0) // lato)), Image.BILINEAR
-        ).resize((x1 - x0, y1 - y0), Image.NEAREST)
-        zona = zona.filter(ImageFilter.GaussianBlur(radius=max(2, lato / 2)))
-        fuori.paste(zona, (x0, y0))
+        fuori.paste(_copri(zona), (x0, y0))
     return fuori

@@ -27,6 +27,7 @@ etichette_sensibili:
   # identificativi fiscali
   - "piva*"
   - "partitaiva*"
+  - "partiva*"             # Ditte: «Part. IVA» (25/12/2026: usciva in chiaro)
   - "codfiscale*"
   - "codicefiscale*"
   # recapiti
@@ -45,6 +46,12 @@ etichette_sensibili:
   - "*iban*"
   - "numconto"
   - "nunconto"             # didascalia storica con il refuso "Nun. Conto"
+  # chiavi e identificativi di servizi e apparecchi
+  - "token*"
+  - "apikey*"
+  - "terminalid*"
+  - "terminaliassociati*"
+  - "matricola*"
   # date di nascita
   - "datanascita"
   - "data*nascita"
@@ -154,6 +161,16 @@ per_maschera:
   IDD_VEN_PREVENTIVI:
     aggiungi_etichette: ["intestatario", "destinatario", "operatore", "allattenzione", "oggetto", "note"]
     controlli: [130, 733]
+
+  # Schermate uscite in chiaro, trovate nel controllo del 25/12/2026.
+  IDD_DIT_DITTE:
+    aggiungi_etichette: ["citta", "cap"]
+  IDD_IMPO_MENU:
+    aggiungi_etichette: ["utente", "userid"]
+  # la causale riporta il nome del cliente ("INC.FAT. ... <cognome nome>")
+  IDD_CON_PNOTA:
+    aggiungi_etichette: ["causale"]
+    aggiungi_colonne: ["descrizione"]
 
   # Ricerca del documento: «Intestatario» e' un pulsante di opzione, non
   # un'etichetta, e la regola per etichetta non lo vede. La ragione sociale e'

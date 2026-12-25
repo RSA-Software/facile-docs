@@ -196,8 +196,14 @@ font di sistema: il valore assoluto non coincide con i pixel della cattura,
 perche' la barra la disegna il tema, ma il **rapporto** fra le due lunghezze
 si'.
 
-La copertura e' sfocatura **piu'** pixelatura, perche' la sola sfocatura si
-puo' in parte invertire.
+I dati vengono **cancellati**, non sfocati: resta il colore di fondo, con una
+barra grigia di lunghezza fissa. Fino al 25/12/2026 la copertura era sfocatura
+piu' pixelatura, ma il testo si intuiva ancora e si poteva in parte
+ricostruire: 101 immagini sono state ricoperte.
+
+Le regole non bastano: **guardare sempre l'immagine prima di pubblicarla**.
+Dove serve un esempio leggibile si usano dati inventati (`ROSSI MARIO`,
+partita IVA `00000000000`), mai quelli di un cliente.
 
 C'e' anche una seconda rete, per **testo**: riconosce email, partite IVA,
 codici fiscali e telefoni per forma, ed e' pensata per griglie ed elenchi dove
