@@ -506,6 +506,16 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Eliminare un carico con righe su PostgreSQL](../moduli/magazzino/carico-merci.md#note).**
+Con gli archivi PostgreSQL l'eliminazione di un carico merci con delle righe si
+fermava con un errore del database. Ora il carico si elimina, insieme alle
+matricole caricate con quelle righe.
+
+**[Matricole](../moduli/magazzino/carico-merci.md#note) caricate o vendute da Facile Next.**
+Le matricole registrate dal programma web avevano quantità zero e non
+risultavano in magazzino. Ora contano come quelle registrate da Facile. I
+movimenti già registrati dal web restano come sono.
+
 **[Maturato dell'agente: una quota per ogni incasso](../moduli/anagrafiche/anagrafica-agenti.md#far-maturare-la-provvigione-solo-sullincassato).**
 Nelle schede *Mat.* dell'agente un documento a più rate maturava la provvigione
 intera a ogni rata incassata, e con **Calcola maturato al saldo** risultava
