@@ -506,6 +506,25 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Documenti con totale negativo in prima nota](../moduli/contabilita/causali-contabili.md).**
+Una ricevuta o una fattura con il totale sotto zero veniva contabilizzata come
+se fosse positiva: il credito aumentava invece di diminuire. Ora gli importi con
+il segno contrario a quello del documento passano dal dare all'avere, o
+viceversa, anche quando è negativa una sola aliquota. Le registrazioni già fatte
+restano come sono.
+
+**[IVA in reverse charge su più righe](../moduli/contabilita/causali-contabili.md).**
+Nella contabilizzazione di un documento con più aliquote in reverse charge
+veniva sommata sempre l'imposta della prima riga. Ora ogni riga conta con la
+sua.
+
+**[Incassa, Paga e Contabilizza Effetti](../moduli/scadenze/gestione-scadenze.md).**
+Chiudendo con **Esci** la richiesta della data, la scadenza risultava pagata
+senza la registrazione di prima nota: ora resta da pagare. Con una causale a più
+casse l'importo finiva su tutte e la registrazione non quadrava: ora va su un
+conto solo per parte. La registrazione, poi, prende la sezione della scadenza e
+non sempre la 1.
+
 **[Eliminare un carico con righe su PostgreSQL](../moduli/magazzino/carico-merci.md#note).**
 Con gli archivi PostgreSQL l'eliminazione di un carico merci con delle righe si
 fermava con un errore del database. Ora il carico si elimina, insieme alle

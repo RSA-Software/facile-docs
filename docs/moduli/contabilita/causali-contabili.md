@@ -157,6 +157,11 @@ viene proposto e l'importo si scrive a mano.
     programma **rovescia da sé il dare con l'avere**, così la scrittura
     resta corretta senza dover fare due causali.
 
+    Lo stesso succede con i documenti: quando un importo ha il **segno
+    contrario** a quello del documento — una ricevuta con il totale negativo,
+    oppure un'aliquota che va sotto zero — la sua riga passa dal dare
+    all'avere, o viceversa. Non serve una causale a parte.
+
     Il programma conosce anche altre imputazioni — saldo delle cauzioni,
     imponibile più IVA indetraibile, commissioni, imponibile e IVA separati
     fra positivi e negativi, IVA in reverse charge — ma sono codici a due

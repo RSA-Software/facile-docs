@@ -178,6 +178,9 @@ La griglia ha queste colonne:
     3. accende le scritte **I N C A S S A T A** e **CONTABILIZZATA** sulla
        scheda.
 
+    Se si chiude la finestrella con **Esci**, non succede niente: la scadenza
+    resta da pagare e la registrazione non viene scritta.
+
     La causale con cui registra la prende dalla [ditta](../anagrafiche/ditte.md):
     la **causale pagamenti** per i fornitori, la **causale incassi** per i
     clienti — o la **causale effetti**, se il tipo di pagamento della scadenza è
@@ -188,6 +191,12 @@ La griglia ha queste colonne:
     **ricevuta fiscale** contabilizzata su un conto di credito suo si chiude
     quel conto e non il cliente, come nelle
     [distinte](distinte-incasso-pagamento.md).
+
+    La registrazione porta la **sezione** della scadenza. Se la causale ha più
+    casse, o comunque più conti da una parte che dall'altra, l'importo va su
+    **uno solo per parte**: quello del cliente o del fornitore, se c'è,
+    altrimenti il primo. Se i soldi sono entrati in un'altra cassa, il conto si
+    cambia dalla [gestione prima nota](../contabilita/gestione-prima-nota.md).
 
 !!! warning "Togliere il pagato non toglie la registrazione"
 

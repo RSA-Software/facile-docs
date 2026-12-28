@@ -184,6 +184,10 @@ data documento — e i pulsanti **F2 - OK** ed **Esci**.
     credito suo, al posto del cliente va quel conto, come nelle
     [distinte](distinte-incasso-pagamento.md).
 
+    La registrazione porta la **sezione** della scadenza. Se la causale ha più
+    conti da una parte che dall'altra, l'importo va su **uno solo per parte**:
+    quello del cliente, se c'è, altrimenti il primo.
+
     La data delle registrazioni si sceglie: quella indicata a mano, quella di
     emissione del documento o quella di scadenza dell'effetto.
 
