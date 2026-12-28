@@ -118,6 +118,7 @@ La griglia ha queste colonne:
 | *La Causale non è in relazione con i Clienti.* — *La Causale non è in relazione con i Fornitori.* | La causale è collegata al soggetto sbagliato. | Come sopra. |
 | *La causale non deve essere una causale Iva.* | La causale movimenta l'IVA. | L'incasso non è un'operazione IVA: serve una causale di solo giornale. |
 | *La causale non deve trattare beni destinati alla rivendita.* | La causale ha il segno dei beni da rivendere. | Come sopra. |
+| *La ricevuta … del … non si è potuta leggere nell'archivio del suo esercizio: l'incasso è andato sul conto del cliente.<br><br>Se era contabilizzata su un altro conto, chiudilo con un movimento di Prima Nota.* — *Le ricevute … non si sono potute leggere nell'archivio del loro esercizio: l'incasso è andato sul conto del cliente.<br><br>Se erano contabilizzate su un altro conto, chiudilo con un movimento di Prima Nota.* | Dopo **F7 - Incassa**: l'archivio dell'anno della ricevuta non c'è più, non si apre o non contiene il documento. La registrazione è stata fatta lo stesso. | Se la ricevuta era sui crediti da ricevute, sposta l'importo dal cliente a quel conto con una [registrazione di prima nota](../contabilita/registrazione-prima-nota.md). |
 | *Il codice del Fornitore per il giro non è valido o disponibile.* | Il fornitore indicato in **Fornitore Giro** non esiste. | Controlla il codice. |
 
 | Messaggio | Causa | Cosa fare |
@@ -183,7 +184,10 @@ La griglia ha queste colonne:
     una RI.BA., un RID o una tratta.
 
     Il conto del cliente o del fornitore viene sostituito nella causale al posto
-    del conto generico, così la registrazione va sul soggetto giusto.
+    del conto generico, così la registrazione va sul soggetto giusto. Per una
+    **ricevuta fiscale** contabilizzata su un conto di credito suo si chiude
+    quel conto e non il cliente, come nelle
+    [distinte](distinte-incasso-pagamento.md).
 
 !!! warning "Togliere il pagato non toglie la registrazione"
 

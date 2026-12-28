@@ -516,6 +516,14 @@ documenti diversi dalle fatture, e un incasso o uno scontrino del primo giorno
 del mese non compare più anche nel mese prima. Le schede si ricalcolano a ogni
 apertura: riaprendo un periodo già liquidato le cifre possono essere più basse.
 
+**[Ricevute fiscali: l'incasso chiude il loro credito](../moduli/scadenze/distinte-incasso-pagamento.md).**
+Una ricevuta contabilizzata sui crediti da ricevute, incassata con una distinta,
+con **F7 - Incassa** o con **Contabilizza Effetti**, andava in avere al cliente:
+restavano aperti il credito da una parte e l'avere dall'altra. Ora si chiude il
+conto su cui la ricevuta è contabilizzata. Fatture e registrazioni già fatte non
+cambiano. Se la ricevuta è di un altro anno e il suo archivio non si legge, un
+avviso dice che l'incasso è andato sul conto del cliente.
+
 **[Computer collegati: solo quelli di questo archivio](../moduli/utility/manutenzione-archivi.md).**
 **Solo archivi non SQL.** Prima di aggiornare gli archivi Facile elencava anche
 chi lavorava su un altro archivio dello stesso server. Ora compare solo chi sta

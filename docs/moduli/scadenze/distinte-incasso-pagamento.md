@@ -150,6 +150,8 @@ Facile lo dice con un messaggio.
 | *Il documento n. … dell'esercizio … non è stato trovato:<br>potrebbe essere stato cancellato o rinumerato.* | Con **F8 - Documento**: il documento che aveva generato la scadenza non c'è più con quel numero. | Cercalo dalla gestione dei documenti di quell'anno. |
 | *Il documento n. … è bloccato in attesa di sblocco:<br>non si può visualizzare.* | Con **F8 - Documento**: il documento è bloccato. | Riprova dopo che è stato sbloccato. |
 | *Non è stato possibile leggere il documento dall'archivio dell'esercizio ….* | Con **F8 - Documento**: l'archivio dell'anno del documento non è raggiungibile, per esempio perché quell'anno non è più presente. Sotto compare il motivo. | Controlla che l'anno sia ancora disponibile; altrimenti rivolgiti all'assistenza. |
+| *La ricevuta … del … non si è potuta leggere nell'archivio del suo esercizio: l'incasso è andato sul conto del cliente.<br><br>Se era contabilizzata su un altro conto, chiudilo con un movimento di Prima Nota.* — *Le ricevute … non si sono potute leggere nell'archivio del loro esercizio: l'incasso è andato sul conto del cliente.<br><br>Se erano contabilizzate su un altro conto, chiudilo con un movimento di Prima Nota.* | Dopo la registrazione della distinta, o l'incasso di un assegno: l'archivio dell'anno della ricevuta non c'è più, non si apre o non contiene il documento. La registrazione è stata fatta lo stesso. | Se la ricevuta era sui crediti da ricevute, sposta l'importo dal cliente a quel conto con una [registrazione di prima nota](../contabilita/registrazione-prima-nota.md). |
+| *Le ricevute di questa distinta sono su troppi conti di credito diversi: in un movimento di Prima Nota ce ne stanno …. Dividile in più distinte.* | Le ricevute scelte sono contabilizzate su troppi conti diversi. La distinta non è stata registrata. | Fai più distinte, con meno ricevute ciascuna. |
 | *Impossibile aprire il file json* — *Impossibile caricare il vettore json* | L'acquisizione incassi non riesce a leggere il file. | Fattelo rimandare dall'agente. |
 
 ## Note
@@ -171,6 +173,14 @@ Facile lo dice con un messaggio.
     una descrizione che riporta il numero della distinta — *DIST.INC. 123* o
     *DIST.PAG. 123*. Il conto del cliente o del fornitore viene sostituito al
     posto del conto generico della causale.
+
+    Le **ricevute fiscali** fanno eccezione. Se la causale con cui si
+    contabilizzano mette il credito su un conto suo, di solito i *crediti da
+    ricevute fiscali*, la distinta chiude quel conto e non quello del cliente.
+    Con fatture e ricevute insieme la registrazione è una sola: per una fattura
+    da 103,00 e una ricevuta da 297,00 incassate in contanti, 400,00 in dare
+    alla cassa, 103,00 in avere al cliente e 297,00 in avere ai crediti da
+    ricevute. Vale anche per la ricevuta di un anno precedente.
 
     Le scadenze chiuse prendono il segno di **pagate** con la data della
     distinta e quello di **contabilizzate**.

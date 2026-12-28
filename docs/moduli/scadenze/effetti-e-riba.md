@@ -122,6 +122,7 @@ data documento — e i pulsanti **F2 - OK** ed **Esci**.
 | *(nessun messaggio, solo un segnale acustico)* | Un campo non è valido, o la **Causale Contabile** non va bene. | Guarda dove si è posizionato il cursore. |
 | *Il file del Flusso  "RIBA.TXT" è stato generato nella cartella OUT sotto la cartella di installazione del programma.* | Il flusso è stato scritto. | Prendi il file e mandalo alla banca. |
 | *Vuoi marcare come incassate le scadenze contabilizzate ?* | **Contabilizza Effetti**, prima di partire. | **Sì** segna anche l'incasso, **No** scrive solo la registrazione e lascia le scadenze aperte. |
+| *La ricevuta … del … non si è potuta leggere nell'archivio del suo esercizio: l'incasso è andato sul conto del cliente.<br><br>Se era contabilizzata su un altro conto, chiudilo con un movimento di Prima Nota.* — *Le ricevute … non si sono potute leggere nell'archivio del loro esercizio: l'incasso è andato sul conto del cliente.<br><br>Se erano contabilizzate su un altro conto, chiudilo con un movimento di Prima Nota.* | Alla fine di **Contabilizza Effetti**: l'archivio dell'anno della ricevuta non c'è più, non si apre o non contiene il documento. La registrazione è stata fatta lo stesso. | Se la ricevuta era sui crediti da ricevute, sposta l'importo dal cliente a quel conto con una [registrazione di prima nota](../contabilita/registrazione-prima-nota.md). |
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
@@ -178,6 +179,10 @@ data documento — e i pulsanti **F2 - OK** ed **Esci**.
     il conto del cliente dell'effetto; gli altri restano come stanno sulla
     causale. È così che l'effetto esce dal conto del cliente e entra sul conto
     degli effetti attivi, o su quello che la causale prevede.
+
+    Per l'effetto di una **ricevuta fiscale** contabilizzata su un conto di
+    credito suo, al posto del cliente va quel conto, come nelle
+    [distinte](distinte-incasso-pagamento.md).
 
     La data delle registrazioni si sceglie: quella indicata a mano, quella di
     emissione del documento o quella di scadenza dell'effetto.
