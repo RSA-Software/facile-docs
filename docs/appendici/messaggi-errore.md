@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-29 — **1606 messaggi**.
+Aggiornato al 2026-12-29 — **1607 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -794,6 +794,7 @@ Aggiornato al 2026-12-29 — **1606 messaggi**.
 | *Impossibile collegarsi al Server !<br><br>Nome Utente non Valido.* | [Avvio e file di configurazione di FacileTS](../moduli/facilets/avvio.md) | FairCom c-tree: l'utente non esiste sul server. | Correggi l'utente nella finestra di accesso o in `usr`. |
 | *Impossibile collegarsi al Server !<br><br>Nome Utente o Password non Validi.* | [Pagina iniziale di FacileTS](../moduli/facilets/pagina-iniziale.md) | **Cambia operatore** su FairCom c-tree: nome o password del nuovo operatore non sono giusti. La password distingue le maiuscole dalle minuscole. | Riprova con i dati giusti, o annulla per restare con l'utente di prima. |
 | *Impossibile collegarsi al Server !<br><br>Password non Valida.* | [Avvio e file di configurazione di FacileTS](../moduli/facilets/avvio.md) | FairCom c-tree: la password non è quella dell'utente. La password distingue le maiuscole dalle minuscole. | Correggi la password nella finestra di accesso o in `pwd`. |
+| *Impossibile collegarsi al Server !<br><br>Password non Valida.<br><br>Se la password è stata cambiata da Facile Next, il server ha ancora quella precedente:<br>un amministratore deve aprire l'utente da Archivi > Utenti > Modifica e salvarlo.* | [Primo accesso](../introduzione/primo-accesso.md) | Archivi FairCom c-tree: il server non accetta la password. O è scritta male, o è stata cambiata da Facile Next: il cambio dal web non arriva al server FairCom, e l'utente entra dal web ma non da Facile. | Controlla la password, maiuscole e minuscole comprese. Se è quella che usi in Facile Next, chiedi a un amministratore di aprire il tuo utente dalla scheda [Utenti](../moduli/anagrafiche/utenti.md) e di salvarlo, anche senza cambiare nulla: da quel momento vale la stessa password. |
 | *Impossibile collegarsi al Server !<br><br>Versione server non supportata.* | [Avvio e file di configurazione di FacileTS](../moduli/facilets/avvio.md) | FairCom c-tree: il server è di una versione che FacileTS non sa usare. | Rivolgiti all'assistenza. |
 | *Impossibile comunicare con la bilancia!* | [Pesatura](../moduli/facilets/pesatura.md) | La bilancia non risponde o risponde con dati che FacileTS non riconosce. | Controlla cavo, accensione e `com_port` e `marchio` nel [file di configurazione](../moduli/facilets/avvio.md#il-file-di-configurazione). |
 | *Impossibile Continuare ! Il movimento contiene articoli fiscali.* | [Movimenti di magazzino](../moduli/magazzino/movimenti-magazzino.md) | Si sta salvando o cancellando un movimento che tocca articoli soggetti a registro fiscale. | Quei movimenti non si toccano da qui: si correggono dalla gestione dei registri fiscali. |

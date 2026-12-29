@@ -508,6 +508,12 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Password cambiata da Facile Next](../introduzione/primo-accesso.md#controlli-e-messaggi).**
+Con gli archivi FairCom c-tree, chi cambia la password da Facile Next può non
+riuscire più a entrare in Facile, perché il server conserva quella precedente.
+Ora il messaggio *Password non Valida.* lo spiega e dice come rimediare: basta
+che un amministratore apra l'utente e lo salvi.
+
 **[Documenti con totale negativo in prima nota](../moduli/contabilita/causali-contabili.md).**
 Una ricevuta o una fattura con il totale sotto zero veniva contabilizzata come
 se fosse positiva: il credito aumentava invece di diminuire. Ora gli importi con
