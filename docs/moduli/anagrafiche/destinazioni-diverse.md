@@ -104,7 +104,7 @@ correggere, cancellare e stampare le destinazioni.
 | **Listino Trasfert** | | Listino applicato ai trasferimenti verso questa destinazione. Solo per le destinazioni. | Numero di listino |
 | **Escludi dal Fatturato** | | Esclude la destinazione dalle [stampe clienti](stampe-clienti.md) che filtrano su questo segno. Solo per le destinazioni. | Sì / No |
 | **Cod. Univoco Ufficio** | | Il codice IPA dell'ufficio, per le destinazioni della Pubblica Amministrazione. | Fino a 6 caratteri |
-| **Causale Magaz. DDT** | | La [causale di magazzino](../magazzino/causali-magazzino.md) dei documenti di trasporto verso questa destinazione: scegliendo la destinazione su un DDT, il documento prende questa causale al posto di quella del cliente. Serve, per esempio, a trasformare da solo in un [trasferimento fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md) il DDT verso il «Mercato» della stessa società. Vuota, vale la causale del cliente. Solo per le destinazioni dei **clienti**. Si sceglie con ++f10++; un codice che non esiste si azzera uscendo dal campo. La stessa causale si imposta anche nelle destinazioni di FacileNext e vale per i DDT creati da FacileNext e dai palmari. | Codice di una causale di magazzino, accanto la descrizione |
+| **Causale Magaz. DDT** | | La [causale di magazzino](../magazzino/causali-magazzino.md) dei documenti di trasporto verso questa destinazione: scegliendo la destinazione su un DDT, il documento prende questa causale al posto di quella del cliente. Serve, per esempio, a trasformare da solo in un [trasferimento fra depositi](../versioni/ortofrutta/trasferimenti-fra-depositi.md) il DDT verso il «Mercato» della stessa società. Vuota, vale la causale del cliente. Solo per le destinazioni dei **clienti**. Si sceglie con ++f10++, la barra spaziatrice o il doppio clic sul campo; un codice che non esiste si azzera uscendo dal campo. La stessa causale si imposta anche nelle destinazioni di FacileNext e vale per i DDT creati da FacileNext e dai palmari. | Codice di una causale di magazzino, accanto la descrizione |
 | **Tipo Destinatario**, **Cod. Ministeriale** | | Come la destinazione è identificata nelle comunicazioni al Ministero della Salute quando riceve medicinali: il tipo di destinatario e il suo codice ministeriale, come per il [cliente](anagrafica-clienti.md). Solo per le destinazioni dei clienti e dei fornitori, e solo con la [gestione farmaceutica](ditte.md#attivare-la-gestione-farmaceutica) attiva. | Gli stessi tipi del cliente, da F - FARMACIA a Z - ALTRO; codice fino a 11 caratteri |
 
 Solo per il **titolare**, nelle due righe in basso:
@@ -121,7 +121,7 @@ Solo per il **titolare**, nelle due righe in basso:
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra la destinazione. In inserimento la maschera si svuota per la successiva; in modifica resta sulla stessa. |
-| Elenco causali | ++f10++ | Su **Causale Magaz. DDT**, apre l'elenco delle causali di magazzino. |
+| Elenco causali | ++f10++, ++space++ o doppio clic | Su **Causale Magaz. DDT**, apre l'elenco delle causali di magazzino. |
 | Calcolatrice | ++f12++ | Apre la calcolatrice. |
 | Uscita | ++esc++ | Chiude la maschera senza salvare. |
 
@@ -152,7 +152,8 @@ Nell'elenco delle destinazioni:
 
 1. Apri il cliente, passa alla scheda *Destinazioni Diverse* e apri la
    destinazione con **Modifica**.
-2. Porta il cursore su **Causale Magaz. DDT** e premi ++f10++.
+2. Fai doppio clic su **Causale Magaz. DDT**, oppure portaci il cursore e premi
+   ++f10++ o la barra spaziatrice.
 3. Scegli la causale dall'elenco: accanto al codice compare la descrizione.
 4. Premi **F2 - Salva**. Da ora i DDT nuovi verso questa destinazione
    prendono questa causale.

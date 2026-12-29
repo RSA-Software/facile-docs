@@ -259,7 +259,7 @@ e **Valorizza** del carico merci conta le vendite di tutti i depositi.
 
 **[La causale di magazzino sulle destinazioni](../moduli/anagrafiche/destinazioni-diverse.md#dare-a-una-destinazione-la-sua-causale-di-magazzino).**
 Le destinazioni dei clienti hanno il campo **Causale Magaz. DDT**, con la
-ricerca su ++f10++. Sui DDT la causale di magazzino è quella della
+ricerca su ++f10++, barra spaziatrice e doppio clic. Sui DDT la causale di magazzino è quella della
 destinazione, se ne ha una, poi quella del cliente, poi quella delle vendite
 della ditta; cambiando la destinazione sul documento la causale si aggiorna.
 Vale nei documenti di vendita e nei DDT della vendita al banco. Una causale
