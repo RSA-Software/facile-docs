@@ -59,8 +59,26 @@ grossista.
 Su una riga, ++enter++ o un doppio clic aprono il **dettaglio**: le singole
 vendite che compongono quel totale, con documento e cliente. Il dettaglio
 segue la scelta di **Deposito**: con `TUTTI` mostra i movimenti di tutti i
-depositi, trasferimenti compresi; con un deposito, solo i movimenti di quel
-deposito.
+depositi, e la colonna **Deposito** dice dove è stata fatta ogni vendita; con
+un deposito, solo i movimenti di quel deposito.
+
+Nel dettaglio i trasferimenti si riconoscono dalla riga azzurra, senza prezzi
+né importi:
+
+| Deposito scelto | Tipo Doc. | Cliente/Fornitore |
+|---|---|---|
+| `TUTTI` | `TRASFERIMENTO`, una riga sola per ogni trasferimento | da quale deposito a quale deposito |
+| quello di partenza | `TRASF. USCITA` | il deposito dove è andata la merce |
+| quello di arrivo | `TRASF. ENTRATA` | il deposito da cui è arrivata |
+
+Gli altri movimenti interni, per esempio quelli di conto lavorazione, sono
+anch'essi azzurri e portano `INT. USCITA` o `INT. ENTRATA`. Se un trasferimento
+compare così, manca l'altra metà: il movimento nell'altro deposito non c'è o ha
+quantità diverse.
+
+In fondo ci sono i totali delle righe elencate: **VENDUTO**, meno i resi, e a
+parte **TRASFERITI**, che con un deposito scelto sono gli entrati meno gli
+usciti.
 
 ### La partita su più depositi
 
@@ -93,7 +111,8 @@ documento viene annullato e riemesso: l'emissione prende il prezzo del
 fornitore dalla riga. Se la riga del documento non si trova, Facile non
 cambia niente e avvisa *Non è stata trovata la riga del documento da cui nasce
 il movimento: il prezzo non è stato variato.*; se la scrittura non riesce, la
-finestra resta aperta con il prezzo di prima.
+finestra resta aperta con il prezzo di prima. Sulle righe azzurre dei
+trasferimenti e degli altri movimenti interni il prezzo non si varia.
 
 ### I comandi
 
@@ -229,6 +248,7 @@ e ricrea le partite, ciascuna con il ricordo di quella da cui viene.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Il movimento è un trasferimento, non una vendita: non c'è un prezzo del fornitore da variare.* | **F2 - Varia** su una riga azzurra del dettaglio, cioè un trasferimento fra depositi o un altro movimento interno. | Scegli la riga di una vendita. |
 | *Non è stata trovata la riga del documento da cui nasce il movimento: il prezzo non è stato variato.* | Con **F2 - Varia** del dettaglio, la riga del documento di vendita collegata alla vendita non c'è più o è cambiata. | Controlla il documento di vendita; il prezzo non è stato toccato. |
 
 

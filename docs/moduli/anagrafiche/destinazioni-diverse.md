@@ -67,7 +67,7 @@ I campi cambiano con il caso:
 
 - per le **destinazioni** si vedono tutti i campi dell'indirizzo, i dati fiscali,
   **Listino Trasfert** ed **Escludi dal Fatturato**; per quelle dei **clienti**
-  in basso c'è anche **Causale Magaz. DDT**;
+  sotto il listino c'è anche **Causale Magaz. DDT**;
 - per i **luoghi di carico** spariscono **Cod. Fiscale / P.IVA**, **Listino
   Trasfert** ed **Escludi dal Fatturato**;
 - per il **titolare**, i **collaboratori** e i **delegati** spariscono

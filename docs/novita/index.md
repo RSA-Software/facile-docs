@@ -248,8 +248,10 @@ accetta la partita arrivata con il trasferimento), e la
 [Scheda Riepilogo Partita](../moduli/versioni/ortofrutta/partite.md#la-partita-su-piu-depositi)
 ha la tendina **Deposito**: con `TUTTI` la partita intera, con un deposito
 solo quella parte, con la colonna **Trasferiti**. Il dettaglio della partita
-segue la tendina, e i totali della partita contano le vendite di tutti i
-depositi. La [Chiusura Vendita](../moduli/versioni/ortofrutta/chiusura-vendita.md#le-partite-su-piu-depositi)
+segue la tendina e mostra ogni trasferimento su una riga azzurra, senza prezzi,
+con il deposito di partenza e quello di arrivo; con `TUTTI` ha la colonna
+**Deposito**, e in fondo i totali **VENDUTO** e **TRASFERITI**. I totali della
+partita contano le vendite di tutti i depositi. La [Chiusura Vendita](../moduli/versioni/ortofrutta/chiusura-vendita.md#le-partite-su-piu-depositi)
 conta le vendite di tutti i depositi, chiude la partita quando è finita
 ovunque e alla fine elenca le partite chiuse con un deposito in negativo. Nella
 scheda **Partite** dell'articolo una partita trasferita compare una volta sola,

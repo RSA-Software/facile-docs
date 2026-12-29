@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-28 — **1605 messaggi**.
+Aggiornato al 2026-12-29 — **1606 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -635,6 +635,7 @@ Aggiornato al 2026-12-28 — **1605 messaggi**.
 | *Il fornitore del carico non coincide con l' intestatario dell' Autofattura !* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | L'autofattura è intestata a un soggetto diverso dal fornitore del carico. | Si corregge l'intestatario. |
 | *Il Lotto imputato non esiste : vuoi crearlo?* / *Lotto Inesistente!* — *Vuoi Crearlo ?* | [Produzione](../moduli/magazzino/produzione.md) | Chiudendo la produzione o salvando il carico è stato scritto un lotto nuovo. | **Sì** lo crea al volo. |
 | *Il lotto selezionato è stato chiuso e non può essere utilizzato!* | [Produzione](../moduli/magazzino/produzione.md) | Il lotto indicato è chiuso alla data del movimento: la sua **Fine Vendita** è in quel giorno o prima. | Scegline un altro, oppure, se è stato chiuso per sbaglio, riaprilo da [Chiusura Lotti](../moduli/anagrafiche/chiusura-lotti.md) o togli la **Fine Vendita** dalla scheda del lotto. |
+| *Il movimento è un trasferimento, non una vendita: non c'è un prezzo del fornitore da variare.* | [Partite](../moduli/versioni/ortofrutta/partite.md) | **F2 - Varia** su una riga azzurra del dettaglio, cioè un trasferimento fra depositi o un altro movimento interno. | Scegli la riga di una vendita. |
 | *Il numero delle cifre non può essere pari a 0!* | [Ditte](../moduli/anagrafiche/ditte.md) | Nel formato seriale da contatore manca il numero di cifre. | Compila **Cifre**. |
 | *Il numero deve avere 2 decimali.<br>Non ci devono essere separatori di migliaia e il separatore decimale deve essere il . (punto)!* / *Il numero deve avere al massimo 2 decimali.<br>…* | [Documento di vendita](../moduli/vendite/documento-di-vendita.md) | **Rif. Numero** non è scritto come lo vuole la fattura elettronica. | Scrivilo con il punto e al massimo due decimali, per esempio `1250.50`. |
 | *Il numero deve avere da 8 a 15 cifre, senza lettere.* | [Impostazioni WhatsApp](../moduli/utility/impostazioni-whatsapp.md) | Il numero di prova ha troppe o poche cifre, o lettere. | Correggilo; spazi e trattini si possono lasciare. |
