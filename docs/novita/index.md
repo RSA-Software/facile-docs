@@ -517,6 +517,35 @@ Dopo aver aperto un articolo dalla griglia, la sua riga spariva dall'elenco. Ora
 resta al suo posto e si aggiorna con le modifiche fatte.
 
 **[Acquisizione Variazioni GDA Retail](../moduli/trasferimenti/ricezione-dati.md).**
+**[Movimenti di Magazzino](../moduli/magazzino/movimenti-magazzino.md).** Digitando
+il codice dell'articolo, i campi *Listino 2* e *Listino 3* mostravano il prezzo
+del listino 1, che veniva anche proposto come prezzo ai clienti con quei
+listini. Ora ogni listino mostra e propone il suo prezzo.
+
+**Bordo dei campi.** Con lo schermo ingrandito alcuni campi, come il codice e la
+descrizione dell'articolo nei movimenti, avevano un bordo diverso dagli altri.
+
+**[Movimenti di Magazzino](../moduli/magazzino/movimenti-magazzino.md).** Con
+*Prec.* e *Succ.* si scorre l'elenco più velocemente, soprattutto per agente,
+numero documento, numero fattura, causale, cliente e fornitore. Su PostgreSQL,
+nell'ordine per agente, si saltavano i movimenti senza agente: ora ci sono tutti.
+
+**[Articoli](../moduli/anagrafiche/anagrafica-articoli.md).** Su PostgreSQL *Prec.* e *Succ.* saltavano gli articoli senza
+valore quando si scorreva per stagione, marchio, fornitore o categoria. Ora si
+vedono tutti.
+
+**[Vendita al banco](../moduli/vendite/vendita-al-banco.md).** Nell'elenco dei
+premi le frecce su e giù scorrono correttamente gli articoli.
+
+**[Documento di vendita](../moduli/vendite/documento-di-vendita.md).** I documenti
+si aprono in modifica anche quando il registro predefinito dell'utente non ne ha
+ancora nessuno.
+
+**[Impostazione Dati Web](../moduli/anagrafiche/impostazione-dati-web.md).** Se si
+annulla la scelta del deposito, la maschera non si apre (prima si apriva senza deposito). *Prec.* e *Succ.*
+seguono lo stesso ordine su tutti gli archivi e passano solo sugli articoli che
+l'utente può vedere.
+
 L'acquisizione si fermava sempre con il messaggio *Deposito attivo non impostato
 o non valido !*, anche con il deposito impostato correttamente.
 
