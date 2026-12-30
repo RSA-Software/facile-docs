@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-30 — **1611 messaggi**.
+Aggiornato al 2026-12-30 — **1612 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -930,6 +930,7 @@ Aggiornato al 2026-12-30 — **1611 messaggi**.
 | *Indirizzo pubblico salvato, ma non è stato impostato su tutti i numeri: si riprova alla prossima riaffermazione.* | [Impostazioni WhatsApp](../moduli/utility/impostazioni-whatsapp.md) | Per almeno un numero Meta non ha accettato l'indirizzo. | Come sopra. |
 | *Indirizzo pubblico salvato: si imposta presso Meta quando il collegamento è completo.* | [Impostazioni WhatsApp](../moduli/utility/impostazioni-whatsapp.md) | Hai salvato l'indirizzo senza un collegamento avviato. | Collega WhatsApp. |
 | *\*\*\* INESISTENTE \*\*\** al posto della ragione sociale | [Subappaltatore](../moduli/contabilita/subappaltatore.md) | Il codice fornitore digitato non è in archivio. Il programma emette anche un segnale acustico. | Controlla il codice, oppure apri l'elenco con un doppio clic sul campo e scegli il fornitore. |
+| *Ingredienti troppo lunghi per l'etichetta: inviate solo le prime 9 righe da 50 caratteri.*, seguito dal numero e dall'elenco degli articoli | [Bilance](../moduli/casse-bilance/bilance.md) | Con l'invio alle Zenith: gli ingredienti di quegli articoli non stanno nelle nove righe, e la parte finale non è arrivata alla bilancia. L'elenco mostra al massimo 15 articoli. | Accorcia gli ingredienti in anagrafica, o togli qualche a capo, e rifai l'invio. Controlla soprattutto gli allergeni, se sono in fondo al testo. |
 | *In modalita' RT non e' possibile fare vendite e resi nello stesso scontrino!* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Come sopra, con il registratore telematico. | Come sopra. |
 | *Inserire il codice del cliente !* / *E' necessario selezionare un cliente!* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | L'operazione richiede un cliente intestatario. | Va scelto. |
 | *I numeri si assegnano dopo la configurazione dell'indirizzo del webhook: il collegamento non è a questo punto.* | [Impostazioni WhatsApp](../moduli/utility/impostazioni-whatsapp.md) | Hai premuto **Conferma numeri** prima che il collegamento arrivasse a *Indirizzo impostato presso Meta*. | Aspetta che lo stato avanzi. |

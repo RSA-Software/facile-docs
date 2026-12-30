@@ -520,6 +520,16 @@ deposito proposto in questi casi.
 per una partita trasferita il ricalcolo scrive una rimanenza per ogni deposito
 che ha ancora merce.
 
+**[Bilance Zenith: ingredienti su righe da 50 caratteri](../moduli/casse-bilance/bilance.md#note).**
+Gli ingredienti arrivano alla bilancia divisi in righe di al massimo 50
+caratteri, con l'a capo fra una parola e l'altra e rispettando gli a capo
+scritti in anagrafica. Le righe sono fino a nove, mentre prima il testo si
+fermava a 192 caratteri; se non basta, a fine invio Facile elenca gli articoli
+da accorciare. Per stamparle tutte, le nove righe vanno previste in Zenith
+System e nel formato dell'etichetta: la pagina riporta le posizioni. Il primo
+invio delle variazioni dopo l'aggiornamento rimanda gli articoli con
+ingredienti.
+
 ### Correzioni
 
 **[Copia delle impostazioni in una ditta nuova](../moduli/anagrafiche/ditte.md).**

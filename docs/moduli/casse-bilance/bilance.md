@@ -161,6 +161,7 @@ paga, vedi [Vendita al banco](../vendite/vendita-al-banco.md#passare-in-cassa-lo
 | *Vuoi trasferire gli articoli alle bilance DIBAL ?* | Come sopra, per le Dibal. | **Sì** procede. |
 | *Confermi la cancellazione degli archivi bilance e la ritrasmissione completa ?* | Hai avviato l'invio completo alle Zenith. | **Sì** svuota le bilance e rimanda tutto. |
 | *Nessun articolo variato dall'ultimo invio alle bilance.* | Con **Invio Variazioni Articoli** delle Zenith: nessun articolo è cambiato dall'ultimo invio, e non parte niente. | Niente, le bilance sono già allineate. Se pensi di no, usa **Cancellazione Archivi e Invio Articoli**. |
+| *Ingredienti troppo lunghi per l'etichetta: inviate solo le prime 9 righe da 50 caratteri.*, seguito dal numero e dall'elenco degli articoli | Con l'invio alle Zenith: gli ingredienti di quegli articoli non stanno nelle nove righe, e la parte finale non è arrivata alla bilancia. L'elenco mostra al massimo 15 articoli. | Accorcia gli ingredienti in anagrafica, o togli qualche a capo, e rifai l'invio. Controlla soprattutto gli allergeni, se sono in fondo al testo. |
 | *Deposito Attivo non Impostato!* | Manca il deposito nei parametri della ditta. | Impostalo prima di procedere. |
 | *Impossibile aprire il file C:\\DIBAL\\articoli.txt!* | Facile non riesce a scrivere il file per le bilance Dibal. | Controlla che la cartella `C:\\DIBAL` esista e sia scrivibile, e che nessun altro programma tenga aperto il file. |
 | *Impossibile aprire il file!* | Facile non riesce a leggere o scrivere il file di scambio. | Controlla percorsi e permessi, e che nessun altro programma tenga il file aperto. |
@@ -202,6 +203,30 @@ paga, vedi [Vendita al banco](../vendite/vendita-al-banco.md#passare-in-cassa-lo
     Quanto è stato mandato l'ultima volta si trova in `zenith\zenart_inviato.txt`
     nella cartella del programma, accanto ai comandi di invio. Se lo cancelli,
     il prossimo invio delle variazioni manda tutto, come il primo.
+
+!!! info "Zenith: come arrivano gli ingredienti sull'etichetta"
+
+    Gli ingredienti dell'articolo vanno alla bilancia divisi in **righe di al
+    massimo 50 caratteri**, fino a **nove righe**. Si va a capo fra una parola e
+    l'altra, mai a metà parola.
+
+    - **Gli a capo scritti in anagrafica restano**: servono per far cominciare
+      una riga dove vuoi, per esempio con gli allergeni.
+    - Gli spazi ripetuti e le righe vuote vengono tolti.
+    - Se il testo non sta in nove righe, Facile manda le prime nove e a fine
+      invio elenca gli articoli da accorciare.
+
+    Perché si stampino tutte, le nove righe vanno previste in Zenith System, in
+    **Configurazione ▸ Conf. Programma ▸ Struttura files di I/O**,
+    nell'importazione articoli, e nel formato dell'etichetta. Ogni riga occupa
+    un campo di 64 caratteri; le posizioni sono contate da 0:
+
+    | Riga | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+    |---|---|---|---|---|---|---|---|---|---|
+    | **Offset** | 162 | 226 | 290 | 354 | 418 | 482 | 546 | 610 | 674 |
+
+    Se in Zenith System sono impostate solo le prime tre, sull'etichetta escono
+    solo quelle.
 
 !!! note "Le bilance Helmac non ricevono il venduto"
 
