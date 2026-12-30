@@ -1204,6 +1204,11 @@ password vale dappertutto. Chi ne ha già una accentata continua a entrare in
 Facile come prima; se il programma web la rifiuta, basta riscriverla in
 **Password** e **Conf. Password** e salvare.
 
+**[Ristampa dei documenti](../moduli/vendite/ristampa-documenti.md).** Indicando
+**Da Numero** e **A Numero** veniva ristampato anche il documento successivo:
+chiedendo da 1 a 2 usciva anche il 3. Ora la ristampa si ferma al numero
+indicato in **A Numero**, sia per le fatture sia per gli ordini.
+
 ### Voci tolte
 
 **Intestazione per Fatturazione.** Nella barra delle
