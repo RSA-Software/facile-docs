@@ -277,6 +277,12 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**[Assistenza: un articolo con dati errati non ferma più le procedure](../moduli/utility/assistenza.md#controlli-e-messaggi).**
+Inversione della modalità IVA, gruppi e sottogruppi da tabella, troncamento
+delle descrizioni e azzeramento della commissione proseguono con gli altri
+articoli. Alla fine dicono quanti record non sono stati aggiornati e il motivo
+del primo.
+
 **[Installazione: quasi mai il riavvio del computer](../introduzione/aggiornamenti.md#installare-a-mano).**
 Prima di sostituire i file il programma di installazione dice quali programmi
 vanno chiusi e chi li ha aperti, e riprende da solo appena sono chiusi. Poi
@@ -316,8 +322,8 @@ causali, il piano dei conti e la ditta con **Abilita tabacchi** già acceso.
 Prima su PostgreSQL l'archivio nuovo partiva con le sole tabelle di base
 dello standard.
 
-**Facile Food Hotel su PostgreSQL: l'archivio nuovo parte già pronto.**
-**Solo Food Hotel.** Creando un archivio nuovo su PostgreSQL si trovano già
+**Facile Hospitality su PostgreSQL: l'archivio nuovo parte già pronto.**
+**Solo Hospitality.** Creando un archivio nuovo su PostgreSQL si trovano già
 camere, tipologie, trattamenti, addebiti, stagionalità e un listino di
 esempio, da adattare al proprio albergo.
 
@@ -1165,6 +1171,13 @@ Facile come prima; se il programma web la rifiuta, basta riscriverla in
 **Password** e **Conf. Password** e salvare.
 
 ### Voci tolte
+
+**Memorizza Coordinate.** Nelle impostazioni protette delle
+[ditte](../moduli/anagrafiche/ditte.md) non c'è più questa casella: il servizio
+che calcolava le coordinate dall'indirizzo non esiste più. Il pulsante
+**Mappa** di [clienti](../moduli/anagrafiche/anagrafica-clienti.md) e
+[fornitori](../moduli/anagrafiche/anagrafica-fornitori.md) resta e apre Google
+Maps sull'indirizzo.
 
 **Tastiera virtuale.** In **[Impostazioni postazione](../moduli/utility/impostazioni-postazione.md)**
 non c'è più **Abilita Tastiera Virtuale**: la tastiera a video di Facile non

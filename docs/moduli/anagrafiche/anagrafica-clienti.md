@@ -262,7 +262,7 @@ della riga selezionata.
 | **F6 - Elimina** | ++f6++ | Cancella il cliente, previa conferma. |
 | **Ricarica** | | Rilegge il cliente dall'archivio, abbandonando le modifiche non salvate. |
 | **F7 - Altri** | ++f7++ | Apre il menu con **Note**, **Collaboratori**, **Titolare/Rappr. Legale**, **Autorizzazione Trattamento Dati** e, se il modulo è previsto, **Modulo Fidejussione**. Vi si aggiungono **Delegati** nella versione Fiscali e **Dati Trasmissione Agenzia Dogane** nella versione Energy. Nella versione Studio il menu è diverso: contiene **Altri Dati Cliente** e **Autorizzazione Trattamento Dati**. |
-| **Mappa** | | Calcola la posizione del cliente dall'indirizzo e la mostra sulla mappa. |
+| **Mappa** | | Apre Google Maps nel browser sull'indirizzo del cliente. |
 | **QrCode** | | Acquisisce i dati anagrafici dal QR code dell'Agenzia delle Entrate. |
 
 Valgono inoltre in tutta la maschera:

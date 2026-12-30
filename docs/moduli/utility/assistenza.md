@@ -208,6 +208,15 @@ Il numero è la somma delle righe riscritte in **tutti** gli archivi toccati,
 non degli articoli: su una variazione di deposito o di codice articolo è
 normale che sia molto alto.
 
+Le procedure che ripassano gli articoli uno per uno (inversione della modalità
+IVA, gruppi e sottogruppi da tabella, troncamento delle descrizioni,
+azzeramento della commissione) non si fermano se un articolo non supera i
+controlli: proseguono con gli altri e alla fine lo dicono.
+
+| Messaggio | Causa | Cosa fare |
+|---|---|---|
+| *Record non aggiornati : N<br><br>Primo errore :<br>…* | N record sono rimasti com'erano perché non superano i controlli del salvataggio. Il testo riporta il motivo del primo. | Correggi la causa indicata, poi ripeti la procedura. **Non ripetere l'inversione della modalità IVA**: riconvertirebbe tutto l'archivio nel verso opposto. Ripristina la copia dei dati, correggi e rifalla. |
+
 Le altre risposte della variazione del codice articolo:
 
 | Messaggio | Causa | Cosa fare |

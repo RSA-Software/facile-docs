@@ -206,7 +206,6 @@ un segnale acustico e mette il cursore sul campo da compilare, senza messaggio.
 | *Non hai l' Autorizzazioni sufficienti per completare l' operazione.* | Nella ditta è impostato un intervallo di codici clienti e il **Codice** scritto è fuori da quell'intervallo. | Usa un codice dentro l'intervallo: quello proposto lo è già. |
 | *Il codice della Causale di Magazzino richiesto non è valido o disponibile.* | Al salvataggio, la causale scritta in **Causale Magaz. DDT** non c'è più in archivio: per esempio un altro utente l'ha appena cancellata. | Scegline un'altra con ++f10++, o lascia il campo vuoto, e salva di nuovo. |
 | *La Causale deve essere di Scarico e in Relazione con Clienti.* | In **Causale Magaz. DDT** è stata scritta o scelta una causale che non scarica il magazzino o non è in relazione con i clienti: un DDT non la potrebbe usare. | Il campo si svuota: scegli con ++f10++ una causale di scarico per i clienti, come le causali di trasferimento. |
-| *Vuoi memorizzare le coordinate delle Destinazioni ?* | All'apertura, solo con Facile avviato in modalità di assistenza tecnica e con **Memorizza Coordinate** attivo nella [ditta](ditte.md). | **Sì** calcola le coordinate geografiche di tutte le destinazioni che non le hanno ancora; **No** apre la maschera e basta. È un'operazione per il tecnico. |
 
 ## Note
 
@@ -215,13 +214,6 @@ un segnale acustico e mette il cursore sul campo da compilare, senza messaggio.
     **F6 - Canc** cancella la destinazione della riga attiva senza nessuna
     domanda di conferma, e non si torna indietro. Prima di premerlo, controlla
     che la riga selezionata sia quella giusta.
-
-!!! note "Le coordinate si ricalcolano da sole"
-
-    Con **Memorizza Coordinate** attivo nella ditta, il programma tiene la
-    posizione geografica di ogni destinazione. Cambiando **Indirizzo**,
-    **Città**, **Cap**, **Prov.** o **Naz.** le coordinate vecchie vengono
-    cancellate, e il programma le ricalcola sull'indirizzo nuovo.
 
 Nella versione Energy, in modifica di una destinazione di un cliente, la barra
 ha in più il pulsante **Dati Agenzia Dogane**, che apre i

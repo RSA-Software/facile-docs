@@ -201,7 +201,7 @@ per restringere il periodo.
 | **F6 - Elimina** | ++f6++ | Cancella il fornitore, previa conferma. |
 | **Ricarica** | | Rilegge il fornitore dall'archivio, abbandonando le modifiche non salvate. |
 | **F7 - Altri** | ++f7++ | Apre il menu con **Titolare/Rappr. Legale**, **Autorizzazione Trattamento Dati** e **Contratto**. Nella versione Energy c'è anche **Dati Trasmissione Agenzia Dogane**. |
-| **Mappa** | | Calcola la posizione del fornitore dall'indirizzo e la mostra sulla mappa. |
+| **Mappa** | | Apre Google Maps nel browser sull'indirizzo del fornitore. |
 | **QrCode** | | Acquisisce i dati anagrafici dal QR code dell'Agenzia delle Entrate. |
 
 Valgono inoltre in tutta la maschera:
@@ -367,9 +367,6 @@ nuovo arriva senza contropartita.
     Nei campi **Telefono**, **Cellulare** e **Fax** il programma registra le
     sole cifre: punti, spazi, barre e prefissi scritti con il segno più
     vengono tolti al salvataggio.
-
-    Cambiando **Indirizzo**, **Città**, **Cap**, **Prov.** o **Naz.** la
-    posizione sulla mappa viene azzerata e va ricalcolata con **Mappa**.
 
 !!! note "Nota"
 
