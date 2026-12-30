@@ -517,7 +517,6 @@ la sua sezione già compilata e bloccata, come nelle altre stampe contabili.
 Dopo aver aperto un articolo dalla griglia, la sua riga spariva dall'elenco. Ora
 resta al suo posto e si aggiorna con le modifiche fatte.
 
-**[Acquisizione Variazioni GDA Retail](../moduli/trasferimenti/ricezione-dati.md).**
 **[Movimenti di Magazzino](../moduli/magazzino/movimenti-magazzino.md).** Digitando
 il codice dell'articolo, i campi *Listino 2* e *Listino 3* mostravano il prezzo
 del listino 1, che veniva anche proposto come prezzo ai clienti con quei
@@ -547,6 +546,7 @@ annulla la scelta del deposito, la maschera non si apre (prima si apriva senza d
 seguono lo stesso ordine su tutti gli archivi e passano solo sugli articoli che
 l'utente può vedere.
 
+**[Acquisizione Variazioni GDA Retail](../moduli/trasferimenti/ricezione-dati.md).**
 L'acquisizione si fermava sempre con il messaggio *Deposito attivo non impostato
 o non valido !*, anche con il deposito impostato correttamente.
 
