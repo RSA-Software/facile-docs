@@ -26,8 +26,9 @@ In preparazione.
 Facile scarica da solo le versioni nuove e le propone all'avvio: con un **Sì**
 si chiude, si aggiorna e si riapre, senza bisogno dei diritti di
 amministratore. Il server prende l'ultima versione, con il contratto di
-manutenzione attivo; gli altri computer si allineano a quella del server. Con
-**Menu ▸ ? ▸ Controlla aggiornamenti…** si controlla subito; con **Sospendi
+manutenzione attivo; gli altri computer si allineano a quella del server. Di
+norma una versione nuova viene proposta dopo 15 giorni di prova; con
+**Menu ▸ ? ▸ Controlla aggiornamenti…** si prende subito, e con **Sospendi
 aggiornamenti…** un amministratore li ferma sul server per 1, 3 o 6 mesi. Il
 passaggio alla 2027 B01.00 si fa ancora a mano.
 

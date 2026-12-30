@@ -24,11 +24,17 @@ Il server è il computer su cui, durante l'installazione, è stato scelto
    nuova. Lo fa mentre lavori, senza farti aspettare.
 2. Se c'è, e il **contratto di manutenzione** è attivo, la scarica. Senza
    contratto non scarica niente e non compare nessun messaggio.
-3. La proposta compare a un avvio successivo, **da 0 a 15 giorni** dopo
-   l'uscita: ogni installazione ha il suo giorno, così un eventuale difetto si
-   scopre prima di arrivare a tutti. Le correzioni urgenti non aspettano.
-4. Viene proposta sempre **l'ultima versione** uscita, anche se nel frattempo
-   ne sono state pubblicate più di una.
+3. Di norma una versione nuova resta **in prova per 15 giorni**: in questo
+   periodo Facile non la scarica e non la propone da solo. Poi la proposta
+   compare entro altri 15 giorni, e ogni installazione ha il suo giorno: così un
+   eventuale difetto si scopre prima di arrivare a tutti. Alcune versioni
+   saltano la prova, e le correzioni urgenti non aspettano affatto.
+4. Fra le versioni che hanno finito la prova viene proposta sempre
+   **l'ultima**, anche se nel frattempo ne sono uscite più di una.
+
+Se una novità ti serve prima, usa
+[Controlla aggiornamenti](#controllare-subito): dà subito l'ultima versione
+uscita, anche se è ancora in prova.
 
 Rispondendo **No** continui a lavorare, e la domanda torna all'avvio
 successivo.
@@ -100,7 +106,8 @@ Se hai chiuso tutto, di solito non serve riavviare il computer.
 ## Controllare subito
 
 **Menu ▸ ? ▸ Controlla aggiornamenti…** fa il controllo quando vuoi tu, senza
-aspettare il giorno della proposta. Se la versione nuova non è ancora sul
+aspettare il giorno della proposta né la fine della prova: sul server dà sempre
+l'ultima versione uscita. Se la versione nuova non è ancora sul
 computer comincia a scaricarla: ripeti il comando dopo qualche minuto per
 installarla.
 
