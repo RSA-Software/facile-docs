@@ -66,7 +66,7 @@ In alto la testata del movimento, sotto le righe della merce.
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra il movimento e aggiorna le esistenze. |
-| **F3 - Prec.**, **F4 - Succ.** | ++f3++, ++f4++ | Passano al movimento precedente o successivo. |
+| **F3 - Prec.**, **F4 - Succ.** | ++f3++, ++f4++ | Passano al movimento precedente o successivo. Sul primo e sull'ultimo movimento un segnale acustico avvisa che l'elenco è finito e la scheda resta aperta. |
 | **F5 - Cerca** | ++f5++ | Apre l'elenco dei movimenti. |
 | **F6 - Elimina** | ++f6++ | Cancella il movimento, previa conferma. |
 | **F7 - Stampa** | ++f7++ | Stampa il movimento. |

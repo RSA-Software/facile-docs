@@ -256,8 +256,8 @@ della riga selezionata.
 | Comando | Scorciatoia | Effetto |
 |---|---|---|
 | **F2 - Salva** | ++f2++ | Registra il cliente dopo i controlli. In inserimento, subito dopo il salvataggio la maschera si svuota per il cliente successivo. |
-| **F3 - Prec.** | ++f3++ | Passa al cliente precedente nell'ordinamento in uso. |
-| **F4 - Succ.** | ++f4++ | Passa al cliente successivo. |
+| **F3 - Prec.** | ++f3++ | Passa al cliente precedente nell'ordinamento in uso. Sul primo cliente un segnale acustico avvisa che l'elenco è finito e la scheda resta aperta. |
+| **F4 - Succ.** | ++f4++ | Passa al cliente successivo. Sull'ultimo si comporta come **F3 - Prec.** sul primo. |
 | **F5 - Cerca** | ++f5++ | Apre la finestra **Cerca Clienti**. |
 | **F6 - Elimina** | ++f6++ | Cancella il cliente, previa conferma. |
 | **Ricarica** | | Rilegge il cliente dall'archivio, abbandonando le modifiche non salvate. |

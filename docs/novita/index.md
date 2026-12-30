@@ -569,6 +569,12 @@ descrizione dell'articolo nei movimenti, avevano un bordo diverso dagli altri.
 *Prec.* e *Succ.* si scorre l'elenco più velocemente, soprattutto per agente,
 numero documento, numero fattura, causale, cliente e fornitore. Su PostgreSQL,
 nell'ordine per agente, si saltavano i movimenti senza agente: ora ci sono tutti.
+Arrivati al primo o all'ultimo movimento la maschera non si chiude più: un segnale
+acustico avvisa che l'elenco è finito e la scheda resta sul movimento in vista.
+
+**[Clienti](../moduli/anagrafiche/anagrafica-clienti.md).** Anche qui *Prec.* sul
+primo cliente e *Succ.* sull'ultimo non chiudono più la maschera: un segnale
+acustico avvisa che l'elenco è finito e la scheda resta aperta.
 
 **[Articoli](../moduli/anagrafiche/anagrafica-articoli.md).** Su PostgreSQL *Prec.* e *Succ.* saltavano gli articoli senza
 valore quando si scorreva per stagione, marchio, fornitore o categoria. Ora si
