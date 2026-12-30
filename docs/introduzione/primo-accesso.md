@@ -144,7 +144,11 @@ Entrati, Facile deve sapere **su quale azienda** si lavora.
 
 - Se in archivio c'è **una ditta sola**, la prende e non chiede niente.
 - Se ce n'è **più d'una**, apre l'elenco delle ditte: si sceglie con un doppio
-  clic o con ++enter++.
+  clic, con ++enter++ o con **F2 - OK**. Scrivendo l'inizio della
+  **Descrizione** restano solo le ditte che cominciano così; con il **Codice**
+  ci si sposta sulla ditta. Da qui le ditte non si inseriscono e non si
+  modificano: si fa dal programma aperto, con
+  [Archivi ▸ Ditte](../moduli/anagrafiche/ditte.md).
 
 Fatta la scelta, il nome della ditta e l'anno finiscono **nella barra del
 titolo**, in alto:
@@ -163,6 +167,7 @@ Due risposte possibili al posto dell'elenco:
 | Messaggio | Che cosa vuol dire |
 |---|---|
 | *Una sola ditta e' presente in archivio!* | Non c'è niente fra cui scegliere. |
+| *Per lavorare su un altro archivio chiudi Facile e riaprilo, scegliendo l'archivio nella maschera di accesso.* | Hai scelto **Seleziona Archivio** con PostgreSQL. Non è cambiato niente: chiudi Facile, riaprilo e indica l'altro **Archivio** nella maschera di accesso. |
 | *Cambio ditta non permesso!* | Facile è stato avviato su una ditta fissa (vedi sotto): per cambiarla si chiude e si riapre. |
 
 Ogni ditta ha la sua versione degli archivi: anche nel cambio ditta Facile fa
@@ -280,6 +285,7 @@ degli archivi e del programma in uso.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Nell'archivio non c'è nessuna ditta.<br><br>Controlla il nome dell'archivio nella maschera di accesso o contatta l'assistenza.* | L'archivio indicato esiste ma è vuoto: di solito il nome in **Archivio** è sbagliato. | Riapri Facile e correggi **Archivio**. Se il nome è giusto, chiama l'assistenza. |
 | *Impossibile collegarsi al Server !<br><br>Password non Valida.<br><br>Se la password è stata cambiata da Facile Next, il server ha ancora quella precedente:<br>un amministratore deve aprire l'utente da Archivi > Utenti > Modifica e salvarlo.* | Archivi FairCom c-tree: il server non accetta la password. O è scritta male, o è stata cambiata da Facile Next: il cambio dal web non arriva al server FairCom, e l'utente entra dal web ma non da Facile. | Controlla la password, maiuscole e minuscole comprese. Se è quella che usi in Facile Next, chiedi a un amministratore di aprire il tuo utente dalla scheda [Utenti](../moduli/anagrafiche/utenti.md) e di salvarlo, anche senza cambiare nulla: da quel momento vale la stessa password. |
 | *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B10.00<br>Il software in uso e' la Versione 2026 B09.01<br>E' necessario aggiornare il programma.<br>Vuoi installare l'aggiornamento?* | Gli archivi sono stati aggiornati da una versione più recente, con un anno o un numero dopo la B più alto. | **Sì** scarica e installa la versione del server (vedi [Aggiornamenti](aggiornamenti.md)); sui computer con la vecchia installazione dice di farlo a mano. **No** apre la finestra **Service Password**, con la password dell'assistenza R.S.A.: senza, all'avvio e in **Seleziona Archivio** il programma si chiude, nel cambio ditta o d'anno resti dove eri. |
 | *Attenzione !<br>Gli archivi sono contrassegnati dalla Versione 2026 B09.01<br>Il software in uso e' la Versione 2026 B10.00<br>Prima di Continuare con l'esecuzione assicurarsi che nessun altro utente abbia il software avviato.<br>Collegati in questo momento:<br> - ADMIN su MARIO (376 file aperti)<br>Se continui, le tabelle che hanno aperte verranno bloccate per il tempo dell'aggiornamento: chi sta lavorando può ricevere errori e perdere quello che sta salvando.<br>Vuoi Aggiornare gli Archivi?* | Il programma è più nuovo degli archivi, che non sono SQL. L'elenco dei collegati, con l'avviso che lo segue, compare solo se altri computer stanno usando **questo** archivio: chi lavora su un altro archivio dello stesso server non viene elencato. | Fai chiudere il programma sugli altri computer, poi rispondi **Sì**. Se qualcuno resta collegato l'aggiornamento va avanti lo stesso: vedi [Se altri computer restano collegati](#se-altri-computer-restano-collegati). **No** non tocca niente: all'avvio e in **Seleziona Archivio** chiude il programma, nel cambio ditta o d'anno resti dove eri. |

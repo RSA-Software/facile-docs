@@ -263,6 +263,10 @@ Riapertura Conti** tolgono le scritture e si può rifare.
     La scelta vale **solo per questa postazione** e resta memorizzata: gli altri
     utenti non se ne accorgono e continuano a lavorare dove stavano.
 
+    **Con PostgreSQL** il comando non cambia archivio: compare *Per lavorare su
+    un altro archivio chiudi Facile e riaprilo, scegliendo l'archivio nella
+    maschera di accesso.* e si resta dove si era.
+
 ## Vedi anche
 
 - [Ditte](../anagrafiche/ditte.md)

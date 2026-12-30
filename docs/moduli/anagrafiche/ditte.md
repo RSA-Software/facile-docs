@@ -16,7 +16,7 @@ quella ditta. Da qui si passa anche da un'azienda all'altra.
 
     - **Percorso:** Menu ▸ Archivi ▸ Ditte ▸ Inserimento *(oppure* Modifica *o* Cambio Ditta*)*
     - **Scorciatoia:** ++f2++ salva, ++f3++ precedente, ++f4++ successiva, ++f5++ cerca, ++f6++ elimina
-    - **Permessi richiesti:** l'inserimento chiede una password di amministrazione; la voce di menu si abilita per ogni utente da [Archivi ▸ Utenti](utenti.md). I due comandi **F7** e **F8** compaiono **solo agli amministratori**
+    - **Permessi richiesti:** l'inserimento chiede una password di amministrazione; la voce di menu si abilita per ogni utente da [Archivi ▸ Utenti](utenti.md). Il comando **F7** compare **solo agli amministratori**
 
 ---
 
@@ -490,7 +490,6 @@ Opzionale-1** … **-5**, più **Modulo Preconto** e **% Maggioraz. Servizio**.
 | **F6 - Elimina** | ++f6++ | Cancella la ditta, previa conferma. È riservato all'assistenza: di norma è spento, e lo è sempre sulla ditta in cui si sta lavorando. |
 | **Ricarica** | | Rilegge la ditta dall'archivio, abbandonando le modifiche non salvate. |
 | **F7 - Impo. Prot.** | ++f7++ | Apre le **Impostazioni Protette**. Compare **solo agli amministratori** e chiede una password. |
-| **F8 - Intestaz. Doc.** | ++f8++ | Apre **Intestazione per Fatturazione**. Compare **solo agli amministratori**. |
 | **Consultazione** | ++f11++ | Apre la consultazione. |
 | **Calcolatrice** | ++f12++ | Apre la calcolatrice. |
 
@@ -513,11 +512,6 @@ dopo la password e dopo un avviso esplicito. Contiene i parametri più delicati:
 | **Ultima Fattura su Cassa**, **Ultima Scontrino Emesso** | Gli ultimi numeri emessi. |
 | **Categoria Premi** | La categoria dei premi fidelity. |
 | **Usa Gestione Farmaceutica** | Accende la gestione dei medicinali: il codice Minsan e la tracciabilità sugli [articoli](anagrafica-articoli.md), i codici ministeriali su [clienti](anagrafica-clienti.md), [fornitori](anagrafica-fornitori.md) e [destinazioni](destinazioni-diverse.md), il sito NSIS sui [depositi](../magazzino/depositi.md), il tipo di movimento sulle [causali di magazzino](../magazzino/causali-magazzino.md) e il menu **Vendite ▸ Gestione Farmaceutica**. Spenta, quei campi e quel menu non compaiono da nessuna parte. |
-
-### Intestazione per Fatturazione
-
-Dietro **F8**, dieci righe di testo libero che compongono l'intestazione
-stampata sui documenti, con **F2 - Salva** ed **Esci**.
 
 ## Come si fa
 
@@ -565,12 +559,6 @@ articoli classificati secondo un significato che non c'è più.
    dell'anno in cui si esercita, o dalla data di inizio attività.
 3. Salvando, ricorda che l'opzione vincola per almeno un triennio.
 
-### Cambiare l'intestazione stampata sui documenti
-
-1. Entra come amministratore, apri la ditta e premi **F8 - Intestaz. Doc.**.
-2. Compila le dieci righe.
-3. Premi **F2 - Salva**.
-
 ## Controlli e messaggi
 
 | Messaggio | Causa | Cosa fare |
@@ -611,12 +599,12 @@ articoli classificati secondo un significato che non c'è più.
     significato delle tabelle libere: cambiarli su un archivio già popolato
     genera collisioni di codici difficili da districare.
 
-!!! note "F7 e F8 esistono solo per gli amministratori"
+!!! note "F7 esiste solo per gli amministratori"
 
-    I due comandi compaiono nella barra soltanto per un utente amministratore:
+    Il comando compare nella barra soltanto per un utente amministratore:
     o quello che si chiama `ADMIN`, o uno con il permesso di amministratore
-    spuntato in [Archivi ▸ Utenti](utenti.md). Con un altro utente non sono
-    disabilitati: **non ci sono proprio**. Se un collega dice di vederli e tu
+    spuntato in [Archivi ▸ Utenti](utenti.md). Con un altro utente non è
+    disabilitato: **non c'è proprio**. Se un collega dice di vederlo e tu
     no, è questo il motivo.
 
 !!! note "Il cambio ditta chiude e riapre gli archivi"

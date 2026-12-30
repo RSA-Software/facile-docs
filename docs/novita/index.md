@@ -277,6 +277,11 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**[Scelta della ditta](../introduzione/primo-accesso.md).** All'avvio, in
+**Cambio Ditta** e in **Seleziona Archivio** l'elenco delle ditte serve solo a
+scegliere: si cerca per codice o per inizio della descrizione. Per inserire o
+modificare una ditta si usa [Archivi ▸ Ditte](../moduli/anagrafiche/ditte.md).
+
 **[Assistenza: un articolo con dati errati non ferma più le procedure](../moduli/utility/assistenza.md#controlli-e-messaggi).**
 Inversione della modalità IVA, gruppi e sottogruppi da tabella, troncamento
 delle descrizioni e azzeramento della commissione proseguono con gli altri
@@ -514,6 +519,23 @@ per una partita trasferita il ricalcolo scrive una rimanenza per ogni deposito
 che ha ancora merce.
 
 ### Correzioni
+
+**[Copia delle impostazioni in una ditta nuova](../moduli/anagrafiche/ditte.md).**
+**Solo FairCom c-tree.** Alla fine della copia, o rinunciando, compariva
+*Errore n. 125 - C-Tree Plus gia inizializzato*. Non succede più.
+
+**Operazioni automatiche.** **Solo PostgreSQL.** Con una ditta che non esiste
+Facile si chiudeva con un errore di Windows. Ora scrive il motivo nel registro
+dell'operazione.
+
+**[Seleziona Archivio](../moduli/utility/esercizi-e-chiusure.md).** **Solo
+PostgreSQL.** Il comando chiudeva gli archivi e poi non riusciva a riaprirli.
+Ora dice di chiudere Facile e scegliere l'archivio nella maschera di accesso.
+
+**[Operatore dell'utente](../moduli/anagrafiche/utenti.md).** **Solo
+PostgreSQL.** Aprendo il Pos Touchscreen, l'operatore indicato nella scheda
+dell'utente non veniva riconosciuto. Ora viene preso da solo, come con FairCom
+c-tree.
 
 **[Bilancio di Verifica](../moduli/contabilita/stampe-contabili.md#bilancio-di-verifica).**
 Un utente legato a una sezione poteva stampare il bilancio di tutte. Ora trova
@@ -1171,6 +1193,10 @@ Facile come prima; se il programma web la rifiuta, basta riscriverla in
 **Password** e **Conf. Password** e salvare.
 
 ### Voci tolte
+
+**Intestazione per Fatturazione.** Nella barra delle
+[ditte](../moduli/anagrafiche/ditte.md) non c'è più **F8 - Intestaz. Doc.**: le
+sue dieci righe non venivano stampate su nessun documento di Facile.
 
 **Memorizza Coordinate.** Nelle impostazioni protette delle
 [ditte](../moduli/anagrafiche/ditte.md) non c'è più questa casella: il servizio
