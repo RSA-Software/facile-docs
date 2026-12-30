@@ -508,6 +508,30 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Esportazioni per tracciato](../moduli/trasferimenti/esportazione-documenti.md).**
+Le esportazioni di documenti, sellout, inventari e anagrafiche per centrali e
+fornitori sono state riscritte e i sellout su molti movimenti sono più rapidi.
+Nel farlo sono stati corretti alcuni tracciati:
+
+- **Flormar - Proserpina**: il sellout diceva sempre che non c'erano vendite da
+  esportare, e l'inventario non riportava il codice a barre dell'articolo;
+- **Canon Context**: nell'inventario mancava il marchio dell'articolo;
+- **Mantua**: alcune posizioni che dovevano restare vuote contenevano caratteri
+  casuali;
+- **Kraft**, **Mauri**, **Sicily Food** e **Granarolo**: il file restava
+  occupato finché non si chiudeva Facile;
+- **Excel Italstudio**: l'avviso sui dati fiscali mancanti compare solo quando
+  il cliente non ha né il codice fiscale né la partita IVA.
+
+**[Invio di ordini e incassi al server](../moduli/ordini/scambio-ordini.md).**
+Con gli incassi selezionati, le distinte non venivano lette correttamente. Ora
+vengono mandate con le loro righe.
+
+**[Sottoconto della banca](../moduli/contabilita/banche.md).** La maschera Banche
+mostrava sempre zero nel sottoconto e, registrando una modifica, lo cancellava.
+Ora il sottoconto viene letto e conservato. Conviene controllare le banche
+modificate di recente e reinserire il sottoconto dove manca.
+
 **[Password cambiata da Facile Next](../introduzione/primo-accesso.md#controlli-e-messaggi).**
 Con gli archivi FairCom c-tree, chi cambia la password da Facile Next può non
 riuscire più a entrare in Facile, perché il server conserva quella precedente.

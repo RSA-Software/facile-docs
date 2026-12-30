@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-29 — **1607 messaggi**.
+Aggiornato al 2026-12-29 — **1608 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -494,6 +494,7 @@ Aggiornato al 2026-12-29 — **1607 messaggi**.
 | *Facile è aggiornato alla 2027 B01.01.<br>Il servizio web di Facile invece non è stato aggiornato: lo scaricamento non è riuscito. FacileNext e le app usano ancora la versione di prima: chiamare l'assistenza.* | [Aggiornamenti](../introduzione/aggiornamenti.md) | Il servizio usato da FacileNext e dalle app è rimasto alla versione di prima. | Non usare FacileNext e le app finché l'assistenza non ha installato il pacchetto del servizio web. Rilanciare il programma di installazione di Facile non basta. |
 | *Facile è aggiornato alla 2027 B01.01.<br>Prima di usarlo riavviare il PC: alcuni file si sostituiscono al riavvio.* | [Aggiornamenti](../introduzione/aggiornamenti.md) | Durante l'aggiornamento un altro programma teneva occupati dei file di Facile. | Riavvia il computer appena puoi, poi apri Facile. |
 | *Facile è ancora aperto da: MARIO.<br>Chiuderlo e riprovare.* | [Aggiornamenti](../introduzione/aggiornamenti.md) | Su questo computer il programma è aperto in un'altra finestra o in un'altra sessione. | Fallo chiudere e premi **Riprova**; **Annulla** riapre Facile senza aggiornarlo. Se al posto del nome c'è *le operazioni automatiche*, è in corso uno scambio dati pianificato: aspetta qualche minuto. |
+| *Fatture N - Cliente N - Nome<br><br>Mancano Codice Fiscale e Partita Iva!<br><br>Vuoi interrompere l'elaborazione?* | [Esportazione documenti per tracciato](../moduli/trasferimenti/esportazione-documenti.md) | **Fatture Tracciato EXCEL ITALSTUDIO**: sulla scheda del [cliente](../moduli/anagrafiche/anagrafica-clienti.md) non c'è né il codice fiscale né la partita IVA. Se ce n'è almeno uno, l'avviso non compare. | **Sì** ferma l'esportazione: completa la scheda del cliente e riesporta. **No** prosegue e scrive la fattura senza quei dati. |
 | *File creati nella cartella out:<br><br>…<br>Vuoi aprire la cartella?* | [Dato Vendita Fornitori](../moduli/vendite/dato-vendita-fornitori.md) | I file sono pronti; il messaggio li elenca con il percorso completo. | **Sì** apre la cartella. |
 | *File creato nella cartella out:<br><br>…<br><br>Caricalo sul portale NSIS del Ministero entro 24 ore dalla spedizione, poi riporta l'ID di caricamento nel Registro Trasmissioni MOV.<br><br>Vuoi aprire la cartella?* | [Flusso MOV](../moduli/vendite/flusso-mov.md) | Il file è pronto e i suoi record sono nel registro. | **Sì** apre la cartella. |
 | *File della fattura non trovato in archivio!* | [Fatture elettroniche passive](../moduli/contabilita/fatture-elettroniche-passive.md) | Con **Visualizza**: il file della fattura non è più in archivio. | Ricarica la fattura con **F2 - Carica** o **F3 - Sinc.**. |

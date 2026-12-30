@@ -250,6 +250,7 @@ dato e si riesporta.
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
 | *(nessun messaggio, solo un segnale acustico)* | Manca una delle date o un campo obbligatorio del tracciato. | Compila il campo su cui si è posizionato il cursore. |
+| *Fatture N - Cliente N - Nome<br><br>Mancano Codice Fiscale e Partita Iva!<br><br>Vuoi interrompere l'elaborazione?* | **Fatture Tracciato EXCEL ITALSTUDIO**: sulla scheda del [cliente](../anagrafiche/anagrafica-clienti.md) non c'è né il codice fiscale né la partita IVA. Se ce n'è almeno uno, l'avviso non compare. | **Sì** ferma l'esportazione: completa la scheda del cliente e riesporta. **No** prosegue e scrive la fattura senza quei dati. |
 
 Il tracciato della **Centrale del Latte di Salerno** ha messaggi suoi, elencati
 nella [sua pagina](esportazione-ddt-centrale-latte-salerno.md#controlli-e-messaggi).
