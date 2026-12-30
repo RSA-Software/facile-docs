@@ -508,6 +508,18 @@ che ha ancora merce.
 
 ### Correzioni
 
+**[Bilancio di Verifica](../moduli/contabilita/stampe-contabili.md#bilancio-di-verifica).**
+Un utente legato a una sezione poteva stampare il bilancio di tutte. Ora trova
+la sua sezione già compilata e bloccata, come nelle altre stampe contabili.
+
+**[Assortimento Depositi](../moduli/anagrafiche/scorte-e-assortimento.md#assortimento-depositi).**
+Dopo aver aperto un articolo dalla griglia, la sua riga spariva dall'elenco. Ora
+resta al suo posto e si aggiorna con le modifiche fatte.
+
+**[Acquisizione Variazioni GDA Retail](../moduli/trasferimenti/ricezione-dati.md).**
+L'acquisizione si fermava sempre con il messaggio *Deposito attivo non impostato
+o non valido !*, anche con il deposito impostato correttamente.
+
 **[Esportazioni per tracciato](../moduli/trasferimenti/esportazione-documenti.md).**
 Le esportazioni di documenti, sellout, inventari e anagrafiche per centrali e
 fornitori sono state riscritte e i sellout su molti movimenti sono più rapidi.

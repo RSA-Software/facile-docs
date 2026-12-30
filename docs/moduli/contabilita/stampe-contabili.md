@@ -115,7 +115,7 @@ per le stampanti ad aghi dei moduli continui.
 | **Data Stampa Bilancio** | | La data da stampare in testa. | data |
 | **Mastri - Analitica** | | Se raggruppare per mastri o per contabilità analitica. | `MASTRI`, `ANALITICA` |
 | **Dettaglio Clienti/Fornitori** | | Se scendere al singolo cliente o fornitore. | `NO`, `SI` |
-| **Sezione (0 = TUTTE)** | | La [sezione](sezioni.md) contabile. | codice, `0` per tutte |
+| **Sezione (0 = TUTTE)** | | La [sezione](sezioni.md) contabile. Se l'utente ne ha una assegnata, arriva già compilata e bloccata. | codice, `0` per tutte |
 | **Formato Stampa** | | L'impaginazione. | `NORMALE`, `SEZIONI CONTRAPPOSTE` |
 
 ## Pulsanti e comandi
