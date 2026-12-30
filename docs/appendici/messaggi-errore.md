@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2026-12-30 — **1609 messaggi**.
+Aggiornato al 2026-12-30 — **1611 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -437,6 +437,7 @@ Aggiornato al 2026-12-30 — **1609 messaggi**.
 | *Documento non modificabile !* | [Riga ordine](../moduli/facilets/riga-ordine.md) | Hai toccato **F2 - Salva riga**, ma l'ordine nel frattempo non è più salvato né emesso, per esempio perché è stato evaso. La riga non si salva e si torna a Gestione ordini. | Nessuna: l'ordine non si cambia più da qui. |
 | *Driver Cassa non inizializzato !* / *Impossibile inizializzare il driver di comunicazione con la cassa !* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Il collegamento non si apre. | Verificare modello e porta nelle impostazioni della postazione. |
 | *Duplicazione Documento Conclusa regolarmente!* | [Esportazione, duplicazione e ricezione dei documenti](../moduli/vendite/esporta-duplica-documenti.md) | La copia è stata creata. | Nessuna azione. |
+| *Durante l'importazione da c-tree il cambio ditta non è disponibile.<br><br>Per passare a un'altra ditta chiudi il programma e riaprilo.* | [Ditte](../moduli/anagrafiche/ditte.md) | Facile è stato avviato per importare gli archivi da c-tree: in quella sessione si lavora su una ditta sola. | Chiudi Facile e riaprilo, scegliendo l'altra ditta all'avvio. |
 | *Email gia' presente in archivio! Cliente … Vuoi Continuare ?* | [Anagrafica clienti](../moduli/anagrafiche/anagrafica-clienti.md) | L'indirizzo è già di un altro cliente, indicato nel messaggio. | Verifica di non stare duplicando un cliente già presente. |
 | *Emissione Fattura da Pro Forma Conclusa regolarmente!* | [Esportazione, duplicazione e ricezione dei documenti](../moduli/vendite/esporta-duplica-documenti.md) | La fattura è stata generata dalla pro forma. | Nessuna azione. |
 | *E' necessario impostare il tipo di buoni pasto ed il taglio prima di procedere con il pagamento!* | [Vendita al banco e POS](../moduli/vendite/vendita-al-banco.md) | Buoni pasto senza tipo e taglio. | Vanno indicati. |
@@ -840,6 +841,7 @@ Aggiornato al 2026-12-30 — **1609 messaggi**.
 | *Impossibile recuperare la directory di lavoro.* | [Avvio e file di configurazione di FacileTS](../moduli/facilets/avvio.md) | Windows non ha dato a FacileTS la cartella da cui parte. | Controlla il campo *Da* del collegamento. |
 | *Impossibile recuperare la directory di lavoro.* | [E-commerce](../moduli/ecommerce/index.md) | Windows non ha dato al programma la cartella da cui è stato avviato. | Avvia FacileToWeb indicando la cartella di Facile come cartella di lavoro (nell'Utilità di pianificazione, campo **Inizio in**). |
 | *Impossibile riaprire gli archivi con il nuovo utente.<br><br>Resta l' utente precedente.* | [Pagina iniziale di FacileTS](../moduli/facilets/pagina-iniziale.md) | **Cambia operatore**: l'accesso è riuscito, ma gli archivi non si riaprono con il nuovo utente. | Il programma resta con l'utente di prima. Se succede di nuovo, rivolgiti all'assistenza. |
+| *Impossibile riaprire gli archivi dell'esercizio precedente.<br><br>Il programma viene chiuso: riaprilo per continuare.* | [Esercizi, ditte e chiusure contabili](../moduli/utility/esercizi-e-chiusure.md) | In **Scegli Esercizio** l'anno chiesto non esiste, oppure non hai accettato l'aggiornamento dei suoi archivi, e Facile non è riuscito a riaprire l'anno su cui stavi lavorando (archivi in uso o rete non raggiungibile). | Riapri Facile. Se il messaggio ritorna, controlla il collegamento con il server e chiama l'assistenza. |
 | *Impossibile riaprire l'ordine …: la riga non è stata salvata.* | [Inserimento ordini](../moduli/facilets/inserimento-ordini.md) | La riga andava in un ordine emesso, ma l'ordine non si è potuto riaprire, per esempio perché nel frattempo è stato evaso. Si resta al passo 5. | Salva di nuovo: la riga andrà in un altro ordine aperto o in uno nuovo. |
 | *Impossibile salvare il file!* | [Impostazioni della postazione](../moduli/utility/impostazioni-postazione.md) | Lo stesso, per il FacileWebApiService. | Come sopra. |
 | *Impossibile salvare il file* | [Stampe delle scadenze](../moduli/scadenze/stampe-scadenze.md) | Non si riesce a scrivere il CSV. | Verifica che la cartella sia scrivibile e che il file non sia già aperto. |

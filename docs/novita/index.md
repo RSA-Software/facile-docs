@@ -281,6 +281,8 @@ colonne di questi due archivi.
 **Cambio Ditta** e in **Seleziona Archivio** l'elenco delle ditte serve solo a
 scegliere: si cerca per codice o per inizio della descrizione. Per inserire o
 modificare una ditta si usa [Archivi ▸ Ditte](../moduli/anagrafiche/ditte.md).
+In una sessione di importazione da c-tree il Cambio Ditta non è disponibile:
+un'altra ditta si importa riavviando Facile.
 
 **[Assistenza: un articolo con dati errati non ferma più le procedure](../moduli/utility/assistenza.md#controlli-e-messaggi).**
 Inversione della modalità IVA, gruppi e sottogruppi da tabella, troncamento
