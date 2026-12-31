@@ -103,7 +103,9 @@ Non applicabile.
 4. Premi **Visualizza** per leggere la fattura impaginata, oppure
    **F9 - Visualizza PDF** se vuoi il PDF di cortesia del fornitore e
    allegarlo alla registrazione.
-5. Premi **F4 - Contab.** per generare la registrazione.
+5. Premi **F4 - Contab.** per generare la registrazione. Nella prima nota che
+   si apre completa gli importi delle righe manuali, se la causale ne ha, e
+   premi ++f2++.
 6. Se la merce va caricata a magazzino, premi anche **F5 - Magaz.**.
 7. Quando la fattura è lavorata, premi **Archivia**.
 
@@ -269,11 +271,14 @@ fattura ricevuta e porta:
     **data SDI** è quella della consegna. È la seconda che conta per capire
     quando è arrivata, ed è su quella che lavora il filtro del periodo.
 
-!!! info "Contabilizza apre la prima nota, non registra da sé"
+!!! info "Contabilizza registra e apre subito la prima nota"
 
-    **F4 - Contab.** prepara la registrazione e apre la
-    [prima nota](registrazione-prima-nota.md) **già compilata**: la si controlla
-    e si salva. Niente viene scritto senza passare di lì.
+    **F4 - Contab.** prepara la registrazione, la **salva** con le scadenze e
+    gli allegati, poi apre la [prima nota](registrazione-prima-nota.md) **già
+    compilata** per controllarla. Se cambi qualcosa premi ++f2++. Se la chiudi
+    senza salvare, la registrazione **resta** com'era: se non la vuoi, va
+    eliminata con ++f6++. Se è squadrata, prima di chiudere il programma
+    [avvisa e chiede conferma](registrazione-prima-nota.md#controlli-e-messaggi).
 
     Prima di aprirla il programma cerca il **fornitore** — creandolo se non
     c'è — e controlla che ci sia il **PDF**: se manca chiede se acquisirlo
@@ -285,6 +290,15 @@ fattura ricevuta e porta:
     quando non riesce a dedurli.
 
     **F5 - Magaz.** fa la stessa domanda per il carico.
+
+!!! tip "Le righe manuali della causale le completi tu"
+
+    Se la causale ha righe con inserimento **manuale**, la prima nota le mostra
+    in fondo, dopo le righe già calcolate, con il conto, Dare o Avere e
+    l'importo a zero: scrivi l'importo e premi ++f2++. Quelle lasciate a zero
+    non vengono registrate. Compaiono solo la prima volta, subito dopo
+    **F4 - Contab.**: riaprendo la registrazione più tardi vanno aggiunte a
+    mano.
 
 !!! note "Il conto di costo può venire dal fornitore"
 

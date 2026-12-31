@@ -1232,6 +1232,28 @@ password vale dappertutto. Chi ne ha già una accentata continua a entrare in
 Facile come prima; se il programma web la rifiuta, basta riscriverla in
 **Password** e **Conf. Password** e salvare.
 
+**[Fatture elettroniche passive: righe manuali della causale](../moduli/contabilita/fatture-elettroniche-passive.md).**
+Contabilizzando una fattura con **F4 - Contab.**, le righe della causale
+contabile con inserimento manuale non comparivano nella prima nota e andavano
+riscritte. Ora si trovano in fondo, con il conto già indicato e l'importo a
+zero, pronte da completare.
+
+**[Prima nota: avviso se manca il pagamento](../moduli/contabilita/registrazione-prima-nota.md#controlli-e-messaggi).**
+Salvando il movimento di un fornitore senza il codice pagamento il programma
+emetteva solo un suono e portava il cursore sul campo: si poteva uscire
+credendo di aver salvato. Ora un messaggio dice che il movimento **non** è
+stato salvato e che cosa manca.
+
+**[Prima nota: avviso se si esce con il movimento squadrato](../moduli/contabilita/registrazione-prima-nota.md#controlli-e-messaggi).**
+**Contabilizza**, nelle fatture elettroniche, registra il movimento prima di
+aprirlo: uscendo senza salvare poteva restare squadrato in archivio senza che
+nessuno se ne accorgesse. Ora il programma avvisa e chiede conferma.
+
+**[Fatture elettroniche: scheda del fornitore con i colori del tema](../moduli/contabilita/fatture-elettroniche-passive.md).**
+La scheda **Fornitore** delle fatture passive, e quella del cliente nelle
+attive, restavano grigie con qualunque tema. Ora hanno gli stessi colori delle
+altre griglie.
+
 **[Ristampa dei documenti](../moduli/vendite/ristampa-documenti.md).** Indicando
 **Da Numero** e **A Numero** veniva ristampato anche il documento successivo:
 chiedendo da 1 a 2 usciva anche il 3. Ora la ristampa si ferma al numero

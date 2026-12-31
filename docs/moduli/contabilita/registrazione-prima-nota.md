@@ -70,7 +70,7 @@ Nota* — ed è divisa in quattro fasce, dall'alto in basso:
 | **Data** | ● | Data di registrazione. | data |
 | **Numero Documento**, **Data Documento** | | Gli estremi del documento che si sta registrando. | numero e data |
 | **Cliente** | ● | Il nominativo. L'etichetta diventa **Fornitore** o **Conto** secondo la causale. | codice |
-| **Pagamento** | | Il [tipo di pagamento](tipi-di-pagamento.md), da cui nascono le scadenze. | codice |
+| **Pagamento** | | Il [tipo di pagamento](tipi-di-pagamento.md), da cui nascono le scadenze. Per i fornitori è obbligatorio, tranne che sul libro giornale. | codice |
 | **Data Decorrenza Pagamento** | | Da quando decorrono le scadenze. | data |
 | **Data Competenza** | | La data a cui il costo o il ricavo compete, se diversa da quella di registrazione. | data |
 | **Registrazione da Verificare** | | Marca la registrazione come da ricontrollare: si ritrova nella colonna **Verif.** della [gestione prima nota](gestione-prima-nota.md). | attivo/non attivo |
@@ -177,6 +177,8 @@ Sotto compare la ripartizione calcolata, **Anno** per **Importo**.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Attenzione!* / *Manca il codice pagamento: il movimento NON è stato salvato.* / *Indicare il pagamento e premere di nuovo F2 - Salva.* | Il movimento è di un fornitore, su un registro diverso dal libro giornale, e il campo **Pagamento** è vuoto. Capita quando il fornitore non ha un pagamento in anagrafica. | Scegli il [tipo di pagamento](tipi-di-pagamento.md) e premi di nuovo ++f2++. Per non doverlo indicare ogni volta, mettilo nell'[anagrafica del fornitore](../anagrafiche/anagrafica-fornitori.md). |
+| *Attenzione!* / *Il movimento registrato in archivio è squadrato.* / *Le modifiche non confermate con F2 - Salva andranno perse.* / *Vuoi uscire lo stesso?* | La maschera è stata aperta da **Contabilizza** delle fatture elettroniche, che registra il movimento prima di mostrarlo, e si sta uscendo senza aver salvato: in archivio resta un movimento con dare e avere diversi. | **No**, che è già selezionato, torna al movimento: completa gli importi e premi ++f2++. **Sì** esce e lascia il movimento squadrato, da sistemare poi dalla [gestione prima nota](gestione-prima-nota.md). |
 | *Data esterna all' esercizio corrente !* / *Vuoi Continuare ?* | La data di registrazione cade fuori dall'esercizio aperto. | **No** e correggi la data, salvo che tu voglia davvero registrare fuori esercizio. |
 | *Attenzione la data indicata ricade in un esercizio con chiusura effettuata!* / *Vuoi Continuare?* | L'esercizio di quella data è già stato chiuso. | **No**, salvo casi particolari: registrare in un esercizio chiuso ne altera i saldi. |
 | *Il cliente selezionato risulta cessato !* / *Vuoi Continuare ?* | Il cliente è marcato come cessato. | Verifica di aver scelto il nominativo giusto. |
