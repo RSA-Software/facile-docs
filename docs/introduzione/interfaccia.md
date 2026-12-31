@@ -78,8 +78,9 @@ preferiti**; un altro clic la spegne. Il clic sulla stellina non apre la
 maschera. Con **+ Aggiungi**, in alto a destra nella scheda, si apre una copia
 del menu principale: la voce scelta va fra i preferiti, qualunque sia. Le voci
 già fra i preferiti hanno il segno di spunta, e sceglierle di nuovo le toglie.
-Con il tasto destro su un riquadro dei preferiti si sceglie **Sposta a
-sinistra**, **Sposta a destra** o **Togli dai preferiti**.
+Anche i riquadri dei preferiti hanno la stellina, sempre accesa: un clic toglie
+il riquadro dalla lista. Con il tasto destro si sceglie **Sposta a sinistra**,
+**Sposta a destra** o **Togli dai preferiti**.
 
 Un riquadro la cui voce di menu è disabilitata per l'utente compare sbiadito e
 non si apre, come la voce di menu.

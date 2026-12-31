@@ -703,6 +703,12 @@ elementi: ora ci sono tutti. In tutte e tre le maschere sono tornate visibili le
 caselle con cui si collega l'articolo a un elemento o lo si scollega. Nella scheda
 **Tassonomie** la spunta dei rami superiori si aggiorna subito.
 
+**[Pagina iniziale: togliere un preferito](../introduzione/interfaccia.md#la-pagina-iniziale).**
+Se fra **I miei preferiti** c'era una voce presa dal menu con **+ Aggiungi**, il
+tasto destro su un preferito chiudeva il programma, e non si riusciva a toglierlo.
+Ora il menu si apre regolarmente. I preferiti hanno inoltre la stellina: un clic
+li toglie dalla lista.
+
 **[Fatture e altri documenti: doppio clic su Stampa](../moduli/vendite/documento-di-vendita.md).**
 Con due clic ravvicinati su **F7 - Stampa** la stampa partiva due volte e alla
 fine compariva l'errore *DBMS API client not set*. Ora, finché la stampa è in
