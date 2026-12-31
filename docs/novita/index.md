@@ -687,6 +687,13 @@ e copriva l'**Intestatario**. Ora i campi scendono e la maschera si allunga
 quanto serve. Vale anche per le altre maschere di dimensione fissa senza
 griglia, quando i comandi non stanno nello spazio previsto.
 
+**[Anagrafica articoli: barra dei comandi sopra i campi](../moduli/anagrafiche/anagrafica-articoli.md).**
+Sugli schermi con la scala di Windows al 100% la barra dei comandi di
+**Modifica Articoli** andava su due righe e copriva **Deposito** e **Codice**.
+Ora la maschera è più larga e i comandi stanno tutti su una riga; se dovessero
+andare a capo, i campi scendono invece di restare coperti. Le schede **Immagini**
+e **Tassonomie**, che in basso restavano tagliate, ora si vedono per intero.
+
 **[Fatture e altri documenti: doppio clic su Stampa](../moduli/vendite/documento-di-vendita.md).**
 Con due clic ravvicinati su **F7 - Stampa** la stampa partiva due volte e alla
 fine compariva l'errore *DBMS API client not set*. Ora, finché la stampa è in
