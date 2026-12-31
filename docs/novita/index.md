@@ -694,6 +694,15 @@ Ora la maschera è più larga e i comandi stanno tutti su una riga; se dovessero
 andare a capo, i campi scendono invece di restare coperti. Le schede **Immagini**
 e **Tassonomie**, che in basso restavano tagliate, ora si vedono per intero.
 
+**[Tassonomie: l'elenco si apre subito](../moduli/anagrafiche/anagrafica-articoli.md).**
+Con molte tassonomie la scheda **Tassonomie** degli articoli restava ferma per
+diversi secondi prima di mostrare l'elenco. Ora si apre subito, e così
+**Attribuzione tassonomie** e **Impostazione dati Web**. Sugli archivi
+PostgreSQL, inoltre, **Attribuzione tassonomie** mostrava solo una parte degli
+elementi: ora ci sono tutti. In tutte e tre le maschere sono tornate visibili le
+caselle con cui si collega l'articolo a un elemento o lo si scollega. Nella scheda
+**Tassonomie** la spunta dei rami superiori si aggiorna subito.
+
 **[Fatture e altri documenti: doppio clic su Stampa](../moduli/vendite/documento-di-vendita.md).**
 Con due clic ravvicinati su **F7 - Stampa** la stampa partiva due volte e alla
 fine compariva l'errore *DBMS API client not set*. Ora, finché la stampa è in
