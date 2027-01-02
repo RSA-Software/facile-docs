@@ -326,6 +326,11 @@ fattura ricevuta e porta:
     archiviata — **non compare finché non allarghi le date**. È il motivo più
     comune per cui una fattura sembra non essere mai entrata.
 
+    **Quando il periodo lo scegli tu, l'elenco mostra solo quello**, senza
+    aggiungere le ultime arrivate. Se sincronizzi con un periodo scelto, le
+    fatture appena scaricate che ne restano fuori non compaiono: riapri *Filtra*
+    e premi **Togli Filtro**, che riporta l'elenco com'era all'apertura.
+
 !!! info "Il caricamento manuale rende conto di ogni file"
 
     **F2 - Carica** accetta anche più file in una volta, e alla fine dice

@@ -536,6 +536,13 @@ ingredienti.
 
 ### Correzioni
 
+**[Fatture elettroniche: il filtro rispetta il periodo](../moduli/contabilita/fatture-elettroniche-passive.md).**
+Scegliendo un periodo con **Filtra**, nelle fatture elettroniche passive e
+attive, l'elenco aggiungeva comunque quelle scaricate negli ultimi sette giorni.
+Ora mostra solo il periodo scelto. All'apertura non cambia nulla: ultimi
+quindici giorni più le ultime arrivate. Il pulsante nuovo **Togli Filtro**, nella
+stessa finestra, riporta l'elenco com'era all'apertura.
+
 **[Fatture elettroniche dell'anno passato](../moduli/utility/esercizi-e-chiusure.md).** **Solo FairCom c-tree.**
 Creato il nuovo esercizio, tornando sull'anno precedente l'esportazione della
 fattura elettronica si fermava con *Il record richiesto non è presente in
