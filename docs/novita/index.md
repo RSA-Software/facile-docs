@@ -277,6 +277,10 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**Vuoti: la griglia mostra più righe.** **Solo Bevande e Ortofrutta.** La
+maschera dove si scrivono i vuoti consegnati e resi è più alta: si vedono
+circa 20 contenitori invece di 12, senza scorrere.
+
 **[Scelta della ditta](../introduzione/primo-accesso.md).** All'avvio, in
 **Cambio Ditta** e in **Seleziona Archivio** l'elenco delle ditte serve solo a
 scegliere: si cerca per codice o per inizio della descrizione. Per inserire o
@@ -531,6 +535,13 @@ invio delle variazioni dopo l'aggiornamento rimanda gli articoli con
 ingredienti.
 
 ### Correzioni
+
+**[Reso vuoti: la fattura proposta](../moduli/versioni/cauzioni-vuoti.md).** **Solo Bevande e Ortofrutta.** Dopo un
+reso registrato su una fattura vecchia, la maschera **Reso Vuoti** riproponeva
+quella e non l'ultima emessa al cliente. Ora propone sempre la più recente; se
+la elimini o la annulli, propone la precedente. I clienti che hanno già la
+fattura sbagliata tornano a posto con il primo documento nuovo che contiene
+quei vuoti.
 
 **[Ultimo pulsante tagliato nella barra dei documenti](../moduli/vendite/documento-di-vendita.md).**
 Con i lotti attivi e lo schermo al 100%, in modifica di fatture e DDT il

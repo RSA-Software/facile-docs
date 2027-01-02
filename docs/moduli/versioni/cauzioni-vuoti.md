@@ -67,6 +67,11 @@ vuoti, il reso da bolla, l'interrogazione e la stampa della situazione.
     e aggiorna il **saldo del cliente** per quel contenitore — consegnati
     meno resi. Annullando il documento il saldo torna indietro.
 
+    Insieme al saldo resta scritto l'ultimo documento del cliente con quei
+    vuoti: è quello che **Reso Vuoti** propone. Un reso registrato su un
+    documento più vecchio non lo cambia; annullando o eliminando l'ultimo,
+    viene proposto il precedente.
+
 ## Prerequisiti
 
 *Nessuno.*
