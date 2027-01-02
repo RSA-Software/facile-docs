@@ -536,6 +536,19 @@ ingredienti.
 
 ### Correzioni
 
+**[Fatture elettroniche dell'anno passato](../moduli/utility/esercizi-e-chiusure.md).** **Solo FairCom c-tree.**
+Creato il nuovo esercizio, tornando sull'anno precedente l'esportazione della
+fattura elettronica si fermava con *Il record richiesto non è presente in
+archivio.*, e lo stesso poteva succedere con altre operazioni che leggono i dati
+della ditta. Ora Facile se ne accorge quando apri l'anno passato e sistema il
+catalogo da solo.
+
+**[Esportazione dei documenti: il messaggio dice cosa manca](../moduli/vendite/esporta-duplica-documenti.md#controlli-e-messaggi).**
+Se un codice del documento non esiste più in archivio, l'esportazione non dice
+più solo *Il record richiesto non è presente in archivio.*: indica quale codice
+manca, in quale documento e, per le righe, il numero della riga e l'articolo. In fondo
+spiega cosa fare.
+
 **[Reso vuoti: la fattura proposta](../moduli/versioni/cauzioni-vuoti.md).** **Solo Bevande e Ortofrutta.** Dopo un
 reso registrato su una fattura vecchia, la maschera **Reso Vuoti** riproponeva
 quella e non l'ultima emessa al cliente. Ora propone sempre la più recente; se

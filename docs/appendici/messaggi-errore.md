@@ -8,7 +8,7 @@ description: Elenco alfabetico dei messaggi di Facile, con la maschera che li mo
 Tutti i messaggi documentati nelle schede, in un elenco solo. Cerca il
 testo comparso a video con il campo di ricerca in alto.
 
-Aggiornato al 2027-01-02 — **1615 messaggi**.
+Aggiornato al 2027-01-02 — **1616 messaggi**.
 
 !!! note "Come leggere la colonna «Dove»"
 
@@ -816,6 +816,7 @@ Aggiornato al 2027-01-02 — **1615 messaggi**.
 | *Impossibile effettuare la restituzione del denaro inserito!* | [Cassa automatica Virtuo VNE](../moduli/casse-bilance/casse-automatiche/vne.md) | Annullando, la macchina non ha potuto restituire il denaro. | Controlla la macchina e restituisci a mano. |
 | *Impossibile elaborare i documenti!* / *Impossibile elaborare il documento!* | [Ordini in lavorazione e in ricezione](../moduli/ordini/ordini-in-lavorazione-e-ricezione.md) | L'elaborazione non è andata a buon fine. | Riprova; se insiste, segnala all'assistenza. |
 | *Impossibile erogare completamente il resto!* / *Impossibile restituire resto per € …* | [Cassa automatica Virtuo VNE](../moduli/casse-bilance/casse-automatiche/vne.md) | La macchina non aveva i tagli per il resto. | **Il resto va dato a mano.** |
+| *Impossibile esportare il documento … del ….<br><br>Non è presente in archivio ….<br><br>Cosa fare: …* | [Esportazione, duplicazione e ricezione dei documenti](../moduli/vendite/esporta-duplica-documenti.md) | Un codice usato dal documento non esiste più nella sua tabella. Il messaggio dice quale: cliente, destinatario, fornitore, pagamento, banca, codice IVA, unità di misura, vettore, causale di trasporto, aspetto merci o aggancio. Per le righe riporta anche il numero della riga e l'articolo. Lo stesso messaggio esce se non esiste il documento indicato. | Segui l'indicazione in fondo al messaggio. Di solito: reinserisci il codice indicato nella sua tabella, oppure correggilo sul documento, e ripeti l'esportazione. Se manca **la ditta** di un anno passato, esci da Facile, rientra e riapri quell'anno con [Scegli Esercizio](../moduli/utility/esercizi-e-chiusure.md); se il messaggio resta, chiama l'assistenza. |
 | *Impossibile esportare il file!* / *Formato file non corretto.* | [Fatture elettroniche passive](../moduli/contabilita/fatture-elettroniche-passive.md) | L'esportazione non riesce. | Verifica il file di partenza. |
 | *Impossibile estrarre la fattura dal file firmato!* | [Fatture elettroniche passive](../moduli/contabilita/fatture-elettroniche-passive.md) | La fattura firmata `.p7m` non si riesce ad aprire. | Chiedi al fornitore il file XML non firmato, o riscarica la fattura. |
 | *Impossibile estrarre la fattura dal file firmato!* | [Gestione prima nota](../moduli/contabilita/gestione-prima-nota.md) | Aprendo dagli allegati una fattura firmata `.p7m`, la fattura non si riesce a estrarre. | Dopo il messaggio il file si apre con il programma per le firme digitali, se sul computer ce n'è uno. |
