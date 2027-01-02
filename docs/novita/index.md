@@ -552,6 +552,13 @@ ingredienti.
 
 ### Correzioni
 
+**PostgreSQL: il programma non resta più fermo su un record occupato.** Solo con
+archivi **PostgreSQL**. Se un altro posto di lavoro teneva occupato un record, chi
+salvava poteva restare in attesa senza limite, con il programma che sembrava
+bloccato. Ora dopo circa un minuto il salvataggio si ferma con il messaggio *«E'
+stato riscontrato un errore di deadlock!»* e si può ripetere, come già succedeva
+con gli archivi c-tree.
+
 **[Contabilizza in Facile Hotel: proposto tutto l'anno](../moduli/vendite/contabilizzazione-documenti.md).** **Solo Hotel.**
 In **Contabilizza** le due date proponevano entrambe il giorno dell'ultimo
 documento, e confermando restavano fuori quelli precedenti. Ora vanno dal primo
