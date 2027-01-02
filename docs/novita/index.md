@@ -536,6 +536,11 @@ ingredienti.
 
 ### Correzioni
 
+**[Enasarco: il contributo si ferma al massimale](../moduli/anagrafiche/ditte.md).**
+La fattura che superava il massimale Enasarco tratteneva il contributo per
+intero, senza contare quello già maturato nell'anno. Ora trattiene solo quanto
+manca al massimale e non serve più dividerla in due.
+
 **[Fatture elettroniche: il filtro rispetta il periodo](../moduli/contabilita/fatture-elettroniche-passive.md).**
 Scegliendo un periodo con **Filtra**, nelle fatture elettroniche passive e
 attive, l'elenco aggiungeva comunque quelle scaricate negli ultimi sette giorni.

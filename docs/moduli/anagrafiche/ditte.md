@@ -277,7 +277,27 @@ TRASPORTO**. Sotto:
 | **Bollo Prest. > € 77,47**, **Autoriz. Bollo Virtuale** | Il bollo sulle prestazioni e l'autorizzazione al bollo virtuale. |
 | **% Interessi di Mora** | Il tasso usato dalla [stampa degli interessi di mora](../scadenze/stampe-scadenze.md). |
 | **Codice Banca Ditta**, **Codice SIA Banca** | La [banca](../contabilita/banche-ditta.md) di presentazione e il suo codice SIA, usati dal [file di flusso RI.BA.](../scadenze/effetti-e-riba.md) |
-| **Massimale Enasarco**, **% Enasarco**, **Totale Enasarco** | I parametri Enasarco, ripetuti per due scaglioni. |
+| **Massimale Enasarco**, **% Enasarco**, **Totale Enasarco** | Il contributo Enasarco trattenuto sulle fatture, in due riquadri: l'anno in corso e quello precedente. Ogni riquadro ha fino a quattro massimali, ciascuno con la sua percentuale, e il totale maturato. |
+
+!!! note "Come si ferma il contributo Enasarco"
+
+    **Totale Enasarco** è il contributo maturato nell'anno: sale quando emetti
+    una fattura, scende se la annulli. I **massimali sono importi di
+    contributo**, non di provvigioni.
+
+    La fattura che arriva al massimale trattiene **solo quello che manca**: con
+    un massimale di 1.000 euro e 950 già maturati, su una fattura il cui
+    contributo sarebbe 85 se ne trattengono 50. Da quella dopo, zero.
+
+    Una fattura già emessa conserva il contributo di quando l'hai emessa,
+    anche se poi il totale maturato cambia.
+
+    **Nota di credito a massimale già raggiunto:** non storna nessun
+    contributo. Se devi restituirne una parte, correggi a mano **Totale
+    Enasarco**.
+
+    Se cominci a usare Facile ad anno iniziato, scrivi qui il contributo già
+    versato altrove: altrimenti il conto riparte da zero.
 
 ### Scheda Destinazioni
 
