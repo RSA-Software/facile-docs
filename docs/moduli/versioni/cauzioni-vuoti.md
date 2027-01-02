@@ -65,7 +65,13 @@ vuoti, il reso da bolla, l'interrogazione e la stampa della situazione.
     Come per la merce, non al salvataggio ma **all'emissione del
     documento**. In quel momento il programma scrive il movimento dei vuoti
     e aggiorna il **saldo del cliente** per quel contenitore — consegnati
-    meno resi. Annullando il documento il saldo torna indietro.
+    meno resi. Annullando il documento il saldo torna indietro, e dai
+    movimenti dei vuoti spariscono sia le consegne sia i resi. I resi
+    restano scritti sul documento: se lo riemetti, tornano nel saldo. Un
+    documento **duplicato**, invece, nasce senza resi.
+
+    Se emetti un documento che ha già dei resi scritti, il programma te lo
+    dice e ti chiede se conteggiarli: vedi *Controlli e messaggi*.
 
     Insieme al saldo resta scritto l'ultimo documento del cliente con quei
     vuoti: è quello che **Reso Vuoti** propone. Un reso registrato su un
@@ -134,6 +140,7 @@ mostrare alcun messaggio.
 
 | Messaggio | Causa | Cosa fare |
 |---|---|---|
+| *Sul documento risultano già registrati dei resi di vuoti (totale 5).<br><br>Vuoi conteggiarli nel saldo del cliente ?<br><br>Sì : i resi restano sul documento<br>No : il documento viene emesso senza resi* | Stai emettendo, o guardando in anteprima, un documento salvato che ha già dei resi: era stato emesso e poi annullato, oppure è una copia fatta con una versione precedente. Il numero è il totale dei resi scritti sul documento. | **Sì** li riporta nel saldo del cliente. **No** emette il documento senza resi e senza cauzione resa. **Annulla** torna alla maschera dei vuoti senza emettere. |
 | *Confermi la Cancellazione....* | Conferma richiesta da **F6 - Elimina**. | **Sì** elimina. La risposta preimpostata è **No**. |
 | *Non è possibile eliminare il record poiché utilizzato in alcuni record del database.* | La voce è già usata da qualche parte. | Non si cancella finché è in uso. |
 | *In archivio è già presente un record con lo stesso codice.* | Il codice digitato è già di un'altra voce. | Cambia codice. |

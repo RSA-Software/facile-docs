@@ -543,6 +543,15 @@ la elimini o la annulli, propone la precedente. I clienti che hanno già la
 fattura sbagliata tornano a posto con il primo documento nuovo che contiene
 quei vuoti.
 
+**[Vuoti: annullare una fattura con un reso](../moduli/versioni/cauzioni-vuoti.md).** **Solo Bevande e Ortofrutta.**
+Annullando o eliminando una fattura su cui era registrato un reso, il reso
+restava fra i movimenti dei vuoti: quella fattura poteva essere riproposta e,
+riemettendola, i conti dei vuoti potevano non tornare. Ora il movimento si
+toglie per intero. Se riemetti la fattura, il programma avvisa che ha già
+dei resi e chiede se riportarli nel saldo o emetterla senza. Le fatture
+duplicate non si portano più dietro i resi dell'originale, e i loro totali
+sono già quelli giusti.
+
 **[Ultimo pulsante tagliato nella barra dei documenti](../moduli/vendite/documento-di-vendita.md).**
 Con i lotti attivi e lo schermo al 100%, in modifica di fatture e DDT il
 pulsante **Annulla**, l'ultimo della barra, usciva in parte dal bordo della
