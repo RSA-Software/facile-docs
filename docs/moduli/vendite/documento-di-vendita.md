@@ -84,7 +84,7 @@ da riferire insieme al testo di un eventuale messaggio d'errore.
 | **Sezione** | | La [sezione](../contabilita/sezioni.md) contabile. | codice |
 | **Commessa** | | La [commessa](../contabilita/commesse.md) a cui imputare. | codice |
 | **Cen. Costo/Ricavo** | | Il [centro di costo o ricavo](../contabilita/centri-di-costo.md). | codice |
-| **Addebito Bolli** | | Se addebitare il bollo al cliente. | `NO`, `SI` |
+| **Addebito Bolli** | | Se addebitare il bollo al cliente, sommandolo al totale. Con `NO` il bollo resta a tuo carico: quando è dovuto la fattura elettronica lo riporta lo stesso. È dovuto oltre 77,47 euro di importi esenti o non soggetti, comprese le operazioni di natura N2.1 in inversione contabile. | `NO`, `SI` |
 | **Add. Spese** | | Se addebitare le spese al cliente. | `NO`, `SI` |
 | **Ric. Fiscale** | | Se il documento va raggruppato nella fatturazione differita. L'etichetta cambia con il tipo di documento: sui DDT, sulle bolle e sui DDT da terzi diventa **Raggruppa**, sui buoni di consegna **Pagato**, e su ricevute fiscali e autofatture sparisce del tutto. | `NO`, `SI` |
 | **Consegna** | | La data di consegna. Compare **solo sugli ordini**, clienti e fornitori. | data |

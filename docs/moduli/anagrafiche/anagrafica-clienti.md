@@ -160,7 +160,7 @@ Il programma richiede sempre e comunque **Codice** e **Rag. Sociale 1/Cognome**.
 |---|:---:|---|---|
 | Raggruppa DDT in Fatturazione Differita | | Riunisce in una sola fattura i DDT del periodo. | Casella |
 | Escludi Stat. Fatturato - Vendite | | Tiene il cliente fuori dalle statistiche di fatturato. | Casella |
-| Addebita Bolli | | Aggiunge l'imposta di bollo ai documenti. | Casella |
+| Addebita Bolli | | Riaddebita al cliente l'imposta di bollo, sommandola al totale. Se è spenta il bollo resta a tuo carico, ma quando è dovuto la fattura elettronica lo riporta lo stesso. | Casella |
 | Addebita Spese | | Aggiunge le spese ai documenti. | Casella |
 | Escludi da esportazione Cerved PayLine | | Esclude il cliente dall'esportazione verso Cerved PayLine. | Casella |
 | Escludi da Comunicazioni Iva | | Tiene il cliente fuori dall'elenco IVA. | Casella |
