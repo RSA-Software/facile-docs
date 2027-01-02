@@ -164,8 +164,8 @@ viene proposto e l'importo si scrive a mano.
 
     Il programma conosce anche altre imputazioni — saldo delle cauzioni,
     imponibile più IVA indetraibile, commissioni, imponibile e IVA separati
-    fra positivi e negativi, IVA in reverse charge — ma sono codici a due
-    cifre.
+    fra positivi e negativi, IVA in reverse charge, **ritenuta d'acconto**
+    (`19`) — ma sono codici a due cifre.
 
 ## Pulsanti e comandi
 
@@ -268,16 +268,43 @@ fornitori.
 
 !!! tip "Le imputazioni a due cifre si scrivono digitando le due cifre"
 
-    Le imputazioni previste sono **diciotto**, e quelle da `10` in su servono
+    Le imputazioni previste sono **diciannove**, e quelle da `10` in su servono
     ai casi meno comuni: saldo cauzioni, imponibile più IVA indetraibile,
     commissioni, imponibile e IVA in positivo e in negativo, IVA in reverse
-    charge, totale registrazione al netto del reverse charge.
+    charge, totale registrazione al netto del reverse charge, ritenuta
+    d'acconto.
 
     Nella colonna **Imputazione** si scrivono **una cifra dopo l'altra**:
-    digitando `1` e poi `0` la casella passa da `1` a `10`. Oltre `18` — che è
+    digitando `1` e poi `0` la casella passa da `1` a `10`. Oltre `19` — che è
     l'ultima prevista — il conteggio riparte dalla cifra appena premuta, così
     non si resta bloccati su un valore impossibile.
 
+
+### Registrare la ritenuta d'acconto
+
+Per le fatture dei professionisti aggiungi alla causale d'acquisto due righe,
+tutte e due con imputazione `19`:
+
+| Conto | Dare / Avere | Imputazione |
+|---|:---:|:---:|
+| Mastro fornitori | **D** | `19` |
+| Erario c/ritenute da versare | **A** | `19` |
+
+Contabilizzando una
+[fattura elettronica passiva](fatture-elettroniche-passive.md) l'importo arriva
+dalla fattura. Esempio: su 1.000 euro più 220 di IVA, con ritenuta del 20%, il
+fornitore va in avere per 1.220 e in dare per 200; l'Erario in avere per 200.
+
+La **scadenza** del fornitore viene al netto: nell'esempio 1.020 euro, perché i
+200 si versano all'Erario.
+
+Nelle registrazioni fatte a mano l'importo di queste righe lo scrivi tu.
+
+Nella causale delle **note di credito** le due righe vanno rovesciate, come il
+resto: fornitore in **A**, Erario in **D**.
+
+Se hai già una causale con le righe della ritenuta **manuali**, basta cambiarne
+l'imputazione da `1` a `19`.
 
 ## Vedi anche
 

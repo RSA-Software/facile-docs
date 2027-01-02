@@ -58,7 +58,7 @@ dettaglio su cinque schede:
 
 | Scheda | Cosa contiene |
 |---|---|
-| **Fornitore** | I dati del fornitore come stanno nella fattura. |
+| **Fornitore** | I dati del fornitore come stanno nella fattura. Se la fattura ha una ritenuta, in cima c'è il gruppo **Ritenute** con tipo, importo e percentuale. |
 | **Dettaglio Iva** | Il riepilogo per aliquota. |
 | **Dettaglio Linee** | Le righe dei beni e dei servizi. |
 | **Pagamenti** | Le condizioni e le scadenze indicate in fattura. |
@@ -141,6 +141,9 @@ Non applicabile.
 | *Sincronizzazione interrotta: sincronizzati … file su …, i rimanenti saranno scaricati alla prossima sincronizzazione.* | Hai premuto **Interrompi**. | Niente: il lavoro fatto resta e il resto riprende alla prossima sincronizzazione. |
 | *File non scaricati per un errore: …. Restano sull'FTP e saranno riprovati alla prossima sincronizzazione.* | Alcuni file non si sono potuti scaricare. | Niente: saranno riprovati; se il numero non cala, contatta l'assistenza. |
 | *Credito esaurito: le fatture passive non sono state scaricate.* | Il credito sul servizio è finito durante lo scarico. Compare nel riepilogo di fine sincronizzazione. | Acquista il credito tramite l'assistenza e ripeti la sincronizzazione. |
+| *La fattura ha una ritenuta d'acconto di € 200,00, ma la causale contabile 5 non ha righe con imputazione 19 - Ritenuta d'acconto: la ritenuta non verrà registrata.*<br>*Vuoi continuare ?* | La causale scelta non prevede la ritenuta. L'importo e il numero della causale sono quelli della fattura che stai registrando. | Rispondi **No** e aggiungi le due righe alla [causale](causali-contabili.md), oppure **Sì** e registra la ritenuta a mano: in questo caso correggi anche la scadenza, che resta al lordo. |
+| *La fattura ha anche trattenute previdenziali per € 85,00 (per esempio ENASARCO): vanno registrate a mano e tolte dalla scadenza del fornitore.*<br>*Vuoi continuare ?* | Oltre alla ritenuta d'acconto il fornitore ha indicato dei contributi trattenuti. | Aggiungili a mano alla registrazione e correggi l'importo della scadenza. |
+| *Le scadenze indicate nella fattura sono al lordo della ritenuta: controlla gli importi dopo la registrazione.*<br>*Vuoi continuare ?* | Il fornitore ha scritto nei pagamenti il totale della fattura, senza togliere la ritenuta, e le rate sono più di una oppure la causale non registra la ritenuta. Con una rata sola e la ritenuta registrata il programma la porta al netto da sé. | Correggi le scadenze con gli importi da pagare davvero. |
 | *Contropartita abituale del fornitore non applicata: la causale contabile non ha righe sul totale imponibile, oppure le ha su conti diversi.* | Il fornitore ha una contropartita abituale, ma la causale scelta non ha righe di costo, o ne ha più d'una su conti diversi: il programma non sa quale cambiare. | La registrazione usa i conti della causale: correggi a mano la riga di costo, oppure usa una causale con una sola riga sul totale imponibile. |
 | *Accesso all'FTP di Digithera rifiutato: controllare le credenziali.* | Il servizio non ha accettato la password del collegamento. | Controlla il collegamento nella scheda **Fatture Elettroniche** della [ditta](../anagrafiche/ditte.md). |
 | *Identificativo Nazione (ISO alpha-2) non impostato su ditta!* | Manca il codice nazione nei dati della ditta. | Impostalo nella [ditta](../anagrafiche/ditte.md). |
@@ -299,6 +302,16 @@ fattura ricevuta e porta:
     non vengono registrate. Compaiono solo la prima volta, subito dopo
     **F4 - Contab.**: riaprendo la registrazione più tardi vanno aggiunte a
     mano.
+
+!!! tip "La ritenuta d'acconto si registra da sola"
+
+    Se la causale ha le righe con imputazione `19` —
+    [come prepararla](causali-contabili.md#registrare-la-ritenuta-dacconto) —
+    l'importo della ritenuta arriva dalla fattura: il debito verso il fornitore
+    scende e quello verso l'Erario sale. Nella prima nota lo puoi correggere.
+
+    La stessa causale va bene anche per le fatture **senza** ritenuta: le due
+    righe restano a zero e non vengono registrate.
 
 !!! note "Il conto di costo può venire dal fornitore"
 

@@ -22,6 +22,13 @@ In preparazione.
 
 ### Nuove funzioni
 
+**[Ritenuta d'acconto sulle fatture passive](../moduli/contabilita/causali-contabili.md#registrare-la-ritenuta-dacconto).**
+Contabilizzando una fattura elettronica passiva con ritenuta, l'importo va da
+solo in prima nota: basta avere nella causale le righe con la nuova imputazione
+`19`. Se mancano, il programma avvisa prima di registrare. La scadenza del
+fornitore viene al netto della ritenuta, che si vede anche nella scheda
+**Fornitore** delle fatture passive.
+
 **[Aggiornamenti automatici](../introduzione/aggiornamenti.md).**
 Facile scarica da solo le versioni nuove e le propone all'avvio: con un **Sì**
 si chiude, si aggiorna e si riapre, senza bisogno dei diritti di
@@ -535,6 +542,11 @@ invio delle variazioni dopo l'aggiornamento rimanda gli articoli con
 ingredienti.
 
 ### Correzioni
+
+**[Note di debito dei fornitori: scadenze con il segno giusto](../moduli/contabilita/fatture-elettroniche-passive.md).**
+Contabilizzando una nota di debito elettronica (TD05), le scadenze indicate nel
+documento venivano scritte in negativo, come per una nota di credito. Ora sono
+positive, come l'importo da pagare.
 
 **[Enasarco: il contributo si ferma al massimale](../moduli/anagrafiche/ditte.md).**
 La fattura che superava il massimale Enasarco tratteneva il contributo per
