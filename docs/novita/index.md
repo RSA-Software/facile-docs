@@ -532,6 +532,12 @@ ingredienti.
 
 ### Correzioni
 
+**[Ultimo pulsante tagliato nella barra dei documenti](../moduli/vendite/documento-di-vendita.md).**
+Con i lotti attivi e lo schermo al 100%, in modifica di fatture e DDT il
+pulsante **Annulla**, l'ultimo della barra, usciva in parte dal bordo della
+maschera. Ora la maschera si allarga di quel poco che serve. La correzione vale
+per tutte le maschere con la barra dei comandi.
+
 **[Copia delle impostazioni in una ditta nuova](../moduli/anagrafiche/ditte.md).**
 **Solo FairCom c-tree.** Alla fine della copia, o rinunciando, compariva
 *Errore n. 125 - C-Tree Plus gia inizializzato*. Non succede più.
