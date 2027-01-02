@@ -145,6 +145,23 @@ documento di partenza.
 2. Alla domanda sul collegamento rispondi **No**.
 3. Scegli il file `.rsa` o `.zip` che ti è arrivato.
 
+### Quando un documento non entra
+
+Ogni documento entra **tutto o niente**: se una riga non si può salvare, del
+documento non resta traccia in archivio, e gli altri dello stesso file entrano
+lo stesso. Il file che ha avuto errori non va perso: il programma lo sposta
+nella cartella `in\errori`, con la data e l'ora davanti al nome. Se lo avevi
+scelto a mano da un'altra cartella, resta dov'è.
+
+1. Leggi nel riepilogo quale documento non è entrato e perché. Il dettaglio
+   completo è nel file indicato all'ultima riga.
+2. Correggi la causa, per esempio inserendo l'articolo che manca.
+3. Apri **Ricezione ... dal Server FTP**, rispondi **No** e scegli il file da
+   `in\errori`: i documenti già entrati vengono scartati, entra solo quello
+   che mancava.
+4. Quando il file entra senza errori il programma lo cancella. Se invece non ti
+   serve più, toglilo tu da `in\errori`: finché c'è, il riepilogo lo ricorda.
+
 ## Controlli e messaggi
 
 | Messaggio | Causa | Cosa fare |
@@ -161,6 +178,21 @@ documento di partenza.
 | *La stampa della Fattura comporterà una doppia<br>movimentazione degli articoli e un raddoppio delle scadenze.<br><br>Assicurarsi di annullare la Fattura Pro Forma!* | La ditta è impostata perché anche le pro forma movimentino il magazzino. | **Annulla la pro forma** prima di stampare la fattura, altrimenti merce e scadenze risultano il doppio. |
 | *Ordine a Fornitore generato regolarmente!* | L'ordine è stato generato dalla richiesta di offerta. | Nessuna azione. |
 | *Livello Importazioni non Valido!* | Il livello di importazione configurato per la ditta è fuori dai valori previsti. | Chiedi all'assistenza di sistemarlo: senza, la ricezione non parte. |
+| *Ricezione … terminata.<br><br>Ricevuti: …   Scartati: …   Con errori: …* seguito dall'elenco e da *Dettaglio in …* | La ricezione è finita. L'elenco riporta prima gli errori, poi gli avvisi e i documenti scartati, fino a dieci righe; oltre, *... e altri …*. L'ultima riga dice dov'è il file con il dettaglio completo. | Se **Con errori** è zero non c'è altro da fare. Altrimenti segui [Quando un documento non entra](#quando-un-documento-non-entra). |
+| *File da controllare in in\errori: …* | Nella cartella `in\errori` ci sono file non entrati del tutto, di questa ricezione o di una precedente. | Segui [Quando un documento non entra](#quando-un-documento-non-entra). |
+| *…: articolo … non trovato* | Una riga del documento usa un articolo che non c'è in archivio. Il documento non è entrato. | Inserisci l'articolo, poi ripeti la ricezione del file. |
+| *…: l'anno del documento non è quello della ditta aperta (…)* | Il documento è di un altro esercizio e non è entrato. | Apri l'esercizio giusto con [Scegli Esercizio](../utility/esercizi-e-chiusure.md) e ripeti la ricezione del file. |
+| *File …: File di Interscambio non Valido!* | Il file non è stato preparato da Facile, o non contiene documenti. | Controlla di aver preso il file giusto. |
+| *File …: Versione File di Interscambio non Valido!* | Il file viene da una versione di Facile non compatibile. | Allinea le versioni e fai rifare il file. |
+| *File …: File incompleto o danneggiato*, *File …: Formato record sconosciuto: …* oppure *File …: Righe o testate dei documenti fuori posto* | Il file è arrivato a metà o è rovinato. Non ne è entrato niente. | Fattelo rimandare. |
+| *File …: rimasto da una ricezione precedente* | Nella cartella `in` c'era ancora il file di una ricezione interrotta. Prima di scaricare quelli nuovi il programma lo ha spostato in `in\errori`. | Segui [Quando un documento non entra](#quando-un-documento-non-entra): i documenti già entrati vengono scartati. |
+| *Impossibile spostare in in\errori il file …* | Il file è aperto in un altro programma, oppure manca il permesso di scrivere nella cartella. Il giro degli agenti si ferma, per non coprire quel file con il successivo. | Chiudi il programma che usa il file, spostalo a mano in `in\errori` e ripeti la ricezione. |
+| *File …: impossibile estrarre il file zip* | Il file `.zip` è rovinato. | Fattelo rimandare. |
+| *Scrittura non riuscita in …* | Una scheda arrivata insieme ai documenti (cliente, articolo, pagamento e così via) non si è potuta salvare. I documenti che non ne dipendono entrano lo stesso. | Apri il file indicato in *Dettaglio in* per il motivo, sistema la scheda a mano e ripeti la ricezione del file. |
+| *…: il documento resta salvato, la ditta blocca l'emissione dei documenti* | Il documento è entrato, ma non è stato emesso perché la ditta ha l'emissione bloccata. | Emettilo dalla [gestione documenti](../vendite/gestione-documenti.md) quando l'emissione è di nuovo possibile. |
+| *…: documento già presente, scartato* | In archivio c'è già un documento con lo stesso anno, tipo, numero e registro. Quello in archivio non viene toccato. | Nessuna azione: di solito è un file ricevuto due volte. |
+| *…: Ricezione interrotta: archivio occupato o collegamento caduto* | Un altro computer teneva occupato il documento per più di un minuto, oppure si è perso il collegamento con il database. Il documento non è entrato. | Chiudi il documento sugli altri computer, prendi il file da `in\errori` e ripeti la ricezione a mano. |
+| *Ricezione interrotta dall'operatore* | Hai annullato dalla finestra di avanzamento. I documenti già entrati restano. | Per completare, ripeti la ricezione del file da `in\errori`: i documenti già entrati vengono scartati. |
 | *Impossibile Caricare RAPI.DLL !<br><br>Controllare presenza installazione ActiveSync.* | La ricezione **da palmare** non trova ActiveSync sul computer. | Installa ActiveSync, o usa la ricezione dal server FTP. |
 | *Cliente …: il cliente precedente … non esiste, il collegamento non è stato fatto.* | **Ricezione**: il file porta un cliente, il primo codice, che indica come **Cliente Precedente** il secondo codice, che non c'è né in archivio né nello stesso file. Il cliente e i documenti vengono ricevuti lo stesso: se il cliente è nuovo resta senza precedente, se c'era già tiene quello che aveva. | Quando arriva un file con tutti e due i clienti il collegamento si fa da solo; altrimenti impostalo a mano in **Cliente Precedente**, nella scheda *Totali* dell'[anagrafica del cliente](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva). |
 | *Cliente …: il cliente precedente … è già collegato a questo cliente, il collegamento non è stato fatto.* | Come sopra, ma il precedente esiste e, risalendo i suoi collegamenti, porta al cliente ricevuto: il collegamento chiuderebbe un giro. Il cliente e i documenti vengono ricevuti, il cliente con il precedente che aveva (nessuno, se è nuovo). | Controlla i collegamenti dei due clienti nella scheda *Totali* dell'[anagrafica dei clienti](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva) e correggi quello sbagliato. |
@@ -234,11 +266,16 @@ documento di partenza.
        o in mancanza il corrispondente `.zip`;
     4. **cancella il file dal server** e lo carica in archivio.
 
+    Il riepilogo è uno solo, alla fine, per tutti gli agenti. Se l'archivio è
+    occupato o cade il collegamento, il giro si ferma e i file degli agenti
+    che mancano restano sul server.
+
     L'agente che sulla sua scheda ha spuntato **Escludi da ricezione ordini**
     viene saltato.
 
-    Il file scaricato resta nella cartella `in` dell'installazione: è la copia
-    di quello che è stato caricato, utile se qualcosa va storto.
+    Il file scaricato passa dalla cartella `in` dell'installazione e viene
+    cancellato quando è entrato senza errori; altrimenti finisce in
+    `in\errori` (vedi [Quando un documento non entra](#quando-un-documento-non-entra)).
 
 !!! info "Come funziona la ricezione da palmare"
 

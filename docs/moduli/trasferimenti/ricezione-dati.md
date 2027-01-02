@@ -25,7 +25,7 @@ ribatte a mano — li carica da qui.
 |---|---|
 | **Aggiornamento Listino** | Il listino aggiornato mandato dalla centrale, in formato Facile. |
 | **Ricezione DDT Consegnati da Terzi Formato FACILE** | I documenti di trasporto emessi da un concessionario per conto tuo. La finestra si chiama *Importazione D.D.T. Consegnati da Terzi*. |
-| **Ricezione Movimenti di Vendita** | I movimenti di vendita provenienti da un'altra installazione. |
+| **Ricezione Movimenti di Vendita** | I movimenti di vendita, i documenti e i carichi provenienti da un'altra installazione. |
 | **Aggiornamento Dati Agenti** | I dati che tornano dal programma degli agenti. |
 | **Acquisizione Variazioni DIMEGLIO** | Le variazioni di anagrafica e listino nel tracciato DI MEGLIO. La finestra si chiama *Importazione Aggiornamenti Argon*. |
 | **Acquisizione Variazioni ERGON** | Le stesse, nel tracciato ERGON: è la medesima maschera. |
@@ -168,6 +168,22 @@ ciascuna. Se una delle due non serve, rispondi **No** alla sua domanda.
 | *Anno File di Interscambio non Valido!* | Il file è di un altro anno di gestione. | Cambia anno di lavoro o rigenera il file. |
 | *Sono presenti dati aggiornati!<br>Vuoi Caricarli?* | Ci sono dati degli agenti da caricare. | **Sì** procede. |
 | *Nessun file di movimenti presente sul server* | Non c'è niente da ricevere. | Controlla che il file sia stato depositato. |
+| *Ricezione … terminata.<br><br>Ricevuti: …   Scartati: …   Con errori: …* seguito dall'elenco e da *Dettaglio in …* | La ricezione è finita. L'elenco riporta prima gli errori, poi gli avvisi e i documenti scartati, fino a dieci righe; oltre, *... e altri …*. L'ultima riga dice dov'è il file con il dettaglio completo. | Se **Con errori** è zero non c'è altro da fare. Altrimenti segui [Quando un documento non entra](../vendite/esporta-duplica-documenti.md#quando-un-documento-non-entra). |
+| *File da controllare in in\errori: …* | Nella cartella `in\errori` ci sono file non entrati del tutto, di questa ricezione o di una precedente. | Segui [Quando un documento non entra](../vendite/esporta-duplica-documenti.md#quando-un-documento-non-entra). |
+| *…: articolo … non trovato* | Una riga del documento usa un articolo che non c'è in archivio. Il documento non è entrato. | Inserisci l'articolo, poi ripeti la ricezione del file. |
+| *…: l'anno del documento non è quello della ditta aperta (…), documento scartato* | **Ricezione Movimenti di Vendita**: il file contiene anche documenti di un altro esercizio, che qui non entrano. Gli altri entrano regolarmente. | Se il documento ti serve, fattelo mandare con l'esportazione fatta dal suo esercizio, e ricevilo dopo averlo aperto con [Scegli Esercizio](../utility/esercizi-e-chiusure.md). |
+| *…: incompleto nel file, non ricevuto* | Il documento è stato scritto a metà da chi ha preparato il file. Gli altri documenti dello stesso file sono entrati. | Fatti rimandare quel documento. |
+| *File …: File di Interscambio non Valido!* | Il file non è stato preparato da Facile, o non contiene documenti. | Controlla di aver preso il file giusto. |
+| *File …: Versione File di Interscambio non Valido!* | Il file viene da una versione di Facile non compatibile. | Allinea le versioni e fai rifare il file. |
+| *File …: File incompleto o danneggiato*, *File …: Formato record sconosciuto: …* oppure *File …: Righe o testate dei documenti fuori posto* | Il file è arrivato a metà o è rovinato. Non ne è entrato niente. | Fattelo rimandare. |
+| *File …: impossibile estrarre il file zip* | Il file `.zip` è rovinato. | Fattelo rimandare. |
+| *Scrittura non riuscita in …* | Una scheda arrivata insieme ai documenti (cliente, articolo, pagamento e così via) non si è potuta salvare. I documenti che non ne dipendono entrano lo stesso. | Apri il file indicato in *Dettaglio in* per il motivo, sistema la scheda a mano e ripeti la ricezione del file. |
+| *…: il documento resta salvato, la ditta blocca l'emissione dei documenti* | Il documento è entrato, ma non è stato emesso perché la ditta ha l'emissione bloccata. | Emettilo dalla [gestione documenti](../vendite/gestione-documenti.md) quando l'emissione è di nuovo possibile. |
+| *…: registro locale, documento scartato* | **Ricezione Movimenti di Vendita**: il documento ha il registro che questa installazione usa per i propri documenti. | Nessuna azione: il programma protegge i documenti fatti qui. Se il documento doveva entrare, chi lo manda deve usare un altro registro. |
+| *…: documento bloccato in ricezione, scartato* | **Ricezione Movimenti di Vendita**: il documento in archivio è segnato come non modificabile dalla ricezione. | Nessuna azione: resta quello in archivio. |
+| *…: documento già in lavorazione, scartato* | **Ricezione Movimenti di Vendita**: la ditta è impostata per non sostituire i documenti già emessi, e questo lo è. | Nessuna azione: resta quello in archivio. |
+| *…: Ricezione interrotta: archivio occupato o collegamento caduto* | Un altro computer teneva occupato il documento, o una scheda arrivata con lui, per più di un minuto, oppure si è perso il collegamento con il database. Il documento non è entrato. | Chiudi il documento sugli altri computer e ripeti la ricezione: il file è rimasto nella cartella `in`, con quelli che vengono dopo. |
+| *Nessun aggiornamento Rilevato...* | Nella cartella `in` non c'è nessun file di movimenti della ditta e dell'anno aperti. | Controlla che il file sia arrivato. |
 | *Impossibile aprire il file* | Facile non riesce a leggere il file. | Controlla percorso e permessi. |
 | *Cliente …: il cliente precedente … non esiste, il collegamento non è stato fatto.* | Una ricezione che porta anche dei clienti (**Ricezione Movimenti di Vendita**, **Aggiornamento Listino**, **Aggiornamento Dati Agenti**) contiene un cliente, il primo codice, che indica come **Cliente Precedente** il secondo codice, che non c'è né in archivio né nello stesso file. Il cliente viene ricevuto lo stesso: se è nuovo resta senza precedente, se c'era già tiene quello che aveva. | Quando arriva un file con tutti e due i clienti il collegamento si fa da solo; altrimenti impostalo a mano in **Cliente Precedente**, nella scheda *Totali* dell'[anagrafica del cliente](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva). |
 | *Cliente …: il cliente precedente … è già collegato a questo cliente, il collegamento non è stato fatto.* | Come sopra, ma il precedente esiste e, risalendo i suoi collegamenti, porta al cliente ricevuto: il collegamento chiuderebbe un giro. Il cliente viene ricevuto lo stesso, con il precedente che aveva (nessuno, se è nuovo). | Controlla i collegamenti dei due clienti nella scheda *Totali* dell'[anagrafica dei clienti](../anagrafiche/anagrafica-clienti.md#collegare-un-cliente-che-ha-cambiato-partita-iva) e correggi quello sbagliato. |
@@ -179,6 +195,24 @@ ciascuna. Se una delle due non serve, rispondi **No** alla sua domanda.
     Listini, anagrafiche e promozioni ricevuti **sovrascrivono** quello che c'è.
     Non esiste un annullamento: l'unico modo per tornare indietro è ripristinare
     la copia degli archivi. Falla sempre prima.
+
+!!! note "Ricezione Movimenti di Vendita: file con errori"
+
+    Il programma controlla il file **prima** di cominciare: se è incompleto o
+    rovinato lo mette in `in\errori` e l'archivio resta com'era, compresi i
+    movimenti già ricevuti per quel periodo. Se invece è solo un documento a non
+    poter entrare, entrano tutti gli altri, il documento che c'era in archivio
+    resta com'era e il file va in `in\errori`.
+
+    Per riprovare correggi la causa, riporta il file nella cartella `in`
+    togliendo la data e l'ora davanti al nome, e ripeti la ricezione.
+
+!!! warning "Un file vecchio rimesso in ricezione riscrive i documenti"
+
+    **Ricezione Movimenti di Vendita** sostituisce i documenti che trova già in
+    archivio con quelli del file. Se nel frattempo è arrivato un file più
+    recente con gli stessi documenti, non rimettere in `in` quello vecchio:
+    fattene mandare uno nuovo.
 
 !!! note "Le variazioni si possono accettare a metà"
 

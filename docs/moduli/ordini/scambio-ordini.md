@@ -110,6 +110,7 @@ l'avanzamento.
 | *La funzione scambio dati FTP non è abilitata su questo PC. Per abilitarla rivolgiti a R.S.A. Software: rsa@rsaweb.com, tel. 0941 563653.* | **Ricezione Ordini da Facile Mobile**, **Ricezione Ordini dal Server FTP** e **Invio Ordini al Server**: ognuna richiede il modulo a pagamento *scambio dati FTP* su questo PC. | Contatta R.S.A.; se il modulo è già acquistato, richiedilo dalla finestra [Licenza](../utility/gestione-licenza.md). |
 | *Vuoi Collegarti al server FTP ?* | Inizio della ricezione FTP. | **Sì** scarica dal server, **No** chiede un file da disco. |
 | *File non Valido!* | Il nome del file non comincia per `ORD` né per `OFO`. | Scegli il file giusto o rinominalo. |
+| *Ricezione ordini terminata.<br><br>Ricevuti: …   Scartati: …   Con errori: …* | **Ricezione Ordini dal Server FTP** è finita. Sotto i totali c'è l'elenco degli ordini non entrati, con il motivo. | Se **Con errori** non è zero, segui [Quando un documento non entra](../vendite/esporta-duplica-documenti.md#quando-un-documento-non-entra). I singoli messaggi sono nella tabella [di quella pagina](../vendite/esporta-duplica-documenti.md#controlli-e-messaggi). |
 | *Path Name Troppo Lungo!* | Il percorso del file supera il limite. | Sposta il file in una cartella dal nome più breve. |
 | *Livello Importazioni non Valido!* | Il livello di importazione configurato non è ammesso. | Chiama l'assistenza: è un parametro di configurazione. |
 | *File di configurazione non trovato!* seguito dal percorso | Manca il file `cfg\imp_mobile_NNNNN.ini` della ditta. | Chiedi all'assistenza di installarlo. |
@@ -129,8 +130,9 @@ l'avanzamento.
 !!! warning "La ricezione FTP cancella dal server"
 
     Dopo aver scaricato il file di un agente, Facile lo toglie dal server: se
-    l'importazione non va a buon fine, quel file non si riscarica. Controlla
-    subito che gli ordini siano arrivati.
+    qualche ordine non entra, quel file non si riscarica. La copia da cui
+    riprovare è nella cartella `in\errori`, e il riepilogo finale dice quali
+    ordini mancano.
 
 !!! info "Che cosa c'è nel file di configurazione"
 

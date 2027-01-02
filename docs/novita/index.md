@@ -284,6 +284,15 @@ colonne di questi due archivi.
 
 ### Miglioramenti
 
+**[Ricezione di fatture, D.D.T. e ordini da file](../moduli/vendite/esporta-duplica-documenti.md#quando-un-documento-non-entra).**
+La ricezione dei documenti dal server FTP, da file e da un'altra installazione
+funziona ora anche sugli archivi **PostgreSQL**. Ogni documento entra per intero
+o non entra affatto: se uno ha un errore gli altri entrano lo stesso, e il file
+non va perso ma passa nella cartella `in\errori`, da cui si riprova. Alla fine
+un riepilogo dice quanti documenti sono stati ricevuti, quali no e perché. Un
+file incompleto o rovinato viene riconosciuto prima di toccare l'archivio. Le
+matricole dei documenti già emessi, che prima andavano perse, ora entrano.
+
 **Vuoti: la griglia mostra più righe.** **Solo Bevande e Ortofrutta.** La
 maschera dove si scrivono i vuoti consegnati e resi è più alta: si vedono
 circa 20 contenitori invece di 12, senza scorrere.
