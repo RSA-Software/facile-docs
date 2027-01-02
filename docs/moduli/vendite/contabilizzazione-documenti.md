@@ -69,7 +69,7 @@ subito, e parla solo con i messaggi che mostra.
 |---|:---:|---|---|
 | **Registro** | | Il registro dei documenti da contabilizzare. | da `A` a `Z` |
 | **Da Numero**, **A Numero** | ● | L'intervallo dei numeri di documento. | numeri |
-| **Da Data**, **A Data** | ● | Il periodo. | date |
+| **Da Data**, **A Data** | ● | Il periodo. Vengono proposte la data del primo e quella dell'ultimo documento dell'anno: si possono cambiare. | date |
 | **Imputazione Bolli** | | Mastro, conto e sottoconto su cui girare i bolli. Accanto compare la descrizione del sottoconto. | codici del piano dei conti |
 | **Imputazione Spese Accessorie** | | Il conto delle spese accessorie. | codici |
 | **Imputazione Abbuoni** | | Il conto degli abbuoni. | codici |

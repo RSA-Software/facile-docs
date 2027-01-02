@@ -543,6 +543,11 @@ ingredienti.
 
 ### Correzioni
 
+**[Contabilizza in Facile Hotel: proposto tutto l'anno](../moduli/vendite/contabilizzazione-documenti.md).** **Solo Hotel.**
+In **Contabilizza** le due date proponevano entrambe il giorno dell'ultimo
+documento, e confermando restavano fuori quelli precedenti. Ora vanno dal primo
+all'ultimo documento dell'anno, come nelle altre versioni.
+
 **[Note di debito dei fornitori: scadenze con il segno giusto](../moduli/contabilita/fatture-elettroniche-passive.md).**
 Contabilizzando una nota di debito elettronica (TD05), le scadenze indicate nel
 documento venivano scritte in negativo, come per una nota di credito. Ora sono
